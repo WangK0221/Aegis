@@ -1,0 +1,31 @@
+# IDE
+.vs/
+.idea/
+*.VC.db
+*.VC.opendb
+*.sdf
+*.suo
+*.user
+*.sln
+
+# Unreal generated
+/Binaries/
+/DerivedDataCache/
+/Intermediate/
+/Saved/
+/Build/
+*_BuiltData.uasset
+
+# Plugin generated
+/Plugins/*/Binaries/
+/Plugins/*/DerivedDataCache/
+/Plugins/*/Intermediate/
+/Plugins/*/Saved/
+
+# Diversion
+.diversion/
+
+# OS
+Thumbs.db
+.DS_Store
+*.log

@@ -1,0 +1,227 @@
+# Aegis 换皮清单
+
+对照：[AegisArtStyle.md](AegisArtStyle.md)  
+风格样张：`Docs/AegisArtStyle/aegis-wardens-style-preview.jpg`（文档用，未进 `Content/`）。  
+规则：新图进 `Content/Aegis/`，接到现有 UMG / DataTable 上。**不要改 Widget 名、不要改 C++ 里写死的 `/Game/...` 路径。** 教程原素材先留着，试金石过关再考虑删。
+
+勾选：`- [ ]` 未做，`- [x]` 完成。改风格先改宪法，再改本清单里的规格。
+
+## 怎么换
+
+1. 按本表尺寸出 PNG（透明底，sRGB）。提示词末尾带宪法里的英文后缀。
+2. 导入到「新图路径」，导入设置：Texture Group `UI`，无 Mip 或只给 UI 用。
+3. 在「接到」一列的资源里改引用，不改资源自身名字。
+4. 提交 Diversion 时只提交 `Content/Aegis`、`Docs` 和改过的表/控件，例如 `dv commit Content/Aegis Docs -m "..."`。
+5. 过关：缩到 HUD 实际尺寸仍能认；青玉 / 旧金不跟暗血打架；同一批图像一套。
+
+试金石用现成建造链最全的 **三座塔 Icon + 大厅框**。角色显示名以后可改，蓝图路径先不动。
+
+---
+
+## 第 0 批：试金石（先做完再铺开）
+
+### 0.A 三座塔 Icon（2D）
+
+接到 `/Game/GameData/TowersData` 对应行的 `Icon`。
+
+| 做完 | ID | 资产 | 规格 | 新图路径 | 对照现有 |
+|------|----|------|------|----------|----------|
+| - [x] | T-01 | 圣盾祭司 Icon（Alice） | 512²，石圆盘，3/4 胸像或盾徽 | `Content/Aegis/Towers/Alice/T_Icon.png` | `Content/Character/Towers/Alice/Texture/Alice_ICO` |
+| - [x] | T-02 | 城防机弩 Icon（Cannon） | 512² | `Content/Aegis/Towers/Cannon/T_Icon.png` | `Content/Character/Towers/Cannon/Texture/Canon_ICO` `CannonICO` `Tower_ico_Gun` |
+| - [x] | T-03 | 护界法球 Icon（Ball） | 512² | `Content/Aegis/Towers/Ball/T_Icon.png` | `Content/Character/Towers/Ball/Texture/Ball_ICON` |
+
+现有占位（不要覆盖，表改指向新图即可）：
+
+- 角色蓝图：`/Game/Character/Towers/Alice/BP/Alice_BP` `/Cannon/BP/Cannon_BP` `/Ball/BP/Ball_BP`
+- 基类：`/Game/Character/Towers/Core/Twoers_Base`（路径拼写先不动）
+
+### 0.B UI：大厅外壳
+
+改贴图和样式，**控件名必须保留**：`MainBord` `BoxList` `HallMenuSystem`，以及菜单按钮 `GameStartButton` `SecretTerritoryButton` `HistoryButton` `GameSettingsButton` `TutorialWebsiteButton` `BrowserButton` `SpecialContentButton` `QuitGameButton`。
+
+接到：`/Game/UI/Hall/HallMain_BP`、`/Game/UI/Hall/System/HallMenuSystem_BP`。
+
+| 做完 | ID | 资产 | 规格 | 新图路径 |
+|------|----|------|------|----------|
+| - [x] | U-01 | 大厅背景 | 1920×1080，墨青石城垛，可参考样张氛围，HUD 别跟天空走暖黄 | `Content/Aegis/UI/Hall/T_HallBg.png` |
+| - [x] | U-02 | 主菜单面板（可九宫格） | 512² 或 1024×512，深石 + 细金线 | `Content/Aegis/UI/Hall/T_MenuPanel.png` |
+| - [x] | U-03 | 主按钮 默认 / 悬停 / 按下 | 512×128 ×3 | `Content/Aegis/UI/Hall/T_Btn_Nor.png` `T_Btn_Hor.png` `T_Btn_Press.png` |
+| - [x] | U-04 | 弹窗框（存档确认 / 设置共用） | 可九宫格 | `Content/Aegis/UI/Common/T_Popup.png` |
+
+对照现有按钮三态习惯：`Content/UI/Hall/System/history/Texture/Savebar_Nor` `Savebar_Hor` `Savebar_Press`。
+
+### 0.C 一种怪 Icon
+
+只出 2D，本批不换网格。
+
+| 做完 | ID | 资产 | 规格 | 新图路径 | 对照现有 |
+|------|----|------|------|----------|----------|
+| - [x] | M-01 | 腐化斥候 Icon | 512²，暗血缝，不要纯红皮 | `Content/Aegis/Monsters/LittleMonster1/T_Icon.png` | `Content/Character/Monster/LittleMonster/LittleMonster1/Texture/Monster1` ；表：`/Game/GameData/MonsterData` |
+
+### 第 0 批过关
+
+PNG 已出（2026-12-25），**尚未在编辑器里导入 / 接表**。过关要接到建造栏和大厅之后再勾。
+
+- [ ] 三座塔 Icon 放到建造栏实际尺寸仍能分开认
+- [ ] 大厅按钮三态是同一套石头框，不是三套皮肤
+- [ ] 怪 Icon 和塔 Icon 像同一世界，敌方偏暗血、我方偏青金
+- [ ] 缩到 64px 不糊成色块
+
+---
+
+## 第 1 批：局内 HUD
+
+接到 `/Game/UI/Game/MainScreen_BP`。控件名不动。
+
+| 做完 | ID | 资产 | 规格 | 新图路径 | 接到 |
+|------|----|------|------|----------|------|
+| - [x] | G-01 | 建造槽框 | 256² 九宫格（HUD 缩到 128） | `Content/Aegis/UI/Game/T_InventorySlot.png` | `Content/UI/Game/Inventory/InventorySlot_BP` `Inventory_BP` |
+| - [x] | G-02 | 玩家技能槽框 | 256² | `Content/Aegis/UI/Game/T_SkillSlot.png` | `Content/UI/Game/Skill/SkillSlot_BP` `PlayerSkillSlot_BP` |
+| - [x] | G-03 | 金币 Icon | 256² | `Content/Aegis/UI/Game/T_Gold.png` | `UI_ToolBarSystem`（`GameGlob`） |
+| - [x] | G-04 | 顶栏底板 | 1920×160 可拉伸 | `Content/Aegis/UI/Game/T_ToolBar.png` | `Content/UI/Game/System/ToolBarSystem_BP` |
+| - [x] | G-05 | 波次进度条轨道 | 1024×48 可拉伸 | `Content/Aegis/UI/Game/T_WaveBar.png` | `GSQProgressBar` 背景 |
+| - [x] | G-06 | 小地图外框 | 512² | `Content/Aegis/UI/Game/T_MiniMapFrame.png` | `Content/UI/Game/System/MiniMapSystem_BP` |
+| - [x] | G-07 | 角色血条填充 | 512×32 苔绿可拉伸 | `Content/Aegis/UI/Game/T_HealthFill.png` | `Content/Character/UI/Health_BP` 的 Fill |
+| - [x] | G-08 | 设置按钮 | 128² | `Content/Aegis/UI/Game/T_SettingsBtn.png` | `SettingsButton` |
+| - [x] | G-09 | 暂停菜单底板 | 768×1024；四按钮复用大厅 `T_Btn_Nor/Hor/Press` | `Content/Aegis/UI/Game/T_GameMenu.png` | `Content/UI/Game/System/GameMenuSystem_BP` |
+| - [x] | G-10 | 拖拽建造 ICO 底 | 256² | `Content/Aegis/UI/Game/T_DragICO.png` | `Content/UI/Game/Inventory/DraDrop/ICODragDrog_BP` |
+| - [x] | G-11 | 塔信息 Tip 底板 | 512×768 | `Content/Aegis/UI/Game/T_TowerTip.png` | `Content/UI/Game/Tip/TowerTip_BP` |
+
+局内控件名必须保留：`NewWindows` `SettingsButton` `BoxList` `GameMenuSystem` `GameInfoPrintSystem` `MiniMapSystem` `MissionSystem` `PlayerSkillSystem` `RucksackSystem` `ToolBarSystem` `CharacterTip` `FireConcentrationPoint`。
+
+槽控件名：`SlotIcon` `SlotCD` `SlotNumber` `SlotCDValue` `ClickButton` `TowersPBNumber`。  
+工具栏：`GameGlob` `TowersDeathNumber` `GameCount` `KillSoldier` `GameLevelSurplusQuantity` `GSQProgressBar`。  
+暂停菜单：`ReturnGameButton` `SaveGameButton` `SaveSettingsButton` `GameQuitButton`。  
+任务：`ConditionBase` `ConditionA` `ConditionB` `ConditionButton`。  
+小地图：`MiniMap` `MiniMapImage`。
+
+玩家技能表：`/Game/GameData/PlayerSkillData`。角色技能表：`/Game/GameData/CharacterSkillData`。本批可先换槽框，技能图形第 4 批再换。
+
+PNG 已出（2026-12-25），**尚未在编辑器里导入 / 接控件**。原图在 `Docs/AegisArtStyle/batch1/`。
+
+- [ ] 建造槽、技能槽、拖拽底缩到 64～128 仍是同一套石框
+- [ ] 金币在顶栏旁能认成货币，没有字母
+- [ ] 血条 Fill 拉伸后仍是苔绿，不是红条
+- [ ] 暂停菜单底板和大厅按钮像一套，不是两套皮肤
+
+---
+
+## 第 2 批：选关
+
+接到 `/Game/UI/Select/SelectMain_BP`。控件名：`ReturnMenuButton` `SelectMap`。关卡按钮：`LevelBorder` `LevelProBar` `SelectLevelButton`。
+
+| 做完 | ID | 资产 | 规格 | 新图路径 | 接到 |
+|------|----|------|------|----------|------|
+| - [x] | S-01 | 选关背景 | 1920×1080 | `Content/Aegis/UI/Select/T_SelectBg.png` | `SelectMain_BP` |
+| - [x] | S-02 | 关卡按钮框 | 256² 空心 | `Content/Aegis/UI/Select/T_LevelBtn.png` | `Content/UI/Select/ButtonLevel/LevelButton_BP` 的 `LevelBorder` |
+| - [x] | S-03 | 返回按钮 | 与大厅按钮同一套；默认 + 悬停 + 按下 | `Content/Aegis/UI/Select/T_Return.png` `T_Return_Hor.png` `T_Return_Press.png` | `ReturnMenuButton` |
+| - [x] | S-04 | 关卡缩略图（TestMap） | 512²，无字 | `Content/Aegis/UI/Select/T_Level_TestMap.png` | `LevelButton_BP` 内图；关卡数据 `01` `02` `03` 可先共用 |
+
+代码里开局进 `SelectMap`，关卡按钮目前一律 `OpenLevel("TestMap")`。本批只换皮，不改关卡逻辑。
+
+PNG 已出（2026-12-25），**尚未在编辑器里导入 / 接控件**。原图在 `Docs/AegisArtStyle/batch2/`。`LevelProBar` 可暂用第 1 批 `T_WaveBar` / `T_HealthFill`。
+
+- [ ] 选关背景和大厅是同一座城，不是另一套黄昏
+- [ ] 关卡框套上 TestMap 缩略图后仍能认路
+- [ ] 返回钮三态和大厅主按钮同一套石条
+
+---
+
+## 第 3 批：存档 / 设置 / 教程外壳
+
+接到大厅的 `ArchivesSystemClass` `GameSettingsClass` `TutoriaSystemClass` `PopupClass`。只换外壳和共用按钮，页内列表后置。
+
+控件名不要改：存档 `SaveSlotList` `LoadGameButton` `SaveGameButton`，存档条 `GameThumbnail` `SaveGameDateBlock` `ChapterNameBlock` `SaveNumberBlock` `CheckBoxButton` `DeleteMyDataButton`；设置 `AudioSettingBox` `VideoSettingsBox` `GameSettingsBox` `SaveButton` `RestoreDefaultButton` `SettingsListWitcher`；弹窗 `IntroductionBox` `ButtonListBox`。
+
+| 做完 | ID | 资产 | 规格 | 新图路径 | 接到 |
+|------|----|------|------|----------|------|
+| - [x] | L-01 | 存档条三态 | 1024×128 | `Content/Aegis/UI/Hall/T_Savebar_Nor.png` `T_Savebar_Hor.png` `T_Savebar_Press.png` | `ArchivesBar_BP`；旧图 `Savebar_Nor/Hor/Press` 改引用 |
+| - [x] | L-02 | 存档系统底板 | 1280×720 | `Content/Aegis/UI/Hall/T_ArchivesPanel.png` | `ArchivesSysten_BP`（文件名拼写先不动） |
+| - [x] | L-03 | 设置页底板 / 页签 | 底板 1280×720；页签 256×64 关/开 | `T_SettingsPanel.png` `T_SettingsTab_Off.png` `T_SettingsTab_On.png` | `GameSettingsSystem_BP` 的 `AudioSettingBox` `VideoSettingsBox` `GameSettingsBox`；Save/Restore 复用大厅 `T_Btn_*` |
+| - [x] | L-04 | 教程外壳 / 列表槽 | 底板 1280×720；槽 1024×128 | `T_TutoriaPanel.png` `T_TutoriaSlot.png` | `TutoriaSystem_BP` `TutoriaList_BP` `TutoriaSlot_BP`；播放钮复用大厅 `T_Btn_*` |
+| - [x] | L-05 | 通用弹窗 | 底板已有；确认钮三态 | `Content/Aegis/UI/Common/T_Popup.png` `T_PopupBtn_Nor/Hor/Press.png` | `Plugins/SimplePopup/Content/SimplePopup_BP` |
+
+---
+
+PNG 已出（2026-12-25），**尚未在编辑器里导入 / 接控件**。原图在 `Docs/AegisArtStyle/batch3/`。
+
+- [ ] 存档条三态是同一块石板，不是三套皮
+- [ ] 设置页签开关态能分开，叠上 Audio/Video 字仍能读
+- [ ] 弹窗底板和第 0 批大厅框是一套石头
+
+---
+
+## 第 4 批：技能图标与其余 2D
+
+每个技能一张 256²。新图放 `Content/Aegis/Skills/`。
+
+| 做完 | ID | 资产 | 接到 |
+|------|----|------|------|
+| - [ ] | K-01 | 玩家技能 Icon | `/Game/GameData/PlayerSkillData` 的 `Icon` |
+| - [ ] | K-02 | 角色技能 Icon | `/Game/GameData/CharacterSkillData` 的 `Icon` |
+| - [ ] | K-03 | 技能 Tip 底板 | `Content/Character/UI/SkillTip_BP` |
+| - [ ] | K-04 | 飘字 / 信息条 | `Content/Character/Items/DrawText_BP` `Content/UI/Game/System/GameInfoPrintSystem_BP` |
+| - [ ] | K-05 | CD 材质颜色 | `Content/CommonMaterial/CDmat`（改色到墨青石 + 旧金，不要换算法） |
+
+---
+
+## 第 5 批：三维、粒子与场景（试金石 2D 过关后再动）
+
+| 做完 | ID | 资产 | 说明 |
+|------|----|------|------|
+| - [ ] | 3-01 | Alice 材质 / 贴图 | 石灰布 + 金纹 + 青玉法术；网格和动画不动 |
+| - [ ] | 3-02 | Cannon 材质 / 贴图 | 青铜 + 石座；`CannonMesh` 骨架不动 |
+| - [ ] | 3-03 | Ball 材质 / 粒子色 | 青玉晶核，闪电改短盾纹电弧 |
+| - [ ] | 3-04 | LittleMonster1 材质 | 干裂岩 + 暗血缝 |
+| - [ ] | 3-05 | 子弹 / 开火粒子 | Alice / Cannon / Ball / 怪的 `*Bullet` `*OpenFile` `Thunder`，只改色和材质 |
+| - [ ] | 3-06 | HallMap / TestMap 灯光与地表 | 概念先行，不要整张重做景观 |
+| - [ ] | 3-07 | 建造范围 Mesh 材质 | `Content/CommonMaterial/blockMat` |
+| - [ ] | 3-08 | 塔死亡破碎 | `UDestructibleComponent` 先留；没有新 Apex 资源就改隐藏网格 + 粒子 |
+
+三维不要换骨架、不要改开火点 / 受击点名字。Apex 破碎维持现状，等以后若升引擎再替换。
+
+---
+
+## 不要改名的路径（C++ 硬引用）
+
+换皮只换这些资源的**内容或内部贴图引用**，不要改资产路径。
+
+| 路径 | 出处 |
+|------|------|
+| `/Game/UI/Hall/HallMain_BP` | `TowersDefenceHallHUD.cpp` |
+| `/Game/UI/Select/SelectMain_BP` | `TowersDefenceSlelectLevelHUD.cpp` |
+| `/Game/UI/Game/MainScreen_BP` | `RuleofTheHUD.cpp` |
+| `/Game/UI/Game/Drop/Drop_BP` | `RuleofTheHUD.cpp` |
+| `/Game/GameData/TowersData` | `TowersDefenceGameState.cpp` |
+| `/Game/GameData/MonsterData` | 同上 |
+| `/Game/GameData/CharacterSkillData` | 同上 |
+| `/Game/GameData/PlayerSkillData` | `TowersDefencePlayerState.cpp` |
+| `/Game/GameData/Global/GlobalResource_BP` | `GlobalManagement.cpp` |
+| `/Game/GameData/Global/GlobalConfiguration_BP` | 同上 |
+
+大厅按钮名：`GameStartButton` `SecretTerritoryButton` `HistoryButton` `GameSettingsButton` `TutorialWebsiteButton` `BrowserButton` `SpecialContentButton` `QuitGameButton`。  
+选关：`ReturnMenuButton` `SelectMap` `LevelBorder` `LevelProBar` `SelectLevelButton`。  
+槽：`SlotIcon` `SlotCD` `SlotNumber` `SlotCDValue` `ClickButton`。
+
+拼写错误的资产名（`Twoers_Base` `ArchivesSysten_BP` `TowersAIContorller_BP` `SimpleScrrenLoading` 等）**先不要改文件名**，改名等于改引用。
+
+---
+
+## 建议出图目录
+
+```
+Content/Aegis/
+  Towers/Alice/
+  Towers/Cannon/
+  Towers/Ball/
+  Monsters/LittleMonster1/
+  Skills/
+  UI/Hall/
+  UI/Game/
+  UI/Select/
+  UI/Common/
+Docs/AegisArtStyle/
+  aegis-wardens-style-preview.jpg
+```
+
+本清单只跟踪换皮。功能缺陷（波次表、胜负界面、关卡数据）另开程序清单，不要写进这里。
