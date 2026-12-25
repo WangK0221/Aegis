@@ -155,13 +155,23 @@ PNG 已出（2026-12-25），**尚未在编辑器里导入 / 接控件**。原�
 
 每个技能一张 256²。新图放 `Content/Aegis/Skills/`。
 
-| 做完 | ID | 资产 | 接到 |
-|------|----|------|------|
-| - [ ] | K-01 | 玩家技能 Icon | `/Game/GameData/PlayerSkillData` 的 `Icon` |
-| - [ ] | K-02 | 角色技能 Icon | `/Game/GameData/CharacterSkillData` 的 `Icon` |
-| - [ ] | K-03 | 技能 Tip 底板 | `Content/Character/UI/SkillTip_BP` |
-| - [ ] | K-04 | 飘字 / 信息条 | `Content/Character/Items/DrawText_BP` `Content/UI/Game/System/GameInfoPrintSystem_BP` |
-| - [ ] | K-05 | CD 材质颜色 | `Content/CommonMaterial/CDmat`（改色到墨青石 + 旧金，不要换算法） |
+表里目前 `PlayerSkillData` 几乎只有 `NewRow`（默认 `SkillIDs` 含 ID 0），`CharacterSkillData` 能看到 Alice/Cannon/Ball/怪子弹引用。玩家四张按教程注释的冻结 / 爆炸 / 恢复 / 修主塔重讲，接到表时按行改 `Icon`。
+
+| 做完 | ID | 资产 | 规格 | 新图路径 | 接到 |
+|------|----|------|------|----------|------|
+| - [x] | K-01 | 玩家技能 Icon ×4 | 256² 石圆盘 | `Content/Aegis/Skills/Player/T_Skill_Frost.png`（凝霜） `T_Skill_Burst.png`（崩裂） `T_Skill_Mend.png`（愈合） `T_Skill_Aegis.png`（圣盾祭礼） | `/Game/GameData/PlayerSkillData` 的 `Icon`；旧 HUD 名 Freeze / Explosion / Recovery / RecoveryMainTowers |
+| - [x] | K-02 | 角色技能 Icon ×4 | 256² | `Content/Aegis/Skills/Character/T_Skill_Alice.png` `T_Skill_Cannon.png` `T_Skill_Ball.png` `T_Skill_Scout.png` | `/Game/GameData/CharacterSkillData` 的 `Icon` |
+| - [x] | K-03 | 技能 Tip 底板 | 512×768 | `Content/Aegis/UI/Game/T_SkillTip.png` | `Content/Character/UI/SkillTip_BP` |
+| - [x] | K-04 | 信息条底板 | 1024×160 | `Content/Aegis/UI/Game/T_GameLog.png` | `GameInfoPrintSystem_BP` 的 `TDGameLog`；飘字 `DrawText_BP` 只改颜色，本批不换网格 |
+| - [x] | K-05 | CD 遮罩贴图 | 256² 空石盘 | `Content/Aegis/UI/Game/T_CDOverlay.png` | `CDmat` 仍要在编辑器里把参数改到墨青石 + 旧金，算法不动；此图可当底贴 |
+
+---
+
+PNG 已出（2026-12-25），**尚未接到 DataTable**。原图在 `Docs/AegisArtStyle/batch4/`。
+
+- [ ] 四张玩家技能缩到 64px 仍能分开（霜 / 裂 / 愈 / 盾）
+- [ ] 角色技能和对应塔 Icon 是一套，不是第二套脸
+- [ ] `CDmat` 在编辑器里改完色，冷却扇形仍可用
 
 ---
 
@@ -207,21 +217,42 @@ PNG 已出（2026-12-25），**尚未在编辑器里导入 / 接控件**。原�
 
 ---
 
+## 补遗批：现在能出、清单里原来没有的 2D
+
+第 0～4 批之外，AI 还能补这些（仍是 PNG，不进三维网格）。**第 5 批材质/粒子系统本身不能靠出图完成**，但下面的贴图可以喂给它。
+
+| 做完 | ID | 资产 | 新图路径 |
+|------|----|------|----------|
+| - [x] | X-01 | 胜利 / 失败底图 | `Content/Aegis/UI/Game/T_Victory.png` `T_Defeat.png` |
+| - [x] | X-02 | 敌方血条填充 | `Content/Aegis/UI/Game/T_HealthFill_Enemy.png` |
+| - [x] | X-03 | 肉盾怪 / 远程怪 Icon | `Content/Aegis/Monsters/Brute/T_Icon.png` `Spitter/T_Icon.png` |
+| - [x] | X-04 | 小地图点：主塔 / 防御塔 / 怪 | `T_Pip_Keep.png` `T_Pip_Tower.png` `T_Pip_Monster.png` |
+| - [x] | X-05 | HUD 小图标：死亡 / 击杀 / 时间 / 锁 | `T_Ico_Death.png` `T_Ico_Kill.png` `T_Ico_Time.png` `T_Ico_Lock.png` |
+| - [x] | X-06 | 关闭、勾选、播放控件 | `UI/Common/T_Ico_Close.png` `T_Check_Off/On.png`；`UI/Hall/T_Ico_Play/Pause/Prev/Next.png` |
+| - [x] | X-07 | 建造范围圈 | `Content/Aegis/UI/Game/T_BuildRange.png` |
+| - [x] | X-08 | 任务底板 | `Content/Aegis/UI/Game/T_MissionPanel.png` |
+| - [x] | X-09 | 盾徽（大厅 Logo，无字） | `Content/Aegis/UI/Hall/T_Mark.png` |
+| - [x] | X-10 | 关卡缩略 02 / 03 | `Content/Aegis/UI/Select/T_Level_02.png` `T_Level_03.png` |
+| - [x] | X-11 | 粒子精灵（Cascade 可贴） | `Content/Aegis/VFX/T_SparkJade.png` `T_SparkGold.png` `T_ChipStone.png` `T_PuffBlood.png` |
+| - [x] | X-12 | 无缝地表（给第 5 批材质用） | `Content/Aegis/Tiles/T_Stone.png` `T_Corruption.png` |
+
+PNG 已出（2026-12-25）。原图在 `Docs/AegisArtStyle/batchX/`。
+
+现在 **不能** 靠出 PNG 完成的：骨骼/动画、Apex 破碎、Cascade 模块参数、灯光、把贴图接到 DataTable。那些走第 5 批和编辑器。
+
+---
+
 ## 建议出图目录
 
 ```
 Content/Aegis/
-  Towers/Alice/
-  Towers/Cannon/
-  Towers/Ball/
-  Monsters/LittleMonster1/
-  Skills/
-  UI/Hall/
-  UI/Game/
-  UI/Select/
-  UI/Common/
+  Towers/Alice|Cannon|Ball/
+  Monsters/LittleMonster1|Brute|Spitter/
+  Skills/Player|Character/
+  UI/Hall|Game|Select|Common/
+  VFX/
+  Tiles/
 Docs/AegisArtStyle/
-  aegis-wardens-style-preview.jpg
 ```
 
-本清单只跟踪换皮。功能缺陷（波次表、胜负界面、关卡数据）另开程序清单，不要写进这里。
+本清单只跟踪换皮。功能缺陷（波次表、胜负界面逻辑、关卡数据）另开程序清单，不要写进这里。
