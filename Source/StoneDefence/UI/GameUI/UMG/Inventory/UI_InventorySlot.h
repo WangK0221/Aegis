@@ -46,6 +46,7 @@ public:
 	void ClearSlot();
 private:
 
+	UTexture2D* GetTowerIcon();
 	void UpdateTowersBuildingInfo();
 	
 protected:

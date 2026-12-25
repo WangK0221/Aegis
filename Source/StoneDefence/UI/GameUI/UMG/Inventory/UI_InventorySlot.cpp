@@ -1,6 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "UI_InventorySlot.h"
+#include "UI/AegisArt.h"
 #include "Components/Button.h"
 #include "Components/Image.h"
 #include "Components/TextBlock.h"
@@ -55,9 +56,16 @@ UWidget * UUI_InventorySlot::GetTowerTip()
 	return nullptr;
 }
 
+UTexture2D* UUI_InventorySlot::GetTowerIcon()
+{
+    FBuildingTower& Tower = GetBuildingTower();
+    const FCharacterData* Data = Tower.IsValid() ? GetGameState()->GetCharacterDataByID(Tower.TowerID) : nullptr;
+    return AegisArt::TowerIcon(Data, Tower.ICO);
+}
+
 void UUI_InventorySlot::UpdateUI()
 {
-	UpdateSlotUI(GetBuildingTower().ICO, GetBuildingTower().TowersConstructionNumber);
+	UpdateSlotUI(GetTowerIcon(), GetBuildingTower().TowersConstructionNumber);
 
 	UpdateTowersBuildingInfo();
 }
@@ -106,7 +114,7 @@ void UUI_InventorySlot::NativeOnDragDetected(const FGeometry& InGeometry, const 
 			if (UStoneDefenceDragDropOperation* StoneDefenceDragDropOperation = NewObject<UStoneDefenceDragDropOperation>(GetTransientPackage(), UStoneDefenceDragDropOperation::StaticClass()))
 			{
 				StoneDefenceDragDropOperation->SetFlags(RF_StrongRefOnFrame);
-				ICODragDrog->DrawICON(GetBuildingTower().ICO);
+				ICODragDrog->DrawICON(GetTowerIcon());
 				StoneDefenceDragDropOperation->DefaultDragVisual = ICODragDrog;
 				StoneDefenceDragDropOperation->Payload = this;
 				OutOperation = StoneDefenceDragDropOperation;

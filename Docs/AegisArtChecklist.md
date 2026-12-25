@@ -6,9 +6,40 @@
 
 勾选：`- [ ]` 未做，`- [x]` 完成。改风格先改宪法，再改本清单里的规格。
 
-2026-12-25 复审后已按优先级修过一轮：无字石条按钮、真透明遮罩、网格对齐图标。下列勾选以修后 PNG 为准。图标身份按现有网格：Alice 人形、Cannon 炮、Ball 单球、LittleMonster1 地狱人形。尚未在编辑器里导入 / 接表。
+2026-12-25 复审后已按优先级修过一轮：无字石条按钮、真透明遮罩、网格对齐图标。下列勾选以修后 PNG 为准。图标身份按现有网格：Alice 菱晶加四翼、Cannon 炮、Ball 双球、LittleMonster1 地狱人形。四张图已改为晶碑、双球及其对应攻击。
 
-## 怎么换
+## 当前接入方式
+
+清单中的素材勾选只表示 PNG 已制作。下面是代码已接入的范围，仍需在 UE 4.24 中验证显示、存档和打包。
+
+| 场景 | 当前行为 |
+|---|---|
+| 大厅、暂停、选关 | 大厅 MainBord 使用城墙背景。大厅八键、暂停四键和选关返回共用一套无字按钮，保留原控件、布局与点击事件。 |
+| 建造、拖拽 | 从角色蓝图路径识别守誓晶碑、城防火炮、双生法球，两个界面共用同一张图。 |
+| 角色技能 | 根据四种已有子弹类选择图标。玩家主动技能仍按原表。 |
+| 非写实小地图 | 开局主塔为盾，普通塔为菱形，敌人为倒三角。主塔由生成入口标记，ID 相同的玩家建造塔不会误标。旧存档缺少主塔标记时按普通塔显示。 |
+
+[显示代码](../Source/StoneDefence/UI/AegisArt.cpp) 在首次使用时读取 PNG，UMG 持有贴图，缓存使用弱引用。14 张图按 UFS 随游戏打包，路径在 [模块构建文件](../Source/StoneDefence/StoneDefence.Build.cs) 中列出。图片缺失时保留原刷子或表中图标。没有往存档写入临时贴图，也没有改原蓝图和 DataTable。以后用编辑器正式导入时，先去掉对应显示覆盖和 UFS 条目，避免两套来源。
+
+### 复测顺序
+
+1. 完整重编译 Editor 目标后打开 HallMap，检查按钮悬停、按下和文字可读性。
+2. 进入 TestMap，新建三塔并拖拽，检查建造栏、拖拽图和技能图能否对应。打开非写实小地图，检查主塔与普通晶碑不同，怪物死亡后标记消失。
+3. 新局保存再载入，核对主塔盾形。单独检查旧档兼容。打包后再核对三个界面和日志。守夜胜负机制没有随本批切换。
+
+### 修图脚本
+
+在项目根目录运行以下命令。默认写入 Saved/AegisArtPreview，显式应用时将原图备份到 Saved/AegisArtBackups 的时间戳目录。批次目录是素材档案，不随脚本自动覆盖。
+
+~~~powershell
+./Docs/AegisArtStyle/repair-ui.ps1
+./Docs/AegisArtStyle/repair-ui.ps1 -Group Buttons,Frames -OutputDirectory ./Saved/ButtonsReview
+./Docs/AegisArtStyle/repair-ui.ps1 -Group Buttons -Apply -WhatIf
+~~~
+
+确认预览后移除 -WhatIf 才会写入 Content。分组可用 Buttons、Frames、HUD、VFX、Tiles、Discs。Tiles 只校正不透明度，仍须检查平铺。新晶碑和双球图标来自 [四格母版](AegisArtStyle/v2/crystal-twins.png)，不由脚本重画。
+
+## 其余素材的编辑器接入方式
 
 1. 按本表尺寸出 PNG（透明底，sRGB）。提示词末尾带宪法里的英文后缀。
 2. 导入到「新图路径」，导入设置：Texture Group `UI`，无 Mip 或只给 UI 用。
@@ -28,9 +59,9 @@
 
 | 做完 | ID | 资产 | 规格 | 新图路径 | 对照现有 |
 |------|----|------|------|----------|----------|
-| - [x] | T-01 | 守誓石像 Icon（Alice） | 512²，石圆盘，人形立像持圆盾 | `Content/Aegis/Towers/Alice/T_Icon.png` | `Content/Character/Towers/Alice/Texture/Alice_ICO` |
+| - [x] | T-01 | 守誓晶碑 Icon（Alice） | 512²，石圆盘，竖直菱晶和四片侧翼 | `Content/Aegis/Towers/Alice/T_Icon.png` | `Content/Character/Towers/Alice/Texture/Alice_ICO` |
 | - [x] | T-02 | 城防火炮 Icon（Cannon） | 512²，横炮管 | `Content/Aegis/Towers/Cannon/T_Icon.png` | `Content/Character/Towers/Cannon/Texture/Canon_ICO` `CannonICO` `Tower_ico_Gun` |
-| - [x] | T-03 | 护界法球 Icon（Ball） | 512²，单枚球体 | `Content/Aegis/Towers/Ball/T_Icon.png` | `Content/Character/Towers/Ball/Texture/Ball_ICON` |
+| - [x] | T-03 | 双生法球 Icon（Ball） | 512²，双球分离 | `Content/Aegis/Towers/Ball/T_Icon.png` | `Content/Character/Towers/Ball/Texture/Ball_ICON` |
 
 现有占位（不要覆盖，表改指向新图即可）：
 
@@ -62,7 +93,7 @@
 
 ### 第 0 批过关
 
-PNG 已修（2026-12-25），**尚未在编辑器里导入 / 接表**。过关要接到建造栏和大厅之后再勾。
+建造栏和大厅已接入运行时贴图。下列项目待 PIE 验收后勾选。
 
 - [ ] 三座塔 Icon 放到建造栏实际尺寸仍能分开认
 - [ ] 大厅按钮三态是同一套石头框，不是三套皮肤
@@ -99,7 +130,7 @@ PNG 已修（2026-12-25），**尚未在编辑器里导入 / 接表**。过关�
 
 玩家技能表：`/Game/GameData/PlayerSkillData`。角色技能表：`/Game/GameData/CharacterSkillData`。本批可先换槽框，技能图形第 4 批再换。
 
-PNG 已修（2026-12-25），**尚未在编辑器里导入 / 接控件**。原图在 `Docs/AegisArtStyle/batch1/`。
+PNG 已修（2026-12-25）。运行时覆盖范围见页首，其余待编辑器接入。原图在 `Docs/AegisArtStyle/batch1/`。
 
 - [ ] 建造槽、技能槽、拖拽底缩到 64～128 仍是同一套石框
 - [ ] 金币在顶栏旁能认成货币，没有字母
@@ -121,7 +152,7 @@ PNG 已修（2026-12-25），**尚未在编辑器里导入 / 接控件**。原�
 
 代码里开局进 `SelectMap`，关卡按钮目前一律 `OpenLevel("TestMap")`。本批只换皮，不改关卡逻辑。
 
-PNG 已修（2026-12-25），**尚未在编辑器里导入 / 接控件**。原图在 `Docs/AegisArtStyle/batch2/`。`LevelProBar` 可暂用第 1 批 `T_WaveBar` / `T_HealthFill`。
+PNG 已修（2026-12-25）。运行时覆盖范围见页首，其余待编辑器接入。原图在 `Docs/AegisArtStyle/batch2/`。`LevelProBar` 可暂用第 1 批 `T_WaveBar` / `T_HealthFill`。
 
 - [ ] 选关背景和大厅是同一座城，不是另一套黄昏
 - [ ] 关卡框套上 TestMap 缩略图后仍能认路
@@ -145,7 +176,7 @@ PNG 已修（2026-12-25），**尚未在编辑器里导入 / 接控件**。原�
 
 ---
 
-PNG 已修（2026-12-25），**尚未在编辑器里导入 / 接控件**。原图在 `Docs/AegisArtStyle/batch3/`。
+PNG 已修（2026-12-25）。运行时覆盖范围见页首，其余待编辑器接入。原图在 `Docs/AegisArtStyle/batch3/`。
 
 - [ ] 存档条三态是同一块石板，不是三套皮
 - [ ] 设置页签开关态能分开，叠上 Audio/Video 字仍能读
@@ -181,9 +212,9 @@ PNG 已修（2026-12-25），**尚未接到 DataTable**。原图在 `Docs/AegisA
 
 | 做完 | ID | 资产 | 说明 |
 |------|----|------|------|
-| - [ ] | 3-01 | Alice 材质 / 贴图 | 石灰布 + 金纹 + 青玉盾面；网格和动画不动 |
+| - [ ] | 3-01 | Alice 材质 / 贴图 | 青玉晶心 + 旧金镶边石翼；网格和动画不动 |
 | - [ ] | 3-02 | Cannon 材质 / 贴图 | 青铜炮管 + 石座；`CannonMesh` 骨架不动 |
-| - [ ] | 3-03 | Ball 材质 / 粒子色 | 单枚青玉法球，闪电改短盾纹电弧 |
+| - [ ] | 3-03 | Ball 材质 / 粒子色 | 两枚青玉法球，保留双球间隔，攻击时连短弧 |
 | - [ ] | 3-04 | LittleMonster1 材质 | 空兜帽破袍 + 暗血缝 |
 | - [ ] | 3-05 | 子弹 / 开火粒子 | Alice / Cannon / Ball / 怪的 `*Bullet` `*OpenFile` `Thunder`，只改色和材质 |
 | - [ ] | 3-06 | HallMap / TestMap 灯光与地表 | 概念先行，不要整张重做景观 |
@@ -236,7 +267,7 @@ PNG 已修（2026-12-25），**尚未接到 DataTable**。原图在 `Docs/AegisA
 | - [x] | X-09 | 盾徽（大厅 Logo，无字，开口金盾 + 青玉菱晶） | `Content/Aegis/UI/Hall/T_Mark.png` |
 | - [x] | X-10 | 关卡缩略 02 / 03 | `Content/Aegis/UI/Select/T_Level_02.png` `T_Level_03.png` |
 | - [x] | X-11 | 粒子精灵（Cascade 可贴，真透明底） | `Content/Aegis/VFX/T_SparkJade.png` `T_SparkGold.png` `T_ChipStone.png` `T_PuffBlood.png` |
-| - [x] | X-12 | 无缝地表（给第 5 批材质用） | `Content/Aegis/Tiles/T_Stone.png` `T_Corruption.png` |
+| - [ ] | X-12 | 地表已出图，平铺接缝待验收 | `Content/Aegis/Tiles/T_Stone.png` `T_Corruption.png` |
 
 PNG 已修（2026-12-25）。原图在 `Docs/AegisArtStyle/batchX/`。
 

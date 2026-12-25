@@ -1,10 +1,25 @@
-# Draw unlettered UI, true-alpha masks, pips, VFX. Run from repo root.
+# Preview by default. Only -Apply can replace the selected project assets.
+[CmdletBinding(SupportsShouldProcess)]
+param(
+  [ValidateSet('All','Buttons','Frames','HUD','VFX','Tiles','Discs')]
+  [string[]]$Group = @('All'),
+  [string]$OutputDirectory,
+  [switch]$Apply
+)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
-
-$Root = 'C:\WorkPack\Aegis'
+$Root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
+if (!(Test-Path -LiteralPath (Join-Path $Root 'StoneDefence.uproject'))) { throw 'Missing project' }
 $StonePath = Join-Path $Root 'Content\Aegis\Tiles\T_Stone.png'
-
+if ($Apply -and $OutputDirectory) { throw 'Choose -Apply or -OutputDirectory, not both.' }
+if (!$OutputDirectory) { $OutputDirectory = Join-Path $Root 'Saved\AegisArtPreview' }
+$OutputDirectory = [IO.Path]::GetFullPath($OutputDirectory)
+$ContentDir = [IO.Path]::GetFullPath((Join-Path $Root 'Content'))
+if (!$Apply -and ($OutputDirectory + '\').StartsWith($ContentDir + '\', [StringComparison]::OrdinalIgnoreCase)) {
+  throw 'Preview output must be outside Content.'
+}
+$BackupDirectory = Join-Path $Root ('Saved\AegisArtBackups\' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
+function Test-Group([string]$Name) { ($Group -contains 'All') -or ($Group -contains $Name) }
 function C([int]$a, [int]$r, [int]$g, [int]$b) {
   [System.Drawing.Color]::FromArgb($a, $r, $g, $b)
 }
@@ -39,16 +54,30 @@ function Get-G([System.Drawing.Bitmap]$bmp) {
 }
 
 function Save-Png([System.Drawing.Bitmap]$bmp, [string]$rel) {
-  $path = Join-Path $Root $rel
+  if (!$rel.StartsWith('Content\Aegis\')) { throw "Unexpected asset path $rel" }
+  $path = if ($Apply) { Join-Path $Root $rel } else {
+    Join-Path $OutputDirectory $rel.Substring('Content\Aegis\'.Length)
+  }
+  if (!$PSCmdlet.ShouldProcess($path, 'Write PNG')) { return }
   $dir = Split-Path $path -Parent
-  if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir | Out-Null }
-  $tmp = "$path.tmp.png"
-  $bmp.Save($tmp, [System.Drawing.Imaging.ImageFormat]::Png)
-  if (Test-Path $path) { Remove-Item $path -Force }
-  Move-Item $tmp $path -Force
-  Write-Host "wrote $rel"
+  [IO.Directory]::CreateDirectory($dir) | Out-Null
+  $tmp = Join-Path $dir ([IO.Path]::GetRandomFileName())
+  try {
+    $bmp.Save($tmp, [System.Drawing.Imaging.ImageFormat]::Png)
+    if ([IO.File]::Exists($path)) {
+      if ($Apply) {
+        $backup = Join-Path $BackupDirectory $rel.Substring('Content\Aegis\'.Length)
+        [IO.Directory]::CreateDirectory((Split-Path $backup -Parent)) | Out-Null
+        [IO.File]::Replace($tmp, $path, $backup)
+      } else {
+        [IO.File]::Replace($tmp, $path, [NullString]::Value)
+      }
+    } else { [IO.File]::Move($tmp, $path) }
+  } finally {
+    if ([IO.File]::Exists($tmp)) { [IO.File]::Delete($tmp) }
+  }
+  Write-Host "wrote $path"
 }
-
 function Fill-Stone([System.Drawing.Graphics]$g, [System.Drawing.Rectangle]$rect, [System.Drawing.Bitmap]$stone, [int]$darken) {
   $brush = New-Object System.Drawing.TextureBrush $stone, ([System.Drawing.Drawing2D.WrapMode]::Tile)
   $g.FillRectangle($brush, $rect)
@@ -241,7 +270,7 @@ function Draw-GoldCoin([System.Drawing.Bitmap]$stone) {
     $g.DrawEllipse($inner, 78, 78, 100, 100)
     $inner.Dispose()
     $gem = New-Object System.Drawing.Drawing2D.GraphicsPath
-    $gem.AddPolygon(@(
+    $gem.AddPolygon([System.Drawing.Point[]]@(
       (New-Object System.Drawing.Point 128, 92),
       (New-Object System.Drawing.Point 156, 128),
       (New-Object System.Drawing.Point 128, 164),
@@ -262,7 +291,7 @@ function Draw-Mark {
   $bmp = New-Bmp $size $size
   $g = Get-G $bmp
   $outer = New-Object System.Drawing.Drawing2D.GraphicsPath
-  $outer.AddPolygon(@(
+  $outer.AddPolygon([System.Drawing.Point[]]@(
     (New-Object System.Drawing.Point 128, 28),
     (New-Object System.Drawing.Point 214, 62),
     (New-Object System.Drawing.Point 204, 150),
@@ -274,7 +303,7 @@ function Draw-Mark {
   $g.FillPath($br, $outer)
   $br.Dispose()
   $inner = New-Object System.Drawing.Drawing2D.GraphicsPath
-  $inner.AddPolygon(@(
+  $inner.AddPolygon([System.Drawing.Point[]]@(
     (New-Object System.Drawing.Point 128, 48),
     (New-Object System.Drawing.Point 194, 74),
     (New-Object System.Drawing.Point 186, 146),
@@ -286,7 +315,7 @@ function Draw-Mark {
   $g.FillPath($ink, $inner)
   $ink.Dispose()
   $gem = New-Object System.Drawing.Drawing2D.GraphicsPath
-  $gem.AddPolygon(@(
+  $gem.AddPolygon([System.Drawing.Point[]]@(
     (New-Object System.Drawing.Point 128, 78),
     (New-Object System.Drawing.Point 156, 128),
     (New-Object System.Drawing.Point 128, 178),
@@ -309,7 +338,7 @@ function Draw-Pip([string]$kind) {
   $g = Get-G $bmp
   if ($kind -eq 'Keep') {
     $path = New-Object System.Drawing.Drawing2D.GraphicsPath
-    $path.AddPolygon(@(
+    $path.AddPolygon([System.Drawing.Point[]]@(
       (New-Object System.Drawing.Point 32, 6),
       (New-Object System.Drawing.Point 54, 16),
       (New-Object System.Drawing.Point 50, 40),
@@ -321,7 +350,7 @@ function Draw-Pip([string]$kind) {
     $g.FillPath($br, $path)
     $br.Dispose()
     $gem = New-Object System.Drawing.SolidBrush $ColJade
-    $g.FillPolygon($gem, @(
+    $g.FillPolygon($gem, [System.Drawing.Point[]]@(
       (New-Object System.Drawing.Point 32, 20),
       (New-Object System.Drawing.Point 40, 32),
       (New-Object System.Drawing.Point 32, 44),
@@ -331,7 +360,7 @@ function Draw-Pip([string]$kind) {
     $path.Dispose()
   } elseif ($kind -eq 'Tower') {
     $br = New-Object System.Drawing.SolidBrush $ColJade
-    $g.FillPolygon($br, @(
+    $g.FillPolygon($br, [System.Drawing.Point[]]@(
       (New-Object System.Drawing.Point 32, 8),
       (New-Object System.Drawing.Point 56, 32),
       (New-Object System.Drawing.Point 32, 56),
@@ -339,7 +368,7 @@ function Draw-Pip([string]$kind) {
     ))
     $br.Dispose()
     $pen = New-Object System.Drawing.Pen $ColGold, 2
-    $g.DrawPolygon($pen, @(
+    $g.DrawPolygon($pen, [System.Drawing.Point[]]@(
       (New-Object System.Drawing.Point 32, 8),
       (New-Object System.Drawing.Point 56, 32),
       (New-Object System.Drawing.Point 32, 56),
@@ -348,7 +377,7 @@ function Draw-Pip([string]$kind) {
     $pen.Dispose()
   } else {
     $br = New-Object System.Drawing.SolidBrush $ColBlood
-    $g.FillPolygon($br, @(
+    $g.FillPolygon($br, [System.Drawing.Point[]]@(
       (New-Object System.Drawing.Point 10, 12),
       (New-Object System.Drawing.Point 54, 12),
       (New-Object System.Drawing.Point 32, 56)
@@ -403,7 +432,7 @@ function Draw-HudIcon([string]$kind) {
       $g.DrawLine($goldPen, 92, 36, 36, 92)
     }
     'Play' {
-      $g.FillPolygon($br, @(
+      $g.FillPolygon($br, [System.Drawing.Point[]]@(
         (New-Object System.Drawing.Point 44, 30),
         (New-Object System.Drawing.Point 98, 64),
         (New-Object System.Drawing.Point 44, 98)
@@ -414,14 +443,14 @@ function Draw-HudIcon([string]$kind) {
       $g.FillRectangle($br, 72, 30, 16, 68)
     }
     'Prev' {
-      $g.FillPolygon($br, @(
+      $g.FillPolygon($br, [System.Drawing.Point[]]@(
         (New-Object System.Drawing.Point 84, 30),
         (New-Object System.Drawing.Point 40, 64),
         (New-Object System.Drawing.Point 84, 98)
       ))
     }
     'Next' {
-      $g.FillPolygon($br, @(
+      $g.FillPolygon($br, [System.Drawing.Point[]]@(
         (New-Object System.Drawing.Point 44, 30),
         (New-Object System.Drawing.Point 88, 64),
         (New-Object System.Drawing.Point 44, 98)
@@ -523,7 +552,7 @@ function Punch-Circle([string]$rel) {
       if (($dx * $dx + $dy * $dy) -gt $r * $r) {
         $bmp.SetPixel($x, $y, $ColClear)
       } else {
-        $bmp.SetPixel($x, $y, (C 255 $c.R $c.G $c.B))
+        $bmp.SetPixel($x, $y, $c)
       }
     }
   }
@@ -532,10 +561,11 @@ function Punch-Circle([string]$rel) {
   $bmp.Dispose()
 }
 
-# Make tiles fully opaque first so UI fills do not inherit fake alpha.
+if (Test-Group 'Tiles') {
 Force-Opaque 'Content\Aegis\Tiles\T_Stone.png'
 Force-Opaque 'Content\Aegis\Tiles\T_Corruption.png'
 
+}
 # Load stone as 32bpp
 $stoneSrc = [System.Drawing.Bitmap]::FromFile($StonePath)
 $stone = New-Object System.Drawing.Bitmap $stoneSrc.Width, $stoneSrc.Height, ([System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
@@ -543,7 +573,7 @@ $gs = [System.Drawing.Graphics]::FromImage($stone)
 $gs.DrawImage($stoneSrc, 0, 0, $stoneSrc.Width, $stoneSrc.Height)
 $gs.Dispose(); $stoneSrc.Dispose()
 
-# Buttons
+if (Test-Group 'Buttons') {
 foreach ($state in @('Nor', 'Hor', 'Press')) {
   $btn = Draw-Button 512 128 $state $stone
   Save-Png $btn "Content\Aegis\UI\Hall\T_Btn_$state.png"
@@ -559,6 +589,8 @@ Save-Png $tabOff 'Content\Aegis\UI\Hall\T_SettingsTab_Off.png'
 Save-Png $tabOn 'Content\Aegis\UI\Hall\T_SettingsTab_On.png'
 $tabOff.Dispose(); $tabOn.Dispose()
 
+}
+if (Test-Group 'Frames') {
 $mini = Draw-Frame 512 512 48 $true $stone
 Save-Png $mini 'Content\Aegis\UI\Game\T_MiniMapFrame.png'
 $mini.Dispose()
@@ -584,6 +616,8 @@ $cd = Draw-CDOverlay
 Save-Png $cd 'Content\Aegis\UI\Game\T_CDOverlay.png'
 $cd.Dispose()
 
+}
+if (Test-Group 'HUD') {
 $gold = Draw-GoldCoin $stone
 Save-Png $gold 'Content\Aegis\UI\Game\T_Gold.png'
 $gold.Dispose()
@@ -618,6 +652,8 @@ foreach ($rel in $hudMap.Keys) {
   $ico.Dispose()
 }
 
+}
+if (Test-Group 'VFX') {
 foreach ($pair in @(
   @('SparkJade', 'Content\Aegis\VFX\T_SparkJade.png'),
   @('SparkGold', 'Content\Aegis\VFX\T_SparkGold.png'),
@@ -629,9 +665,13 @@ foreach ($pair in @(
   $v.Dispose()
 }
 
+}
+if (Test-Group 'Discs') {
 Punch-Circle 'Content\Aegis\Towers\Cannon\T_Icon.png'
 Punch-Circle 'Content\Aegis\Skills\Player\T_Skill_Burst.png'
 Punch-Circle 'Content\Aegis\Skills\Character\T_Skill_Cannon.png'
 
+}
 $stone.Dispose()
+if ($Apply -and (Test-Path -LiteralPath $BackupDirectory)) { Write-Host "Originals saved in $BackupDirectory" }
 Write-Host 'UI repair done'

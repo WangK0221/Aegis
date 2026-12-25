@@ -110,6 +110,10 @@ public:
 	UPROPERTY()
 	TEnumAsByte<ETeam> Team;
 
+	// A built tower can reuse the same template as the keep.
+	UPROPERTY(SaveGame)
+	bool bIsMainTower = false;
+
 	UPROPERTY()
 	FVector Location;
 

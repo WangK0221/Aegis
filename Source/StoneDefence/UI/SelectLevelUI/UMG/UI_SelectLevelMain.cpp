@@ -1,5 +1,6 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 #include "UI_SelectLevelMain.h"
+#include "UI/AegisArt.h"
 #include "Components/CanvasPanel.h"
 #include "UI/SelectLevelUI/UMG/Button/UI_LevelButton.h"
 #include "Components/Button.h"
@@ -8,6 +9,7 @@
 void UUI_SelectLevelMain::NativeConstruct()
 {
 	Super::NativeConstruct();
+	AegisArt::StyleButton(ReturnMenuButton);
 
 	InitSelectLevelButton();
 

@@ -4,6 +4,7 @@
 
 #include "UI_MiniMapSystem.h"
 #include "StoneDefenceUtils.h"
+#include "UI/AegisArt.h"
 #include "Components/Image.h"
 #include "Components/CanvasPanel.h"
 #include "Components/CanvasPanelSlot.h"
@@ -70,74 +71,45 @@ void UUI_MiniMapSystem::NativeTick(const FGeometry& MyGeometry, float InDeltaTim
 			ImagePanelSlot->SetPosition(MinImageMapOffset);
 		}
 
-		if (!URuleOfTheGameUserSettings::GetRuleOfTheGameUserSettings()->GetRealisticMap())
+		const bool bUseMarkers = !URuleOfTheGameUserSettings::GetRuleOfTheGameUserSettings()->GetRealisticMap();
+		for (auto It = CharacterIcons.CreateIterator(); It; ++It)
 		{
-			//场景中的角色
-			for (auto& Tmp : CharacterDatas)
+			const FCharacterData* Data = CharacterDatas.Find(It.Key());
+			UCanvasPanelSlot* ExistingSlot = It.Value().Get();
+			if (!bUseMarkers || !Data || Data->Health <= 0.f || !ExistingSlot)
 			{
-				if (Tmp.Value.Health > 0.f)
-				{
-					if (!IsExistence(Tmp.Key))
-					{
-						if (UImage* Point = NewObject<UImage>(GetWorld(), UImage::StaticClass()))
-						{
-							if (UCanvasPanelSlot* PanelSlot = MiniMap->AddChildToCanvas(Point))
-							{
-								PanelSlot->SetZOrder(1.0f);
-								PanelSlot->SetAnchors(0.5f);
-								Point->SetBrushFromTexture(Tmp.Value.Icon.LoadSynchronous());
-								PanelSlot->SetSize(FVector2D(32.f));
-								PanelSlot->SetAlignment(FVector2D(.5f));
-								CharacterIcons.Add(Tmp.Key, PanelSlot);
-							}
-						}
-					}
-					else
-					{
-						if (UCanvasPanelSlot* PanelSlot = CharacterIcons[Tmp.Key].Get())
-						{
-							FVector2D MinMapPos;
-							MinMapPos.Y = ZoomSize.X - (ZoomSize.X / MapSize.BigMapRealSize.X) * Tmp.Value.Location.X + MinImageMapOffset.Y;
-							MinMapPos.X = (ZoomSize.Y / MapSize.BigMapRealSize.Y) * Tmp.Value.Location.Y + MinImageMapOffset.X;
-
-							ResetLocation(PanelSlot, MinMapPos, LocalSize2D);
-						}
-					}
-				}
-			}
-
-			TArray<FGuid> RemoveGuid;
-			for (auto& Tmp : CharacterIcons)
-			{
-				if (!CharacterDatas.Contains(Tmp.Key))
-				{
-					if (UCanvasPanelSlot* PanelSlot = CharacterIcons[Tmp.Key].Get())
-					{
-						MiniMap->RemoveChild(PanelSlot->Content);
-						RemoveGuid.Add(Tmp.Key);
-					}
-				}
-			}
-
-			for (auto& Tmp : RemoveGuid)
-			{
-				CharacterIcons.Remove(Tmp);
+				if (ExistingSlot) MiniMap->RemoveChild(ExistingSlot->Content);
+				It.RemoveCurrent();
 			}
 		}
-	}
-}
+		if (!bUseMarkers) return;
 
-bool UUI_MiniMapSystem::IsExistence(const FGuid &ID)
-{
-	for (auto &Tmp : CharacterIcons)
-	{
-		if (Tmp.Key == ID)
+		for (const auto& Entry : CharacterDatas)
 		{
-			return true;
+			const FCharacterData& Data = Entry.Value;
+			if (Data.Health <= 0.f) continue;
+
+			UCanvasPanelSlot* MarkerSlot = CharacterIcons.FindRef(Entry.Key).Get();
+			if (!MarkerSlot)
+			{
+				UImage* Point = NewObject<UImage>(this);
+				MarkerSlot = MiniMap->AddChildToCanvas(Point);
+				if (!MarkerSlot) continue;
+				Point->SetVisibility(ESlateVisibility::HitTestInvisible);
+				Point->SetBrushFromTexture(AegisArt::MapMarker(Data));
+				MarkerSlot->SetZOrder(Data.bIsMainTower ? 2 : 1);
+				MarkerSlot->SetAnchors(0.5f);
+				MarkerSlot->SetSize(FVector2D(32.f));
+				MarkerSlot->SetAlignment(FVector2D(.5f));
+				CharacterIcons.Add(Entry.Key, MarkerSlot);
+			}
+
+			FVector2D Pos;
+			Pos.Y = ZoomSize.X - (ZoomSize.X / MapSize.BigMapRealSize.X) * Data.Location.X + MinImageMapOffset.Y;
+			Pos.X = (ZoomSize.Y / MapSize.BigMapRealSize.Y) * Data.Location.Y + MinImageMapOffset.X;
+			ResetLocation(MarkerSlot, Pos, LocalSize2D);
 		}
 	}
-
-	return false;
 }
 
 void UUI_MiniMapSystem::ResetLocation(UCanvasPanelSlot* PanelSlot, const FVector2D &MinMapPos, const FVector2D &LocalSize2D)

@@ -2,10 +2,15 @@
 
 
 #include "UI_GameMenuSystem.h"
+#include "UI/AegisArt.h"
 
 void UUI_GameMenuSystem::NativeConstruct()
 {
 	Super::NativeConstruct();
+	AegisArt::StyleButton(ReturnGameButton);
+	AegisArt::StyleButton(SaveGameButton);
+	AegisArt::StyleButton(SaveSettingsButton);
+	AegisArt::StyleButton(GameQuitButton);
 
 	GameQuitButton		->OnClicked.AddDynamic(this, &UUI_GameMenuSystem::GameQuit);
 }

@@ -11,6 +11,7 @@
 #include "StoneDefenceUtils.h"
 #include "Character/Core/RuleOfTheCharacter.h"
 #include "Items/SpawnPoint.h"
+#include "Character/CharacterCore/Towers.h"
 #include "Engine/DataTable.h"
 #include "Core/GameCore/TowersDefenceGameInstance.h"
 
@@ -732,7 +733,13 @@ void AStoneDefenceGameMode::SpawnMainTowersRule()
 	{
 		if (TargetPoint->Team == ETeam::RED)
 		{
-			SpawnTowers(0,1,TargetPoint->GetActorLocation(), TargetPoint->GetActorRotation());
+			if (ATowers* Keep = SpawnTowers(0, 1, TargetPoint->GetActorLocation(), TargetPoint->GetActorRotation()))
+            {
+                if (FCharacterData* Data = Keep->GetCharacterData())
+                {
+                    Data->bIsMainTower = true;
+                }
+            }
 		}
 	}
 }

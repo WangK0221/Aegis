@@ -1,6 +1,9 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "UI_MainHall.h"
+#include "UI/AegisArt.h"
+#include "Components/Border.h"
+#include "Engine/Texture2D.h"
 #include "Kismet/GameplayStatics.h"
 #include "Components/Button.h"
 #include "UI_HallMenuSystem.h"
@@ -16,6 +19,19 @@
 void UUI_MainHall::NativeConstruct()
 {
 	Super::NativeConstruct();
+
+    if (MainBord)
+    {
+        if (UTexture2D* Background = AegisArt::HallBackground())
+        {
+            FSlateBrush Brush = MainBord->Background;
+            Brush.SetResourceObject(Background);
+            Brush.DrawAs = ESlateBrushDrawType::Image;
+            Brush.TintColor = FSlateColor(FLinearColor::White);
+            MainBord->SetBrush(Brush);
+            MainBord->SetBrushColor(FLinearColor::White);
+        }
+    }
 
 	if (HallMenuSystem)
 	{

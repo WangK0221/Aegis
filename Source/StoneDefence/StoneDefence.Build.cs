@@ -31,6 +31,21 @@ public class StoneDefence : ModuleRules
             "Landscape"
         });
 
+        if (Target.Type != TargetType.Server)
+        {
+            // Only stage the images used by AegisArt. Keep the rest of the source art out of builds.
+            foreach (string Image in new string[] {
+                "UI/Hall/T_HallBg", "UI/Hall/T_Btn_Nor", "UI/Hall/T_Btn_Hor", "UI/Hall/T_Btn_Press",
+                "UI/Game/T_Pip_Keep", "UI/Game/T_Pip_Tower", "UI/Game/T_Pip_Monster",
+                "Towers/Alice/T_Icon", "Towers/Cannon/T_Icon", "Towers/Ball/T_Icon",
+                "Skills/Character/T_Skill_Alice", "Skills/Character/T_Skill_Cannon",
+                "Skills/Character/T_Skill_Ball", "Skills/Character/T_Skill_Scout"
+            })
+            {
+                RuntimeDependencies.Add("$(ProjectDir)/Content/Aegis/" + Image + ".png", StagedFileType.UFS);
+            }
+        }
+
         if (Target.bBuildEditor == true)
         {
             PrivateDependencyModuleNames.AddRange(new string[] {

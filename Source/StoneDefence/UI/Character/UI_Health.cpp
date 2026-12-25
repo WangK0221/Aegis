@@ -2,6 +2,7 @@
 
 
 #include "UI_Health.h"
+#include "UI/AegisArt.h"
 #include "Components/TextBlock.h"
 #include "Components/ProgressBar.h"
 #include "Components/WrapBox.h"
@@ -29,9 +30,10 @@ void UUI_Health::AddSkillSlot(FGuid SkillID)
 		if (UUI_CharacterSkillSlot *SkillSlot = CreateWidget<UUI_CharacterSkillSlot>(GetWorld(), CharacterSkillSlotClass))
 		{
 			SkillSlot->GUID = SkillID;
-			if (SkillSlot->GetSkillData()->IsValid())
+			const FSkillData* Skill = SkillSlot->GetSkillData();
+			if (Skill && Skill->IsValid())
 			{
-				UTexture2D *ICONTexture = SkillSlot->GetSkillData()->Icon.LoadSynchronous();
+				UTexture2D *ICONTexture = AegisArt::SkillIcon(*Skill);
 				SkillSlot->SetTexture(ICONTexture);
 				SkillList->AddChild(SkillSlot);
 			}

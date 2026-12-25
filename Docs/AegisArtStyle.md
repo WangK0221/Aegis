@@ -16,12 +16,12 @@
 
 旧宣传图 `aegis-wardens-style-preview.jpg` 带英文标题和剑徽，只作早期氛围参考。`v2/units-skills.png` 过亮、过霓虹，不要当成品。`v2/first-watch.png` 可参考俯角和路线，地面仍锁墨青石，不要跟样张里的草地走。
 
-不要继续用现在的教程拼盘（Alice 人形布料、Cannon 原版炮、Ball 闪电球、地狱小怪贴图、占位 UMG 框）。那是教程素材，不是目标风格。
+不要继续用现在的教程拼盘（Alice 黑金晶体、Cannon 原版炮、Ball 闪电球、地狱小怪贴图、占位 UMG 框）。那是教程素材，不是目标风格。
 
 ## 为什么锁这套
 
 - 仓库已命名 Aegis，和「圣盾 / 石堡 / 守城」同一套意象，也接得上原项目名 StoneDefence。
-- 现有三座塔轮廓都能重新讲：Alice → 守誓石像，Cannon → 城防火炮，Ball → 护界法球；LittleMonster1 → 腐化幽影。图标必须对上现有网格：Alice 是人形，Cannon 是炮，Ball 是单球，小怪是地狱人形。
+- 现有三座塔轮廓都能重新讲：Alice → 守誓晶碑，Cannon → 城防火炮，Ball → 双生法球；LittleMonster1 → 腐化幽影。图标必须对上现有网格：Alice 是菱晶和四片侧翼，Cannon 是炮，Ball 是双球，小怪是地狱人形。
 - 先换 UI / 图标 / 材质，沿用现有骨架、插槽、动画，不必重做网格。
 - AI 对「有限色板 + 石材金线」批次一致性较好；二次元脸、写实毛孔、赛博霓虹最容易每张一个样。
 
@@ -29,13 +29,13 @@
 
 - 二次元抽卡风：和 Cannon 机械轮廓打架，AI 脸会漂移。
 - 写实黑暗奇幻：UI 和图标难统一，4.24 教程模型也撑不住。
-- 科幻能量盾：和石堡底子、石像布料都冲。
+- 科幻能量盾：和石堡底子、晶碑石翼都冲。
 
 ## 第一眼要看到什么
 
 **主标志**采用一枚顶边开口的旧金盾，中央竖一枚青玉菱晶。祭司的铜盘、门楼、主塔、存档印记都沿用这一个轮廓。宣传图里的剑徽仅作早期构图参考。金币可以只压盾形，普通面板不用完整圣徽。玩家技能“圣盾祭礼”保留城楼剪影，避免与主标志重复。
 
-**战场**按默认俯角 60° 验收。地面是哑光墨青石，路线比路沿亮一级，低矮垛口留出敌人脚下的空间。金缝引向主塔，腐化沿路缘生长，两者不横穿可走区域。守誓石像竖直持盾，城防火炮横向，护界法球是单枚球体。祭司肖像只用于叙事。场景边缘留出一两扇有暖光的窗。
+**战场**按默认俯角 60° 验收。地面是哑光墨青石，路线比路沿亮一级，低矮垛口留出敌人脚下的空间。金缝引向主塔，腐化沿路缘生长，两者不横穿可走区域。守誓晶碑竖直悬浮，城防火炮横向，双生法球之间留出明显空隙。祭司肖像只用于叙事。场景边缘留出一两扇有暖光的窗。
 
 **明暗顺序**从远到近为远景与地面、建筑底座、单位、瞬时攻击、文字与警告。背景避免死黑。敌方用暗血大面加小块焦橙裂口，我方用金属明边加小块青玉。灰度下要能分出塔、敌人和路。夜间保留可读的石面，黎明让光从盾顶缺口穿进来，战败时沿旧金缝出现暗血。
 
@@ -107,12 +107,12 @@ anime screenshot, cyberpunk, cute chibi, vibrant rainbow, chrome sci-fi, pixel a
 
 | 现有 | 视觉身份 | 现有路径 |
 |------|----------|----------|
-| Alice | 守誓石像 | `/Game/Character/Towers/Alice/BP/Alice_BP` |
+| Alice | 守誓晶碑 | `/Game/Character/Towers/Alice/BP/Alice_BP` |
 | Cannon | 城防火炮 | `/Game/Character/Towers/Cannon/BP/Cannon_BP` |
-| Ball | 护界法球 | `/Game/Character/Towers/Ball/BP/Ball_BP` |
+| Ball | 双生法球 | `/Game/Character/Towers/Ball/BP/Ball_BP` |
 | LittleMonster1 | 腐化幽影 | `/Game/Character/Monster/LittleMonster/LittleMonster1/BP/LittleMonster1` |
 
-网格核对（2026-12-25）：`Towers_Alice_Mesh` 含 `Alice_Body` / `Alice_Hand`；`CannonMesh` 是炮；`Ball_Mesh` 含 `Ball_Body`；`MonsterHellType_Mesh` 是地狱人形。
+网格核对（2026-12-25）依据 LOD 0 三角形和蓝图预览。Alice 为中央晶体（44 面）加四片侧翼（各 20 面），Ball 为两个球体（各 119 个顶点、180 面）。骨骼名 Body 和 Hand 用于绑定，不能据此推断人形或球数。
 
 ## 按资产类型出图
 
@@ -139,6 +139,9 @@ anime screenshot, cyberpunk, cute chibi, vibrant rainbow, chrome sci-fi, pixel a
 过关标准：缩到 HUD 实际尺寸仍能认、青玉/旧金不跟暗血打架、同一批图看起来像一套而不是五套。
 
 ## 工程注意
+
+首批运行时使用 14 张 PNG，覆盖大厅、菜单、建造与拖拽、角色技能和小地图标记。引擎导入与显示覆盖的区别见[接入记录](AegisArtChecklist.md)。晶碑与双球新图以[四格母版](AegisArtStyle/v2/crystal-twins.png)为准，上排是工事，下排是攻击。
+
 
 - 新 2D 进 `Content/Aegis/`，接到现有 UMG / DataTable 上。教程原件先留着，试金石过关再考虑删。
 - 提交 Diversion 时按路径提交（例如 `dv commit Content/Aegis Docs -m "..."`），不要无必要 `dv commit -a`。
