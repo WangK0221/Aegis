@@ -1,6 +1,6 @@
 # Aegis 美术宪法：石堡圣盾
 
-状态：**已锁定**（2026-12-25）  
+状态：**第二版 · 守夜**（2026-12-25）  
 用途：后续所有 AI 出图、人工换皮、UI 重绘，都以本文为准。  
 换皮条目、路径和勾选进度见 [AegisArtChecklist.md](AegisArtChecklist.md)。  
 仓库名 Aegis，工程和模块仍为 `StoneDefence`，不要为了改名去动模块、`.uproject` 或 C++ 模块名。  
@@ -12,14 +12,16 @@
 
 风格样张（概念预览，尚未导入 `Content/`，不要当成品 UI / 头像用）：
 
-![石堡圣盾风格样张](AegisArtStyle/aegis-wardens-style-preview.jpg)
+![第一夜战场构图](AegisArtStyle/v2/first-watch.png)
 
-不要继续用现在的教程拼盘（Alice 亮色布料、Cannon 原版炮、Ball 闪电球、地狱小怪贴图、占位 UMG 框）。那是教程素材，不是目标风格。
+旧宣传图 `aegis-wardens-style-preview.jpg` 带英文标题和剑徽，只作早期氛围参考。`v2/units-skills.png` 过亮、过霓虹，不要当成品。`v2/first-watch.png` 可参考俯角和路线，地面仍锁墨青石，不要跟样张里的草地走。
+
+不要继续用现在的教程拼盘（Alice 人形布料、Cannon 原版炮、Ball 闪电球、地狱小怪贴图、占位 UMG 框）。那是教程素材，不是目标风格。
 
 ## 为什么锁这套
 
 - 仓库已命名 Aegis，和「圣盾 / 石堡 / 守城」同一套意象，也接得上原项目名 StoneDefence。
-- 现有三座塔轮廓都能重新讲：Alice → 圣盾祭司，Cannon → 城防机弩，Ball → 护界法球；小怪本就是地狱轮廓，改成腐化斥候即可。
+- 现有三座塔轮廓都能重新讲：Alice → 守誓石像，Cannon → 城防火炮，Ball → 护界法球；LittleMonster1 → 腐化幽影。图标必须对上现有网格：Alice 是人形，Cannon 是炮，Ball 是单球，小怪是地狱人形。
 - 先换 UI / 图标 / 材质，沿用现有骨架、插槽、动画，不必重做网格。
 - AI 对「有限色板 + 石材金线」批次一致性较好；二次元脸、写实毛孔、赛博霓虹最容易每张一个样。
 
@@ -27,7 +29,17 @@
 
 - 二次元抽卡风：和 Cannon 机械轮廓打架，AI 脸会漂移。
 - 写实黑暗奇幻：UI 和图标难统一，4.24 教程模型也撑不住。
-- 科幻能量盾：和石堡底子、Alice 布料都冲。
+- 科幻能量盾：和石堡底子、石像布料都冲。
+
+## 第一眼要看到什么
+
+**主标志**采用一枚顶边开口的旧金盾，中央竖一枚青玉菱晶。祭司的铜盘、门楼、主塔、存档印记都沿用这一个轮廓。宣传图里的剑徽仅作早期构图参考。金币可以只压盾形，普通面板不用完整圣徽。玩家技能“圣盾祭礼”保留城楼剪影，避免与主标志重复。
+
+**战场**按默认俯角 60° 验收。地面是哑光墨青石，路线比路沿亮一级，低矮垛口留出敌人脚下的空间。金缝引向主塔，腐化沿路缘生长，两者不横穿可走区域。守誓石像竖直持盾，城防火炮横向，护界法球是单枚球体。祭司肖像只用于叙事。场景边缘留出一两扇有暖光的窗。
+
+**明暗顺序**从远到近为远景与地面、建筑底座、单位、瞬时攻击、文字与警告。背景避免死黑。敌方用暗血大面加小块焦橙裂口，我方用金属明边加小块青玉。灰度下要能分出塔、敌人和路。夜间保留可读的石面，黎明让光从盾顶缺口穿进来，战败时沿旧金缝出现暗血。
+
+**操作界面**同一按钮三态共用几何和留白，悬停提亮金边，按下压暗内面。64 px 主图最多一道外圈，技能只留一个动作符号。32 px 小地图去掉纹理，主塔盾形、工事菱形、怪物下三角。范围圈、边框、圆章、粒子检查实际 Alpha。石板、背景和底槽允许不透明。黄金边框不能与选中高亮争亮度。
 
 ## 色板
 
@@ -52,7 +64,7 @@
 ## 形状语言
 
 - **角色 / 塔**：现有模型能认出来。布料和金属走凿石 + 金纹，不要光滑塑料。魔法是薄薄一层青玉盾面，不是霓虹描边。
-- **敌人**：干裂岩石渗暗血缝，像城墙被腐蚀，不是卡通血、不是纯红恶魔皮。
+- **敌人**：首发幽影用空兜帽、破袍下摆和一道亮裂缝。岩甲只给重卫，鼓囊只给吐息者。
 - **场景**：湿石头城垛、金线嵌缝、缺口、暮色。不要绿油油草地、科幻抛光地板。
 - **UI**：深石框 + 细金线。九宫格能切。边角有缺口即可。不要巴洛克卷草（AI 一画花纹就崩）。样张城墙上的大面积金纹只给概念用，按钮框要更素。
 - **图标**：主体居中、石圆盘、一圈金纹，缩到 64px 仍能认。技能/建造图标当图形符号，不当插画海报。
@@ -60,10 +72,10 @@
 
 ## 英文出图后缀
 
-每张图的提示词末尾都带这一段，不要改写到认不出：
+创作时以这段为基准。技能优先读动作，敌人去掉青玉，界面文字全部交给 UMG：
 
 ```
-stylized dark fantasy, stone fortress, weathered granite, inlaid antique gold filigree, jade-teal ward magic, parchment UI text, muted, game asset, consistent art bible, limited colors ink-stone antique-gold jade-teal, no PBR photo realism, no chibi, no neon
+stylized dark fantasy, stone fortress, weathered granite, inlaid antique gold filigree, jade-teal ward magic, parchment highlights, no letters or words, muted, game asset, consistent art bible, limited colors ink-stone antique-gold jade-teal, no PBR photo realism, no chibi, no neon
 ```
 
 中文侧写「石堡圣盾、墨青石、旧金细线、青玉护盾」即可，仍以后面的英文后缀约束模型。
@@ -87,7 +99,7 @@ anime screenshot, cyberpunk, cute chibi, vibrant rainbow, chrome sci-fi, pixel a
 - 水彩晕染、水墨大留白
 - 巴洛克卷草金框（概念图墙饰可有一点，UI 框禁止）
 - 粉、电竞蓝、纯白描边
-- 继续用教程亮色 Alice / 原版 Cannon 图标当成品
+- 继续用教程原色 Alice / 原版 Cannon 图标当成品
 
 ## 现有单位怎么重新讲
 
@@ -95,10 +107,12 @@ anime screenshot, cyberpunk, cute chibi, vibrant rainbow, chrome sci-fi, pixel a
 
 | 现有 | 视觉身份 | 现有路径 |
 |------|----------|----------|
-| Alice | 圣盾祭司 | `/Game/Character/Towers/Alice/BP/Alice_BP` |
-| Cannon | 城防机弩 | `/Game/Character/Towers/Cannon/BP/Cannon_BP` |
+| Alice | 守誓石像 | `/Game/Character/Towers/Alice/BP/Alice_BP` |
+| Cannon | 城防火炮 | `/Game/Character/Towers/Cannon/BP/Cannon_BP` |
 | Ball | 护界法球 | `/Game/Character/Towers/Ball/BP/Ball_BP` |
-| LittleMonster1 | 腐化斥候 | `/Game/Character/Monster/LittleMonster/LittleMonster1/BP/LittleMonster1` |
+| LittleMonster1 | 腐化幽影 | `/Game/Character/Monster/LittleMonster/LittleMonster1/BP/LittleMonster1` |
+
+网格核对（2026-12-25）：`Towers_Alice_Mesh` 含 `Alice_Body` / `Alice_Hand`；`CannonMesh` 是炮；`Ball_Mesh` 含 `Ball_Body`；`MonsterHellType_Mesh` 是地狱人形。
 
 ## 按资产类型出图
 
@@ -118,9 +132,9 @@ anime screenshot, cyberpunk, cute chibi, vibrant rainbow, chrome sci-fi, pixel a
 
 先做一套试金石，风格过了再铺开。不要整包覆盖 `Content/`。完整条目、路径和勾选表见 [AegisArtChecklist.md](AegisArtChecklist.md)。
 
-1. 大厅背景 + 主菜单按钮三态
-2. Alice / Cannon / Ball 建造 Icon
-3. 局内 HUD 框、金币、血条、小地图外框
+1. 修复无字按钮和透明遮罩，确定第一夜战场构图
+2. 三塔、幽影、技能与小地图按轮廓匹配，按 64 / 32 px 验收
+3. 在 TestMap 先看一段石路、一座塔和一队幽影，加上血条和建造栏，再铺开其他场景
 
 过关标准：缩到 HUD 实际尺寸仍能认、青玉/旧金不跟暗血打架、同一批图看起来像一套而不是五套。
 

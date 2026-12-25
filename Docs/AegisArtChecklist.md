@@ -1,10 +1,12 @@
 # Aegis 换皮清单
 
 对照：[AegisArtStyle.md](AegisArtStyle.md)  
-风格样张：`Docs/AegisArtStyle/aegis-wardens-style-preview.jpg`（文档用，未进 `Content/`）。  
+风格样张：`Docs/AegisArtStyle/v2/first-watch.png`（构图参考，未进 `Content/`）。旧宣传图带英文，不要当成品。  
 规则：新图进 `Content/Aegis/`，接到现有 UMG / DataTable 上。**不要改 Widget 名、不要改 C++ 里写死的 `/Game/...` 路径。** 教程原素材先留着，试金石过关再考虑删。
 
 勾选：`- [ ]` 未做，`- [x]` 完成。改风格先改宪法，再改本清单里的规格。
+
+2026-12-25 复审后已按优先级修过一轮：无字石条按钮、真透明遮罩、网格对齐图标。下列勾选以修后 PNG 为准。图标身份按现有网格：Alice 人形、Cannon 炮、Ball 单球、LittleMonster1 地狱人形。尚未在编辑器里导入 / 接表。
 
 ## 怎么换
 
@@ -26,9 +28,9 @@
 
 | 做完 | ID | 资产 | 规格 | 新图路径 | 对照现有 |
 |------|----|------|------|----------|----------|
-| - [x] | T-01 | 圣盾祭司 Icon（Alice） | 512²，石圆盘，3/4 胸像或盾徽 | `Content/Aegis/Towers/Alice/T_Icon.png` | `Content/Character/Towers/Alice/Texture/Alice_ICO` |
-| - [x] | T-02 | 城防机弩 Icon（Cannon） | 512² | `Content/Aegis/Towers/Cannon/T_Icon.png` | `Content/Character/Towers/Cannon/Texture/Canon_ICO` `CannonICO` `Tower_ico_Gun` |
-| - [x] | T-03 | 护界法球 Icon（Ball） | 512² | `Content/Aegis/Towers/Ball/T_Icon.png` | `Content/Character/Towers/Ball/Texture/Ball_ICON` |
+| - [x] | T-01 | 守誓石像 Icon（Alice） | 512²，石圆盘，人形立像持圆盾 | `Content/Aegis/Towers/Alice/T_Icon.png` | `Content/Character/Towers/Alice/Texture/Alice_ICO` |
+| - [x] | T-02 | 城防火炮 Icon（Cannon） | 512²，横炮管 | `Content/Aegis/Towers/Cannon/T_Icon.png` | `Content/Character/Towers/Cannon/Texture/Canon_ICO` `CannonICO` `Tower_ico_Gun` |
+| - [x] | T-03 | 护界法球 Icon（Ball） | 512²，单枚球体 | `Content/Aegis/Towers/Ball/T_Icon.png` | `Content/Character/Towers/Ball/Texture/Ball_ICON` |
 
 现有占位（不要覆盖，表改指向新图即可）：
 
@@ -45,7 +47,7 @@
 |------|----|------|------|----------|
 | - [x] | U-01 | 大厅背景 | 1920×1080，墨青石城垛，可参考样张氛围，HUD 别跟天空走暖黄 | `Content/Aegis/UI/Hall/T_HallBg.png` |
 | - [x] | U-02 | 主菜单面板（可九宫格） | 512² 或 1024×512，深石 + 细金线 | `Content/Aegis/UI/Hall/T_MenuPanel.png` |
-| - [x] | U-03 | 主按钮 默认 / 悬停 / 按下 | 512×128 ×3 | `Content/Aegis/UI/Hall/T_Btn_Nor.png` `T_Btn_Hor.png` `T_Btn_Press.png` |
+| - [x] | U-03 | 主按钮 默认 / 悬停 / 按下 | 512×128 ×3，无字，同一套石条 | `Content/Aegis/UI/Hall/T_Btn_Nor.png` `T_Btn_Hor.png` `T_Btn_Press.png` |
 | - [x] | U-04 | 弹窗框（存档确认 / 设置共用） | 可九宫格 | `Content/Aegis/UI/Common/T_Popup.png` |
 
 对照现有按钮三态习惯：`Content/UI/Hall/System/history/Texture/Savebar_Nor` `Savebar_Hor` `Savebar_Press`。
@@ -56,11 +58,11 @@
 
 | 做完 | ID | 资产 | 规格 | 新图路径 | 对照现有 |
 |------|----|------|------|----------|----------|
-| - [x] | M-01 | 腐化斥候 Icon | 512²，暗血缝，不要纯红皮 | `Content/Aegis/Monsters/LittleMonster1/T_Icon.png` | `Content/Character/Monster/LittleMonster/LittleMonster1/Texture/Monster1` ；表：`/Game/GameData/MonsterData` |
+| - [x] | M-01 | 腐化幽影 Icon | 512²，空兜帽人形，暗血缝，不要岩甲巨怪 | `Content/Aegis/Monsters/LittleMonster1/T_Icon.png` | `Content/Character/Monster/LittleMonster/LittleMonster1/Texture/Monster1` ；表：`/Game/GameData/MonsterData` |
 
 ### 第 0 批过关
 
-PNG 已出（2026-12-25），**尚未在编辑器里导入 / 接表**。过关要接到建造栏和大厅之后再勾。
+PNG 已修（2026-12-25），**尚未在编辑器里导入 / 接表**。过关要接到建造栏和大厅之后再勾。
 
 - [ ] 三座塔 Icon 放到建造栏实际尺寸仍能分开认
 - [ ] 大厅按钮三态是同一套石头框，不是三套皮肤
@@ -77,10 +79,10 @@ PNG 已出（2026-12-25），**尚未在编辑器里导入 / 接表**。过关�
 |------|----|------|------|----------|------|
 | - [x] | G-01 | 建造槽框 | 256² 九宫格（HUD 缩到 128） | `Content/Aegis/UI/Game/T_InventorySlot.png` | `Content/UI/Game/Inventory/InventorySlot_BP` `Inventory_BP` |
 | - [x] | G-02 | 玩家技能槽框 | 256² | `Content/Aegis/UI/Game/T_SkillSlot.png` | `Content/UI/Game/Skill/SkillSlot_BP` `PlayerSkillSlot_BP` |
-| - [x] | G-03 | 金币 Icon | 256² | `Content/Aegis/UI/Game/T_Gold.png` | `UI_ToolBarSystem`（`GameGlob`） |
+| - [x] | G-03 | 金币 Icon | 256²，真透明底 | `Content/Aegis/UI/Game/T_Gold.png` | `UI_ToolBarSystem`（`GameGlob`） |
 | - [x] | G-04 | 顶栏底板 | 1920×160 可拉伸 | `Content/Aegis/UI/Game/T_ToolBar.png` | `Content/UI/Game/System/ToolBarSystem_BP` |
 | - [x] | G-05 | 波次进度条轨道 | 1024×48 可拉伸 | `Content/Aegis/UI/Game/T_WaveBar.png` | `GSQProgressBar` 背景 |
-| - [x] | G-06 | 小地图外框 | 512² | `Content/Aegis/UI/Game/T_MiniMapFrame.png` | `Content/UI/Game/System/MiniMapSystem_BP` |
+| - [x] | G-06 | 小地图外框 | 512²，中心真透明 | `Content/Aegis/UI/Game/T_MiniMapFrame.png` | `Content/UI/Game/System/MiniMapSystem_BP` |
 | - [x] | G-07 | 角色血条填充 | 512×32 苔绿可拉伸 | `Content/Aegis/UI/Game/T_HealthFill.png` | `Content/Character/UI/Health_BP` 的 Fill |
 | - [x] | G-08 | 设置按钮 | 128² | `Content/Aegis/UI/Game/T_SettingsBtn.png` | `SettingsButton` |
 | - [x] | G-09 | 暂停菜单底板 | 768×1024；四按钮复用大厅 `T_Btn_Nor/Hor/Press` | `Content/Aegis/UI/Game/T_GameMenu.png` | `Content/UI/Game/System/GameMenuSystem_BP` |
@@ -97,7 +99,7 @@ PNG 已出（2026-12-25），**尚未在编辑器里导入 / 接表**。过关�
 
 玩家技能表：`/Game/GameData/PlayerSkillData`。角色技能表：`/Game/GameData/CharacterSkillData`。本批可先换槽框，技能图形第 4 批再换。
 
-PNG 已出（2026-12-25），**尚未在编辑器里导入 / 接控件**。原图在 `Docs/AegisArtStyle/batch1/`。
+PNG 已修（2026-12-25），**尚未在编辑器里导入 / 接控件**。原图在 `Docs/AegisArtStyle/batch1/`。
 
 - [ ] 建造槽、技能槽、拖拽底缩到 64～128 仍是同一套石框
 - [ ] 金币在顶栏旁能认成货币，没有字母
@@ -113,13 +115,13 @@ PNG 已出（2026-12-25），**尚未在编辑器里导入 / 接控件**。原�
 | 做完 | ID | 资产 | 规格 | 新图路径 | 接到 |
 |------|----|------|------|----------|------|
 | - [x] | S-01 | 选关背景 | 1920×1080 | `Content/Aegis/UI/Select/T_SelectBg.png` | `SelectMain_BP` |
-| - [x] | S-02 | 关卡按钮框 | 256² 空心 | `Content/Aegis/UI/Select/T_LevelBtn.png` | `Content/UI/Select/ButtonLevel/LevelButton_BP` 的 `LevelBorder` |
-| - [x] | S-03 | 返回按钮 | 与大厅按钮同一套；默认 + 悬停 + 按下 | `Content/Aegis/UI/Select/T_Return.png` `T_Return_Hor.png` `T_Return_Press.png` | `ReturnMenuButton` |
-| - [x] | S-04 | 关卡缩略图（TestMap） | 512²，无字 | `Content/Aegis/UI/Select/T_Level_TestMap.png` | `LevelButton_BP` 内图；关卡数据 `01` `02` `03` 可先共用 |
+| - [x] | S-02 | 关卡按钮框 | 256² 空心，中心真透明 | `Content/Aegis/UI/Select/T_LevelBtn.png` | `Content/UI/Select/ButtonLevel/LevelButton_BP` 的 `LevelBorder` |
+| - [x] | S-03 | 返回按钮 | 与大厅按钮同一套；默认 + 悬停 + 按下，无字 | `Content/Aegis/UI/Select/T_Return.png` `T_Return_Hor.png` `T_Return_Press.png` | `ReturnMenuButton` |
+| - [x] | S-04 | 关卡缩略图（TestMap） | 512²，无字，墨青石地面，不要霓虹墙 | `Content/Aegis/UI/Select/T_Level_TestMap.png` | `LevelButton_BP` 内图；关卡数据 `01` `02` `03` 可先共用 |
 
 代码里开局进 `SelectMap`，关卡按钮目前一律 `OpenLevel("TestMap")`。本批只换皮，不改关卡逻辑。
 
-PNG 已出（2026-12-25），**尚未在编辑器里导入 / 接控件**。原图在 `Docs/AegisArtStyle/batch2/`。`LevelProBar` 可暂用第 1 批 `T_WaveBar` / `T_HealthFill`。
+PNG 已修（2026-12-25），**尚未在编辑器里导入 / 接控件**。原图在 `Docs/AegisArtStyle/batch2/`。`LevelProBar` 可暂用第 1 批 `T_WaveBar` / `T_HealthFill`。
 
 - [ ] 选关背景和大厅是同一座城，不是另一套黄昏
 - [ ] 关卡框套上 TestMap 缩略图后仍能认路
@@ -137,13 +139,13 @@ PNG 已出（2026-12-25），**尚未在编辑器里导入 / 接控件**。原�
 |------|----|------|------|----------|------|
 | - [x] | L-01 | 存档条三态 | 1024×128 | `Content/Aegis/UI/Hall/T_Savebar_Nor.png` `T_Savebar_Hor.png` `T_Savebar_Press.png` | `ArchivesBar_BP`；旧图 `Savebar_Nor/Hor/Press` 改引用 |
 | - [x] | L-02 | 存档系统底板 | 1280×720 | `Content/Aegis/UI/Hall/T_ArchivesPanel.png` | `ArchivesSysten_BP`（文件名拼写先不动） |
-| - [x] | L-03 | 设置页底板 / 页签 | 底板 1280×720；页签 256×64 关/开 | `T_SettingsPanel.png` `T_SettingsTab_Off.png` `T_SettingsTab_On.png` | `GameSettingsSystem_BP` 的 `AudioSettingBox` `VideoSettingsBox` `GameSettingsBox`；Save/Restore 复用大厅 `T_Btn_*` |
+| - [x] | L-03 | 设置页底板 / 页签 | 底板 1280×720；页签 256×64 关/开，要能看出石条 | `T_SettingsPanel.png` `T_SettingsTab_Off.png` `T_SettingsTab_On.png` | `GameSettingsSystem_BP` 的 `AudioSettingBox` `VideoSettingsBox` `GameSettingsBox`；Save/Restore 复用大厅 `T_Btn_*` |
 | - [x] | L-04 | 教程外壳 / 列表槽 | 底板 1280×720；槽 1024×128 | `T_TutoriaPanel.png` `T_TutoriaSlot.png` | `TutoriaSystem_BP` `TutoriaList_BP` `TutoriaSlot_BP`；播放钮复用大厅 `T_Btn_*` |
-| - [x] | L-05 | 通用弹窗 | 底板已有；确认钮三态 | `Content/Aegis/UI/Common/T_Popup.png` `T_PopupBtn_Nor/Hor/Press.png` | `Plugins/SimplePopup/Content/SimplePopup_BP` |
+| - [x] | L-05 | 通用弹窗 | 底板已有；确认钮三态无字 | `Content/Aegis/UI/Common/T_Popup.png` `T_PopupBtn_Nor/Hor/Press.png` | `Plugins/SimplePopup/Content/SimplePopup_BP` |
 
 ---
 
-PNG 已出（2026-12-25），**尚未在编辑器里导入 / 接控件**。原图在 `Docs/AegisArtStyle/batch3/`。
+PNG 已修（2026-12-25），**尚未在编辑器里导入 / 接控件**。原图在 `Docs/AegisArtStyle/batch3/`。
 
 - [ ] 存档条三态是同一块石板，不是三套皮
 - [ ] 设置页签开关态能分开，叠上 Audio/Video 字仍能读
@@ -159,15 +161,15 @@ PNG 已出（2026-12-25），**尚未在编辑器里导入 / 接控件**。原�
 
 | 做完 | ID | 资产 | 规格 | 新图路径 | 接到 |
 |------|----|------|------|----------|------|
-| - [x] | K-01 | 玩家技能 Icon ×4 | 256² 石圆盘 | `Content/Aegis/Skills/Player/T_Skill_Frost.png`（凝霜） `T_Skill_Burst.png`（崩裂） `T_Skill_Mend.png`（愈合） `T_Skill_Aegis.png`（圣盾祭礼） | `/Game/GameData/PlayerSkillData` 的 `Icon`；旧 HUD 名 Freeze / Explosion / Recovery / RecoveryMainTowers |
-| - [x] | K-02 | 角色技能 Icon ×4 | 256² | `Content/Aegis/Skills/Character/T_Skill_Alice.png` `T_Skill_Cannon.png` `T_Skill_Ball.png` `T_Skill_Scout.png` | `/Game/GameData/CharacterSkillData` 的 `Icon` |
+| - [x] | K-01 | 玩家技能 Icon ×4 | 256² 石圆盘，霜 / 裂 / 愈 / 盾能分开 | `Content/Aegis/Skills/Player/T_Skill_Frost.png`（凝霜） `T_Skill_Burst.png`（崩裂） `T_Skill_Mend.png`（愈合） `T_Skill_Aegis.png`（圣盾祭礼） | `/Game/GameData/PlayerSkillData` 的 `Icon`；旧 HUD 名 Freeze / Explosion / Recovery / RecoveryMainTowers |
+| - [x] | K-02 | 角色技能 Icon ×4 | 256²，和对应塔 / 幽影同一套轮廓 | `Content/Aegis/Skills/Character/T_Skill_Alice.png` `T_Skill_Cannon.png` `T_Skill_Ball.png` `T_Skill_Scout.png` | `/Game/GameData/CharacterSkillData` 的 `Icon` |
 | - [x] | K-03 | 技能 Tip 底板 | 512×768 | `Content/Aegis/UI/Game/T_SkillTip.png` | `Content/Character/UI/SkillTip_BP` |
 | - [x] | K-04 | 信息条底板 | 1024×160 | `Content/Aegis/UI/Game/T_GameLog.png` | `GameInfoPrintSystem_BP` 的 `TDGameLog`；飘字 `DrawText_BP` 只改颜色，本批不换网格 |
-| - [x] | K-05 | CD 遮罩贴图 | 256² 空石盘 | `Content/Aegis/UI/Game/T_CDOverlay.png` | `CDmat` 仍要在编辑器里把参数改到墨青石 + 旧金，算法不动；此图可当底贴 |
+| - [x] | K-05 | CD 遮罩贴图 | 256² 空石盘，盘外真透明 | `Content/Aegis/UI/Game/T_CDOverlay.png` | `CDmat` 仍要在编辑器里把参数改到墨青石 + 旧金，算法不动；此图可当底贴 |
 
 ---
 
-PNG 已出（2026-12-25），**尚未接到 DataTable**。原图在 `Docs/AegisArtStyle/batch4/`。
+PNG 已修（2026-12-25），**尚未接到 DataTable**。原图在 `Docs/AegisArtStyle/batch4/`。
 
 - [ ] 四张玩家技能缩到 64px 仍能分开（霜 / 裂 / 愈 / 盾）
 - [ ] 角色技能和对应塔 Icon 是一套，不是第二套脸
@@ -179,10 +181,10 @@ PNG 已出（2026-12-25），**尚未接到 DataTable**。原图在 `Docs/AegisA
 
 | 做完 | ID | 资产 | 说明 |
 |------|----|------|------|
-| - [ ] | 3-01 | Alice 材质 / 贴图 | 石灰布 + 金纹 + 青玉法术；网格和动画不动 |
-| - [ ] | 3-02 | Cannon 材质 / 贴图 | 青铜 + 石座；`CannonMesh` 骨架不动 |
-| - [ ] | 3-03 | Ball 材质 / 粒子色 | 青玉晶核，闪电改短盾纹电弧 |
-| - [ ] | 3-04 | LittleMonster1 材质 | 干裂岩 + 暗血缝 |
+| - [ ] | 3-01 | Alice 材质 / 贴图 | 石灰布 + 金纹 + 青玉盾面；网格和动画不动 |
+| - [ ] | 3-02 | Cannon 材质 / 贴图 | 青铜炮管 + 石座；`CannonMesh` 骨架不动 |
+| - [ ] | 3-03 | Ball 材质 / 粒子色 | 单枚青玉法球，闪电改短盾纹电弧 |
+| - [ ] | 3-04 | LittleMonster1 材质 | 空兜帽破袍 + 暗血缝 |
 | - [ ] | 3-05 | 子弹 / 开火粒子 | Alice / Cannon / Ball / 怪的 `*Bullet` `*OpenFile` `Thunder`，只改色和材质 |
 | - [ ] | 3-06 | HallMap / TestMap 灯光与地表 | 概念先行，不要整张重做景观 |
 | - [ ] | 3-07 | 建造范围 Mesh 材质 | `Content/CommonMaterial/blockMat` |
@@ -225,18 +227,18 @@ PNG 已出（2026-12-25），**尚未接到 DataTable**。原图在 `Docs/AegisA
 |------|----|------|----------|
 | - [x] | X-01 | 胜利 / 失败底图 | `Content/Aegis/UI/Game/T_Victory.png` `T_Defeat.png` |
 | - [x] | X-02 | 敌方血条填充 | `Content/Aegis/UI/Game/T_HealthFill_Enemy.png` |
-| - [x] | X-03 | 肉盾怪 / 远程怪 Icon | `Content/Aegis/Monsters/Brute/T_Icon.png` `Spitter/T_Icon.png` |
+| - [x] | X-03 | 裂岩重卫 / 裂囊吐息者 Icon | `Content/Aegis/Monsters/Brute/T_Icon.png` `Spitter/T_Icon.png` |
 | - [x] | X-04 | 小地图点：主塔 / 防御塔 / 怪 | `T_Pip_Keep.png` `T_Pip_Tower.png` `T_Pip_Monster.png` |
 | - [x] | X-05 | HUD 小图标：死亡 / 击杀 / 时间 / 锁 | `T_Ico_Death.png` `T_Ico_Kill.png` `T_Ico_Time.png` `T_Ico_Lock.png` |
 | - [x] | X-06 | 关闭、勾选、播放控件 | `UI/Common/T_Ico_Close.png` `T_Check_Off/On.png`；`UI/Hall/T_Ico_Play/Pause/Prev/Next.png` |
 | - [x] | X-07 | 建造范围圈 | `Content/Aegis/UI/Game/T_BuildRange.png` |
 | - [x] | X-08 | 任务底板 | `Content/Aegis/UI/Game/T_MissionPanel.png` |
-| - [x] | X-09 | 盾徽（大厅 Logo，无字） | `Content/Aegis/UI/Hall/T_Mark.png` |
+| - [x] | X-09 | 盾徽（大厅 Logo，无字，开口金盾 + 青玉菱晶） | `Content/Aegis/UI/Hall/T_Mark.png` |
 | - [x] | X-10 | 关卡缩略 02 / 03 | `Content/Aegis/UI/Select/T_Level_02.png` `T_Level_03.png` |
-| - [x] | X-11 | 粒子精灵（Cascade 可贴） | `Content/Aegis/VFX/T_SparkJade.png` `T_SparkGold.png` `T_ChipStone.png` `T_PuffBlood.png` |
+| - [x] | X-11 | 粒子精灵（Cascade 可贴，真透明底） | `Content/Aegis/VFX/T_SparkJade.png` `T_SparkGold.png` `T_ChipStone.png` `T_PuffBlood.png` |
 | - [x] | X-12 | 无缝地表（给第 5 批材质用） | `Content/Aegis/Tiles/T_Stone.png` `T_Corruption.png` |
 
-PNG 已出（2026-12-25）。原图在 `Docs/AegisArtStyle/batchX/`。
+PNG 已修（2026-12-25）。原图在 `Docs/AegisArtStyle/batchX/`。
 
 现在 **不能** 靠出 PNG 完成的：骨骼/动画、Apex 破碎、Cascade 模块参数、灯光、把贴图接到 DataTable。那些走第 5 批和编辑器。
 
