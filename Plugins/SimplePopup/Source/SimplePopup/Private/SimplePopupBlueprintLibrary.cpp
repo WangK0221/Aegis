@@ -2,6 +2,7 @@
 
 
 #include "SimplePopupBlueprintLibrary.h"
+#include "Core/UI_SimplePopup.h"
 
 FPopupHandle USimplePopupBlueprintLibrary::CreatePopup(
 	UObject* WorldContextObject,

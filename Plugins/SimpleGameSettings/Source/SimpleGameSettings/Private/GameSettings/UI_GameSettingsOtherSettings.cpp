@@ -1,5 +1,5 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "UI_GameSettingsOtherSettings.h"
+#include "GameSettings/UI_GameSettingsOtherSettings.h"
 

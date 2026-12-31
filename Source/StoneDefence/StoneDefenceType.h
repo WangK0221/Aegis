@@ -23,16 +23,16 @@ enum EGameSaveType
 UENUM(BlueprintType)
 enum class ESubmissionSkillRequestType :uint8
 {
-	AUTO,			//Éú³ÉÈ¨Á¦½»¸ø·þÎñÆ÷
-	MANUAL,			//Éú³ÉÈ¨Á¦½»¸ø¿Í»§¶¼
+	AUTO,			//ç”ŸæˆæƒåŠ›äº¤ç»™æœåŠ¡å™¨
+	MANUAL,			//ç”ŸæˆæƒåŠ›äº¤ç»™å®¢æˆ·éƒ½
 };
 
-UENUM(BlueprintType)
+UENUM(BlueprintType, meta=(ScriptName="SkillTiming"))
 enum class ESkillType :uint8
 {
-	BURST,		//Ò»´ÎÔì³ÉµÄÉËº¦
-	SECTION,	//ÔÚÒ»¶¨·¶Î§ÄÚÊôÐÔÌáÉý Ê±¼ä¹ýÀ´¾Í»¹Ô­
-	ITERATION,	//³ÖÐøÒ»¶¨Ê±¼äÄÚ½øÐÐ»Ö¸´
+	BURST,		//ä¸€æ¬¡é€ æˆçš„ä¼¤å®³
+	SECTION,	//åœ¨ä¸€å®šèŒƒå›´å†…å±žæ€§æå‡ æ—¶é—´è¿‡æ¥å°±è¿˜åŽŸ
+	ITERATION,	//æŒç»­ä¸€å®šæ—¶é—´å†…è¿›è¡Œæ¢å¤
 };
 
 UENUM(BlueprintType)
@@ -94,15 +94,15 @@ namespace EGameCharacterType
 UENUM(BlueprintType)
 enum class EBulletType :uint8
 {
-	BULLET_NONE,			//²»²úÉúÈÎºÎÐ§¹û
+	BULLET_NONE,			//ä¸äº§ç”Ÿä»»ä½•æ•ˆæžœ
 
-	BULLET_DIRECT_LINE,		//ÎÞÕÏ°­Ö±Ïß¹¥»÷
-	BULLET_LINE,			//·Ç¸ú×ÙÀàÐÍ£¬ÀàËÆÊÖÇ¹×Óµ¯£»
-	BULLET_TRACK_LINE,		//¸ú×ÙÀàÐÍ
-	BULLET_TRACK_LINE_SP,	//¸ú×ÙÀàÐÍ
-	BULLET_RANGE_LINE,		//·¶Î§ÉËº¦£¬¶ªÊÖÀ×£»
-	BULLET_RANGE,			//·¶Î§ÉËº¦£¬ÀàËÆ×Ô±¬£»
-	BULLET_CHAIN,			//Á´ÌõÀàÐÍ£¬³ÖÐøÉËº¦ÀàÐÍ;
+	BULLET_DIRECT_LINE,		//æ— éšœç¢ç›´çº¿æ”»å‡»
+	BULLET_LINE,			//éžè·Ÿè¸ªç±»åž‹ï¼Œç±»ä¼¼æ‰‹æžªå­å¼¹ï¼›
+	BULLET_TRACK_LINE,		//è·Ÿè¸ªç±»åž‹
+	BULLET_TRACK_LINE_SP,	//è·Ÿè¸ªç±»åž‹
+	BULLET_RANGE_LINE,		//èŒƒå›´ä¼¤å®³ï¼Œä¸¢æ‰‹é›·ï¼›
+	BULLET_RANGE,			//èŒƒå›´ä¼¤å®³ï¼Œç±»ä¼¼è‡ªçˆ†ï¼›
+	BULLET_CHAIN,			//é“¾æ¡ç±»åž‹ï¼ŒæŒç»­ä¼¤å®³ç±»åž‹;
 };
 
 UENUM(BlueprintType)

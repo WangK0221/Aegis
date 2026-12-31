@@ -1,8 +1,9 @@
+#include "PlayerSkillData.h"
 
 FPlayerSkillData::FPlayerSkillData()
 	:FSkillData()
 {
-
+    Init();
 }
 
 

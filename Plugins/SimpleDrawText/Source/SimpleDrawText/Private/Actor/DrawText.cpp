@@ -11,7 +11,7 @@ ADrawText::ADrawText()
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 	Widget = CreateDefaultSubobject<UWidgetComponent>(TEXT("Widget"));
-	Widget->AttachToComponent(RootComponent, FAttachmentTransformRules::KeepRelativeTransform);
+	SetRootComponent(Widget);
 }
 
 // Called when the game starts or when spawned

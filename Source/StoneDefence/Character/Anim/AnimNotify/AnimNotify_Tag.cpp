@@ -15,7 +15,7 @@ UAnimNotify_Tag::UAnimNotify_Tag()
 
 }
 
-void UAnimNotify_Tag::Notify(USkeletalMeshComponent* MeshComp, UAnimSequenceBase* Animation)
+void UAnimNotify_Tag::Notify(USkeletalMeshComponent* MeshComp, UAnimSequenceBase* Animation, const FAnimNotifyEventReference& EventReference)
 {
 	if (ARuleOfTheCharacter *CharacterActor = Cast<ARuleOfTheCharacter>(MeshComp->GetOuter()))
 	{

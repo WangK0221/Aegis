@@ -252,18 +252,18 @@ bool ATowersDefenceGameState::SetSubmissionDataType(FGuid CharacterID, int32 Ski
 	return false;
 }
 
-void ATowersDefenceGameState::AddSkill(TPair<FGuid, FCharacterData> &Owner, const FSkillData &InSkill)
+void ATowersDefenceGameState::AddSkill(TPair<FGuid, FCharacterData> &SkillOwner, const FSkillData &InSkill)
 {
-	if (!IsVerificationSkill(Owner.Value, InSkill.ID))
+	if (!IsVerificationSkill(SkillOwner.Value, InSkill.ID))
 	{
 		FGuid MySkillID = FGuid::NewGuid();
 
-		Owner.Value.AdditionalSkillData.Add(MySkillID, InSkill).ResetDuration();
+		SkillOwner.Value.AdditionalSkillData.Add(MySkillID, InSkill).ResetDuration();
 
-		//通知客户端更新添加的UI
+		//閫氱煡瀹㈡埛绔洿鏂版坊鍔犵殑UI
 		StoneDefenceUtils::CallUpdateAllClient(GetWorld(),[&](ATowersDefencePlayerController *MyPlayerController)
 		{
-			MyPlayerController->AddSkillSlot_Server(Owner.Key, MySkillID);
+			MyPlayerController->AddSkillSlot_Server(SkillOwner.Key, MySkillID);
 		});
 	}
 }

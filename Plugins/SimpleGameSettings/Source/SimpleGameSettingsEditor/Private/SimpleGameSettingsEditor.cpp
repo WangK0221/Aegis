@@ -3,7 +3,7 @@
 #include "SimpleGameSettingsEditor.h"
 #include "ISettingsModule.h"
 #include "Core/SimpleGameExtraSettings.h"
-#include "FileHelper.h"
+#include "Misc/FileHelper.h"
 #include "Core/SimpleGameExtraSettings.h"
 #include "Core/SimpleGameUserSettings.h"
 
@@ -23,7 +23,7 @@ void FSimpleGameSettingsEditorModule::StartupModule()
 			GetMutableDefault<USimpleGameExtraSettings>());
 	}
 
-	//自动替换我们自定义的GameUserSettings
+	//鑷姩鏇挎崲鎴戜滑鑷畾涔夌殑GameUserSettings
 	ReplaceGasmeUserSettingsCofig();
 }
 
@@ -54,25 +54,9 @@ void FSimpleGameSettingsEditorModule::ReplaceGasmeUserSettingsCofig()
 	
 	auto AddClass = [&](FString &GameUserSettingsClassName)
 	{
-		FString GameUserSettingsClassNameContent;
-		if (GetDefault<USimpleGameExtraSettings>()->GameUserSettingsClass.Get())
-		{
-			FString ExtraSettingsName = GetDefault<USimpleGameExtraSettings>()->GameUserSettingsClass.Get()->GetName();
-			if (ExtraSettingsName == TEXT("SimpleGameUserSettings"))
-			{
-				GameUserSettingsClassNameContent = TEXT("SimpleGameSettings.SimpleGameUserSettings");
-			}
-			else
-			{
-				GameUserSettingsClassNameContent = FString(FApp::GetProjectName()) + TEXT(".") + ExtraSettingsName;
-			}
-		}
-		else
-		{
-			GameUserSettingsClassNameContent = TEXT("SimpleGameSettings.SimpleGameUserSettings");
-		}
-
-		GameUserSettingsClassName = TEXT("GameUserSettingsClassName=/Script") / GameUserSettingsClassNameContent;
+        const UClass* SettingsClass = GetDefault<USimpleGameExtraSettings>()->GameUserSettingsClass.Get();
+        if (!SettingsClass) SettingsClass = USimpleGameUserSettings::StaticClass();
+        GameUserSettingsClassName = TEXT("GameUserSettingsClassName=") + SettingsClass->GetPathName();
 	};
 	bool bSave = false;
 

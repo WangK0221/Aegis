@@ -38,7 +38,7 @@ namespace AegisArt
         if (!Normal || !Hover || !Press) return;
 
         // Preserve layout, padding, disabled state and the original click sounds.
-        FButtonStyle Style = Button->WidgetStyle;
+        FButtonStyle Style = Button->GetStyle();
         auto SetFace = [](FSlateBrush& Brush, UTexture2D* Face)
         {
             Brush.SetResourceObject(Face);

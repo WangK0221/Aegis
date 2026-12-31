@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Data/PlayerData.h"
 #include "GameFramework/PlayerState.h"
 #include "Data/Save/PlayerSaveData.h"
 #include "Data/BuildingTowerData.h"
@@ -20,7 +21,7 @@ class STONEDEFENCE_API ATowersDefencePlayerState : public ARuleOfThePlayerState
 {
 	GENERATED_BODY()
 	
-	//Íæ¼ÒµÄ¼¼ÄÜ
+	//çŽ©å®¶çš„æŠ€èƒ½
 	UPROPERTY()
 	UDataTable* PlayerSkillDataTable;
 

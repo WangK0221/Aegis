@@ -3,7 +3,7 @@
 
 #include "UI_SkillSlot.h"
 #include "Components/Button.h"
-#include "TextBlock.h"
+#include "Components/TextBlock.h"
 #include "Global/UI_Datas.h"
 #include "GameFramework/InputSettings.h"
 #include "GameFramework/PlayerInput.h"
@@ -24,7 +24,7 @@ void UUI_SkillSlot::NativeConstruct()
 	}
 
 	KeyNumber = PlayerSkillNumber;
-	//ӳ�䰴��
+	//映射按键
 	FString PlayerSkillName = FString::Printf(TEXT("PlayerSkill_%i"), PlayerSkillNumber);
 	GetPlayerController()->InputComponent->BindAction(*PlayerSkillName, IE_Pressed, this, &UUI_SkillSlot::OnClickedWidget);
 }

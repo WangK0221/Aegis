@@ -2,9 +2,9 @@
 
 
 #include "UI_PlayerSkillSystem.h"
-#include "HorizontalBox.h"
+#include "Components/HorizontalBox.h"
 #include "Skill/UI_SkillSlot.h"
-#include "HorizontalBoxSlot.h"
+#include "Components/HorizontalBoxSlot.h"
 
 void UUI_PlayerSkillSystem::NativeConstruct()
 {

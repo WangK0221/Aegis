@@ -44,7 +44,7 @@ void UUI_MainScreen::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 {
 	Super::NativeTick(MyGeometry, InDeltaTime);
 
-	//显示角色信息
+	//鏄剧ず瑙掕壊淇℃伅
 	if (ARuleOfTheCharacter *InCharacter = Cast<ARuleOfTheCharacter>(GetPlayerController()->GetHitResult().GetActor()))
 	{
 		if (const FCharacterData *CharacterData = GetGameState()->GetCharacterData(InCharacter->GUID))
@@ -56,7 +56,7 @@ void UUI_MainScreen::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 				if (UCanvasPanelSlot* NewPanelSlot = Cast<UCanvasPanelSlot>(CharacterTip->Slot))
 				{
 					FVector2D ScrrenLocation = FVector2D::ZeroVector;
-					UWidgetLayoutLibrary::ProjectWorldLocationToWidgetPosition(GetPlayerController(), GetPlayerController()->GetHitResult().Location, ScrrenLocation);
+					UWidgetLayoutLibrary::ProjectWorldLocationToWidgetPosition(GetPlayerController(), GetPlayerController()->GetHitResult().Location, ScrrenLocation, false);
 					NewPanelSlot->SetPosition(ScrrenLocation);
 				}
 				else
@@ -75,13 +75,13 @@ void UUI_MainScreen::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 		CharacterTip->SetVisibility(ESlateVisibility::Hidden);
 	}
 
-	//显示集火对象
+	//鏄剧ず闆嗙伀瀵硅薄
 	if (ClickedTargetMonster &&  ClickedTargetMonster->IsActive())
 	{
 		if (UCanvasPanelSlot* NewPanelSlot = Cast<UCanvasPanelSlot>(FireConcentrationPoint->Slot))
 		{
 			FVector2D ScrrenLocation = FVector2D::ZeroVector;
-			UWidgetLayoutLibrary::ProjectWorldLocationToWidgetPosition(GetPlayerController(), ClickedTargetMonster->GetActorLocation(), ScrrenLocation);
+			UWidgetLayoutLibrary::ProjectWorldLocationToWidgetPosition(GetPlayerController(), ClickedTargetMonster->GetActorLocation(), ScrrenLocation, false);
 			NewPanelSlot->SetPosition(ScrrenLocation);
 			FireConcentrationPoint->SetVisibility(ESlateVisibility::HitTestInvisible);
 		}

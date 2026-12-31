@@ -22,7 +22,7 @@ struct FSkillData : public FDataCore
 	FSkillType SkillType;
 
 	UPROPERTY(EditDefaultsOnly, Category = "Skill Attribute")
-	TAssetPtr<class UTexture2D> Icon;
+	TSoftObjectPtr<class UTexture2D> Icon;
 
 	UPROPERTY(EditDefaultsOnly, Category = "Skill Attribute")
 	TSubclassOf<AActor> BulletClass;
@@ -33,19 +33,19 @@ struct FSkillData : public FDataCore
 	UPROPERTY()
 	ESubmissionSkillRequestType SubmissionSkillRequestType;
 
-	//Ìí¼Ó½ğ±Ò
+	//æ·»åŠ é‡‘å¸
 	UPROPERTY(EditDefaultsOnly, Category = "Skill Profit")
 	float Glod;
 
-	//Ìí¼ÓÉúÃüÖµ
+	//æ·»åŠ ç”Ÿå‘½å€¼
 	UPROPERTY(EditDefaultsOnly, Category = "Skill Profit")
 	float Health;
 
-	//Ìí¼Ó¹¥»÷Á¦
+	//æ·»åŠ æ”»å‡»åŠ›
 	UPROPERTY(EditDefaultsOnly, Category = "Skill Profit")
 	float PhysicalAttack;
 
-	//Ìí¼Ó»¤¼×
+	//æ·»åŠ æŠ¤ç”²
 	UPROPERTY(EditDefaultsOnly, Category = "Skill Profit")
 	float Armor;
 
@@ -55,23 +55,23 @@ struct FSkillData : public FDataCore
 	UPROPERTY(EditDefaultsOnly, Category = "Skill Profit")
 	float WalkSpeed;
 
-	//0 ´ú±íÈ«³¡¾°ËùÓĞµĞÈË 
+	//0 ä»£è¡¨å…¨åœºæ™¯æ‰€æœ‰æ•Œäºº 
 	UPROPERTY(EditDefaultsOnly, Category = "Skill Profit")
 	float AttackRange;
 
-	//¼¼ÄÜ³ÖĞøÊ±¼ä
+	//æŠ€èƒ½æŒç»­æ—¶é—´
 	UPROPERTY(EditDefaultsOnly, Category = "Dynamic Skills")
 	float MaxSkillDuration;
 
-	//¼¼ÄÜ¶Î ¼¼ÄÜĞ§¹ûÎ¬³ÖÒ»¶¨½×¶Î
+	//æŠ€èƒ½æ®µ æŠ€èƒ½æ•ˆæœç»´æŒä¸€å®šé˜¶æ®µ
 	UPROPERTY()//"Dynamic Skills"
 	float SkillDuration;
 
-	//¼¼ÄÜ¼ä¸ô ±ÈÈç Ã¿¸ôÒ»Ãë¼¤»îÒ»´Î Õâ¸öÊÇ¾ßÌåÊıÖµ Îªµü´úÀàĞÍµÄ¼¼ÄÜ×ö×¼±¸
+	//æŠ€èƒ½é—´éš” æ¯”å¦‚ æ¯éš”ä¸€ç§’æ¿€æ´»ä¸€æ¬¡ è¿™ä¸ªæ˜¯å…·ä½“æ•°å€¼ ä¸ºè¿­ä»£ç±»å‹çš„æŠ€èƒ½åšå‡†å¤‡
 	UPROPERTY()//"Dynamic Skills"
 	float SkillDurationTime;
 
-	//¼¼ÄÜ³ÖĞøÊ±¼ä
+	//æŠ€èƒ½æŒç»­æ—¶é—´
 	UPROPERTY(EditDefaultsOnly, Category = "Main Skill")
 	float CD;
 
@@ -81,16 +81,16 @@ struct FSkillData : public FDataCore
 	UPROPERTY()
 	bool bBecomeEffective;
 
-	//¶¯Ì¬¼¼ÄÜ
+	//åŠ¨æ€æŠ€èƒ½
 	float GetDurationPercent() const;
 
-	//Ö÷¼¼ÄÜ
+	//ä¸»æŠ€èƒ½
 	float GetCDPercent() const;
 
-	//Ö»·şÎñÓÚ¶¯Ì¬¼¼ÄÜ
+	//åªæœåŠ¡äºåŠ¨æ€æŠ€èƒ½
 	void ResetDuration();
 
-	//·şÎñÓÚÖ÷¼¼ÄÜ
+	//æœåŠ¡äºä¸»æŠ€èƒ½
 	void ResetCD();
 
 	friend bool operator==(const FSkillData& X, const FSkillData& Y)

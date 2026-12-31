@@ -1,6 +1,6 @@
 
 // Fill out your copyright notice in the Description page of Project Settings.
-#include "UI_GameSetingsAudio.h"
+#include "GameSettings/UI_GameSetingsAudio.h"
 #include "Core/SimpleGameUserSettings.h"
 #include "SimpleGameSettingsMacro.h"
 #include "Components/Button.h"

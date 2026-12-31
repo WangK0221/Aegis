@@ -1,6 +1,6 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-#include "UI_GameSettingsGameSetting.h"
+#include "GameSettings/UI_GameSettingsGameSetting.h"
 #include "Widget/InputKeySelectorMapping.h"
 #include "GameFramework/InputSettings.h"
 #include "Components/TextBlock.h"

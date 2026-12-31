@@ -7,7 +7,7 @@
 #include "Widgets/DeclarativeSyntaxSupport.h"
 #include "Widgets/Input/SInputKeySelector.h"
 #include "Internationalization/Internationalization.h"
-#include "SlateWrapperTypes.h"
+#include "Components/SlateWrapperTypes.h"
 
 #define LOCTEXT_NAMESPACE "SimpleUMG"
 

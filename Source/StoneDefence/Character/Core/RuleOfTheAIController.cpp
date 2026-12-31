@@ -13,7 +13,7 @@ void ARuleOfTheAIController::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	if (Role == ROLE_Authority)
+	if (HasAuthority())
 	{
 		if (ARuleOfTheCharacter *InCharacter = Cast<ARuleOfTheCharacter>(GetPawn()))
 		{

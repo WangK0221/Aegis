@@ -1,6 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-#include "SimpleGameUserSettings.h"
+#include "Core/SimpleGameUserSettings.h"
+#include "Sound/SoundClass.h"
 #include "Internationalization/Internationalization.h"
 #include "Internationalization/Culture.h"
 #include "Kismet/GameplayStatics.h"
@@ -17,7 +18,7 @@ void USimpleGameUserSettings::ApplySettings(bool bCheckForCommandLineOverrides)
 {
 	Super::ApplySettings(bCheckForCommandLineOverrides);
 
-	//¥Ê¥¢µΩ≈‰÷√
+	//Â≠òÂÇ®Âà∞ÈÖçÁΩÆ
 	SeveTDIni();
 }
 
@@ -185,10 +186,10 @@ bool USimpleGameUserSettings::GetAllSoundClass(TArray<class USoundClass*> &Sound
 		if (AmbientSound &&
 			AmbientSound->GetAudioComponent() &&
 			AmbientSound->GetAudioComponent()->Sound &&
-			AmbientSound->GetAudioComponent()->Sound->DefaultSoundClassObject
+			AmbientSound->GetAudioComponent()->Sound->GetSoundClass()
 			)
 		{
-			Sounds.Add(AmbientSound->GetAudioComponent()->Sound->DefaultSoundClassObject);
+			Sounds.Add(AmbientSound->GetAudioComponent()->Sound->GetSoundClass());
 		}
 	}
 

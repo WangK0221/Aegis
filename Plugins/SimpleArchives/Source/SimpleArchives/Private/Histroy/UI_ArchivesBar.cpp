@@ -70,7 +70,7 @@ void UUI_ArchivesBar::OnClickedWidgetDelete()
 
 void UUI_ArchivesBar::SetGameThumbnail(UTexture2D *InImage)
 {
-	if(GameThumbnail->Brush.GetResourceObject() != InImage)
+	if(GameThumbnail->GetBrush().GetResourceObject() != InImage)
 	{
 		GameThumbnail->SetColorAndOpacity(FLinearColor::White);
 		GameThumbnail->SetBrushFromTexture(InImage);

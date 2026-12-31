@@ -8,7 +8,8 @@ public class StoneDefence : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 	
-		PublicDependencyModuleNames.AddRange(new string[] 
+		PrivateIncludePaths.Add(ModuleDirectory);
+        PublicDependencyModuleNames.AddRange(new string[] 
         {
             "Core",
             "CoreUObject",
@@ -19,13 +20,13 @@ public class StoneDefence : ModuleRules
             "UMG",
             "SimpleScreenMove",
             "ApexDestruction",
+            "CascadeRuntime",
             "SimpleScrrenLoading",
             "SimpleArchives",
             "SimpleGameSettings",
             "SimpleTutoria",
             "AIModule",
             "SimpleDrawText",
-            "RawMesh",
             "ImageWrapper",
             "SimplePopup",
             "Landscape"

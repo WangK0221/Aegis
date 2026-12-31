@@ -2,6 +2,8 @@
 
 
 #include "TowersDefenceGameInstance.h"
+#include "UObject/ConstructorHelpers.h"
+#include "Global/Blueprint/GlobalConfiguration.h"
 #include "SimpleScrrenLoading.h"
 #include "Core/RuleOfTheGameState.h"
 #include "Kismet/GameplayStatics.h"
@@ -19,7 +21,19 @@ UTowersDefenceGameInstance::UTowersDefenceGameInstance()
 	, SaveSlotNumber(INDEX_NONE)
 	, GameSaveType(EGameSaveType::NONE)
 {
+    static ConstructorHelpers::FClassFinder<UGlobalConfiguration> ConfigBP(
+        TEXT("/Game/GameData/Global/GlobalConfiguration_BP"));
+    ConfigurationClass = ConfigBP.Class;
+}
 
+const UGlobalConfiguration& UTowersDefenceGameInstance::Configuration(const UWorld* World)
+{
+    const auto* Instance = World ? World->GetGameInstance<UTowersDefenceGameInstance>() : nullptr;
+    if (Instance && Instance->ConfigurationClass)
+    {
+        return *Instance->ConfigurationClass.GetDefaultObject();
+    }
+    return *GetDefault<UGlobalConfiguration>();
 }
 
 void UTowersDefenceGameInstance::Init()
@@ -57,7 +71,7 @@ bool UTowersDefenceGameInstance::OpenLevel(int32 SaveNumber)
 	{	
 		if (InSlot->bSave)
 		{
-			//´æ´¢ÎÒÃÇµÄ´æµµÊÇµÚ¼¸¸ö
+			//å­˜å‚¨æˆ‘ä»¬çš„å­˜æ¡£æ˜¯ç¬¬å‡ ä¸ª
 			SaveSlotNumber = SaveNumber;
 			GameSaveType = EGameSaveType::ARCHIVES;
 			OpenLevelOnServer(InSlot->LevelName);
@@ -100,7 +114,7 @@ bool UTowersDefenceGameInstance::SaveGameData(int32 SaveNumber)
 {
 	bool bSave = false;
 
-	//ÓÎÏ·´æ´¢
+	//æ¸¸æˆå­˜å‚¨
 	if (ARuleOfTheGameState *InGameState = GetGameState())
 	{	
 		if (FSaveSlot *InSlot = InGameState->GetSaveSlot(SaveNumber))
@@ -118,7 +132,7 @@ bool UTowersDefenceGameInstance::SaveGameData(int32 SaveNumber)
 		}
 	}
 
-	//Íæ¼ÒÊý¾Ý´æ´¢
+	//çŽ©å®¶æ•°æ®å­˜å‚¨
 	StoneDefenceUtils::CallUpdateAllBaseClient(GetSafeWorld(), [&](APlayerController *InPlayerController)
 	{
 		if (ARuleOfThePlayerState *InState = InPlayerController->GetPlayerState<ARuleOfThePlayerState>())

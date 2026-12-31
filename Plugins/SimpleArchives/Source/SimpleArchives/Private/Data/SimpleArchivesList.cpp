@@ -1,9 +1,9 @@
 #include "Data/SimpleArchivesList.h"
 #include "IImageWrapperModule.h"
-#include "ModuleManager.h"
+#include "Modules/ModuleManager.h"
 #include "IImageWrapper.h"
 #include "HAL/PlatformFilemanager.h"
-#include "FileHelper.h"
+#include "Misc/FileHelper.h"
 
 #define LOCTEXT_NAMESPACE "SaveSlot"
 
@@ -89,7 +89,7 @@ void FGameArchivesThumbnail::InitResources()
 
 void FGameArchivesThumbnail::ReleaseResources()
 {
-	//É¾³ýÎÒÃÇµÄËõÂÔÍ¼ È»ºóÇå³ýÎÒÃÇµÄÂ·¾¶
+	//åˆ é™¤æˆ‘ä»¬çš„ç¼©ç•¥å›¾ ç„¶åŽæ¸…é™¤æˆ‘ä»¬çš„è·¯å¾„
 	if (!ScrPath.IsEmpty())
 	{
 		if (FPlatformFileManager::Get().GetPlatformFile().FileExists(*ScrPath))
@@ -115,10 +115,10 @@ void FGameArchivesThumbnail::LoadTexture2D(const FString& ImagePath)
 			if (ImageWrapper.IsValid() &&
 				ImageWrapper->SetCompressed(CompressedData.GetData(), CompressedData.Num()))
 			{ 
-				const TArray<uint8>* UncompressedRGBA = nullptr;
+				TArray64<uint8> UncompressedRGBA;
 				if (ImageWrapper->GetRaw(ERGBFormat::RGBA, 8, UncompressedRGBA))
 				{
-					GameThumbnail = UTexture2D::CreateTransient(ImageWrapper->GetWidth(), ImageWrapper->GetHeight(), PF_R8G8B8A8);
+					GameThumbnail = UTexture2D::CreateTransient(ImageWrapper->GetWidth(), ImageWrapper->GetHeight(), PF_R8G8B8A8, NAME_None, UncompressedRGBA);
 					if (GameThumbnail != nullptr)
 					{
 						GameThumbnail->UpdateResource();

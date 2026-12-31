@@ -3,6 +3,7 @@
 
 
 #include "StoneDefenceGameMode.h"
+#include "Character/CharacterCore/Monsters.h"
 #include "Core/GameCore/TowersDefenceGameState.h"
 #include "Core/GameCore/TowersDefencePlayerController.h"
 #include "Core/GameCore/TowerDefenceGameCamera.h"
@@ -41,15 +42,15 @@ void AStoneDefenceGameMode::BeginPlay()
 			{	
 				InitData();
 			}
-			else //Í¨¹ı´æµµ¶ÁÈ¡µÄÊı¾İ
+			else //é€šè¿‡å­˜æ¡£è¯»å–çš„æ•°æ®
 			{
-				//´Ó´æµµÖĞ¶ÁÈ¡Êı¾İ
+				//ä»å­˜æ¡£ä¸­è¯»å–æ•°æ®
 				InitDataFormArchives();
 
-				//Çå³ı´æµµºÛ¼£
+				//æ¸…é™¤å­˜æ¡£ç—•è¿¹
 				InGameInstance->ClearSaveMark();
 
-				//»¹Ô­ÎÒÃÇ³¡¾°ÖĞµÄ½ÇÉ«
+				//è¿˜åŸæˆ‘ä»¬åœºæ™¯ä¸­çš„è§’è‰²
 				for (auto &Tmp : InGameState->GetSaveData()->CharacterDatas)
 				{
 					if (Tmp.Value.Team == ETeam::RED)
@@ -70,22 +71,22 @@ void AStoneDefenceGameMode::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 
-	//¸üĞÂÍæ¼ÒµÄÊı¾İ
+	//æ›´æ–°ç©å®¶çš„æ•°æ®
 	UpdatePlayerData(DeltaSeconds);
 
-	//¸üĞÂÓÎÏ·³¡¾°µÄ¹æÔò
+	//æ›´æ–°æ¸¸æˆåœºæ™¯çš„è§„åˆ™
 	UpdateGameData(DeltaSeconds);
 
-	//¸üĞÂÉú³É¹ÖÎï
+	//æ›´æ–°ç”Ÿæˆæ€ªç‰©
 	UpdateMonstersRule(DeltaSeconds);
 
-	//¸üĞÂ¼¼ÄÜ
+	//æ›´æ–°æŠ€èƒ½
 	UpdateSkill(DeltaSeconds);
 
-	//¸üĞÂ×°±¸À¸
+	//æ›´æ–°è£…å¤‡æ 
 	UpdateInventory(DeltaSeconds);
 
-	//¸üĞÂÍæ¼ÒµÄ¼¼ÄÜ
+	//æ›´æ–°ç©å®¶çš„æŠ€èƒ½
 	UpdatePlayerSkill(DeltaSeconds);
 }
 
@@ -110,7 +111,7 @@ void AStoneDefenceGameMode::UpdateInventory(float DeltaSeconds)
 									Tmp.Value.CurrentConstrictionTowersCD -= DeltaSeconds;
 									Tmp.Value.bCallUpdateTowersInfo = true;
 
-									//Í¨Öª¿Í»§¶Ë¸üĞÂÎÒÃÇµÄ×°±¸CD
+									//é€šçŸ¥å®¢æˆ·ç«¯æ›´æ–°æˆ‘ä»¬çš„è£…å¤‡CD
 									StoneDefenceUtils::CallUpdateAllClient(GetWorld(), [&](ATowersDefencePlayerController *MyPlayerController)
 									{
 										MyPlayerController->UpdateInventory_Client(Tmp.Key, true);
@@ -119,11 +120,11 @@ void AStoneDefenceGameMode::UpdateInventory(float DeltaSeconds)
 								else if (Tmp.Value.bCallUpdateTowersInfo)
 								{
 									Tmp.Value.bCallUpdateTowersInfo = false;
-									//×¼±¸¹¹½¨µÄËş
+									//å‡†å¤‡æ„å»ºçš„å¡”
 									Tmp.Value.TowersPerpareBuildingNumber--;
 									Tmp.Value.TowersConstructionNumber++;
 
-									//Í¨Öª¿Í»§¶Ë¸üĞÂÎÒÃÇµÄ×°±¸CD
+									//é€šçŸ¥å®¢æˆ·ç«¯æ›´æ–°æˆ‘ä»¬çš„è£…å¤‡CD
 									StoneDefenceUtils::CallUpdateAllClient(GetWorld(), [&](ATowersDefencePlayerController *MyPlayerController)
 									{
 										MyPlayerController->UpdateInventory_Client(Tmp.Key, false);
@@ -200,7 +201,7 @@ ARuleOfTheCharacter * AStoneDefenceGameMode::SpawnCharacter(
 				{
 					if (ARuleOfTheCharacter *RuleOfTheCharacter = GetWorld()->SpawnActor<ARuleOfTheCharacter>(NewClass, Loction, Rotator))
 					{
-						if (InCharacterGuid == FGuid())//ĞÂ³öÀ´µÄ¶ÔÏó
+						if (InCharacterGuid == FGuid())//æ–°å‡ºæ¥çš„å¯¹è±¡
 						{
 							RuleOfTheCharacter->ResetGUID();
 							if (FCharacterData *CharacterDataInst = InGameState->AddCharacterData(RuleOfTheCharacter->GUID, *CharacterData))
@@ -215,14 +216,14 @@ ARuleOfTheCharacter * AStoneDefenceGameMode::SpawnCharacter(
 									}
 								}
 
-								//³õÊ¼»¯±»¶¯¼¼ÄÜ
+								//åˆå§‹åŒ–è¢«åŠ¨æŠ€èƒ½
 								RuleOfTheCharacter->InitSkill();
 
-								//×¢²áÏàÓ¦µÄ¶ÓÎé
+								//æ³¨å†Œç›¸åº”çš„é˜Ÿä¼
 								RuleOfTheCharacter->RegisterTeam();
 							}
 						}
-						else //»¹Ô­µÄ¶ÔÏó
+						else //è¿˜åŸçš„å¯¹è±¡
 						{
 							RuleOfTheCharacter->GUID = InCharacterGuid;
 						}
@@ -254,7 +255,7 @@ void AStoneDefenceGameMode::UpdatePlayerSkill(float DeltaSeconds)
 							Tmp.Value.CDTime -= DeltaSeconds;
 							Tmp.Value.bBecomeEffective = true;
 
-							//Í¨Öª¿Í»§¶Ë¸üĞÂÎÒÃÇµÄ×°±¸CD
+							//é€šçŸ¥å®¢æˆ·ç«¯æ›´æ–°æˆ‘ä»¬çš„è£…å¤‡CD
 							StoneDefenceUtils::CallUpdateAllClient(GetWorld(), [&](ATowersDefencePlayerController *MyPlayerController)
 							{
 								MyPlayerController->UpdatePlayerSkill_Client(Tmp.Key, true);
@@ -264,7 +265,7 @@ void AStoneDefenceGameMode::UpdatePlayerSkill(float DeltaSeconds)
 						{
 							Tmp.Value.bBecomeEffective = false;
 
-							//Í¨Öª¿Í»§¶Ë¸üĞÂÎÒÃÇµÄ×°±¸CD
+							//é€šçŸ¥å®¢æˆ·ç«¯æ›´æ–°æˆ‘ä»¬çš„è£…å¤‡CD
 							StoneDefenceUtils::CallUpdateAllClient(GetWorld(), [&](ATowersDefencePlayerController *MyPlayerController)
 							{
 								MyPlayerController->UpdatePlayerSkill_Client(Tmp.Key, false);
@@ -281,7 +282,7 @@ void AStoneDefenceGameMode::UpdatePlayerSkill(float DeltaSeconds)
 				//	Tmp.Value.CurrentConstrictionTowersCD -= DeltaSeconds;
 				//	Tmp.Value.bCallUpdateTowersInfo = true;
 
-				//	//Í¨Öª¿Í»§¶Ë¸üĞÂÎÒÃÇµÄ×°±¸CD
+				//	//é€šçŸ¥å®¢æˆ·ç«¯æ›´æ–°æˆ‘ä»¬çš„è£…å¤‡CD
 				//	StoneDefenceUtils::CallUpdateAllClient(GetWorld(), [&](ATowersDefencePlayerController *MyPlayerController)
 				//		{
 				//			MyPlayerController->UpdateInventory_Client(Tmp.Key, true);
@@ -290,11 +291,11 @@ void AStoneDefenceGameMode::UpdatePlayerSkill(float DeltaSeconds)
 				//else if (Tmp.Value.bCallUpdateTowersInfo)
 				//{
 				//	Tmp.Value.bCallUpdateTowersInfo = false;
-				//	//×¼±¸¹¹½¨µÄËş
+				//	//å‡†å¤‡æ„å»ºçš„å¡”
 				//	Tmp.Value.TowersPerpareBuildingNumber--;
 				//	Tmp.Value.TowersConstructionNumber++;
 
-				//	//Í¨Öª¿Í»§¶Ë¸üĞÂÎÒÃÇµÄ×°±¸CD
+				//	//é€šçŸ¥å®¢æˆ·ç«¯æ›´æ–°æˆ‘ä»¬çš„è£…å¤‡CD
 				//	StoneDefenceUtils::CallUpdateAllClient(GetWorld(), [&](ATowersDefencePlayerController *MyPlayerController)
 				//		{
 				//			MyPlayerController->UpdateInventory_Client(Tmp.Key, false);
@@ -316,7 +317,7 @@ void AStoneDefenceGameMode::UpdateSkill(float DeltaSeconds)
 	if (ATowersDefenceGameState *InGameState = GetGameState<ATowersDefenceGameState>())
 	{
 	#pragma region SkillCode
-	////»ñÈ¡·¶Î§ ÓĞĞ§ÓÑ¾ü
+	////è·å–èŒƒå›´ æœ‰æ•ˆå‹å†›
 		//auto GetTeam = [&](TArray<TPair<FGuid, FCharacterData>*> &TeamArray,TPair<FGuid, FCharacterData> &Onwer,float InRange,bool bReversed = false)
 		//{
 		//	auto TeamIner = [&](TPair<FGuid, FCharacterData> &Target)
@@ -354,7 +355,7 @@ void AStoneDefenceGameMode::UpdateSkill(float DeltaSeconds)
 		//	}
 		//};
 
-		////¶à¸ö½ÇÉ«Ìí¼ÓÍ¬Ñù¼¼ÄÜ
+		////å¤šä¸ªè§’è‰²æ·»åŠ åŒæ ·æŠ€èƒ½
 		//auto AddSkills = [&](TArray<TPair<FGuid, FCharacterData>*> &RecentForces, FSkillData &InSkill)
 		//{
 		//	for (auto &CharacterElement : RecentForces)
@@ -363,7 +364,7 @@ void AStoneDefenceGameMode::UpdateSkill(float DeltaSeconds)
 		//	}
 		//};
 
-		////Ñ°ÕÒ×î½üµÄÄÇ¸öÊı¾İÄ¿±ê
+		////å¯»æ‰¾æœ€è¿‘çš„é‚£ä¸ªæ•°æ®ç›®æ ‡
 		//auto FindRangeTargetRecently = [&](const TPair<FGuid, FCharacterData> &Owner,bool bReversed = false) ->TPair<FGuid, FCharacterData>*
 		//{
 		//	float TargetDistance = 99999999;
@@ -384,11 +385,11 @@ void AStoneDefenceGameMode::UpdateSkill(float DeltaSeconds)
 
 		//	for (auto &Tmp : InGameState->GetSaveData()->CharacterDatas)
 		//	{
-		//		if (Owner.Key != Tmp.Key) //ÅÅ³ı×Ô¼º
+		//		if (Owner.Key != Tmp.Key) //æ’é™¤è‡ªå·±
 		//		{
 		//			if (bReversed)
 		//			{
-		//				//Ñ°ÕÒµĞÈË
+		//				//å¯»æ‰¾æ•Œäºº
 		//				if (Owner.Value.Team != Tmp.Value.Team)
 		//				{
 		//					InitTargetRecently(Tmp);
@@ -396,7 +397,7 @@ void AStoneDefenceGameMode::UpdateSkill(float DeltaSeconds)
 		//			}
 		//			else
 		//			{
-		//				//Ñ°ÕÒÓÑ¾ü
+		//				//å¯»æ‰¾å‹å†›
 		//				if (Owner.Value.Team == Tmp.Value.Team)
 		//				{
 		//					InitTargetRecently(Tmp);
@@ -419,7 +420,7 @@ void AStoneDefenceGameMode::UpdateSkill(float DeltaSeconds)
 		//	return nullptr;
 		//};
 
-		////»ñÈ¡µÄÄ£°å
+		////è·å–çš„æ¨¡æ¿
 		//const TArray<FSkillData*> &SkillDataTemplate = InGameState->GetSkillDataFormTable();
 #pragma endregion SkillCode
 	
@@ -427,7 +428,7 @@ void AStoneDefenceGameMode::UpdateSkill(float DeltaSeconds)
 		{
 			if (Tmp.Value.Health > 0.f)
 			{	
-				//¼ÆËãºÍ¸üĞÂ
+				//è®¡ç®—å’Œæ›´æ–°
 				TArray<FGuid> RemoveSkill;
 				for (auto &SkillTmp : Tmp.Value.AdditionalSkillData)
 				{
@@ -438,7 +439,7 @@ void AStoneDefenceGameMode::UpdateSkill(float DeltaSeconds)
 						RemoveSkill.Add(SkillTmp.Key);
 					}
 
-					//Ê±¼äµ½ÁË×ÔÈ¼ÒÆ³ı
+					//æ—¶é—´åˆ°äº†è‡ªç‡ƒç§»é™¤
 					if (SkillTmp.Value.SkillType.SkillType == ESkillType::SECTION ||
 						SkillTmp.Value.SkillType.SkillType == ESkillType::ITERATION)
 					{
@@ -449,7 +450,7 @@ void AStoneDefenceGameMode::UpdateSkill(float DeltaSeconds)
 						}
 					}
 
-					//µü´ú ½øĞĞ³ÖĞø¸üĞÂ¼¼ÄÜ
+					//è¿­ä»£ è¿›è¡ŒæŒç»­æ›´æ–°æŠ€èƒ½
 					if (SkillTmp.Value.SkillType.SkillType == ESkillType::ITERATION)
 					{
 						SkillTmp.Value.SkillDurationTime += DeltaSeconds;
@@ -457,7 +458,7 @@ void AStoneDefenceGameMode::UpdateSkill(float DeltaSeconds)
 						{
 							SkillTmp.Value.SkillDurationTime = 0.0f;
 
-							//Call¿Í»§¶Ë ½øĞĞÌØĞ§×Óµ¯²¥·Å
+							//Callå®¢æˆ·ç«¯ è¿›è¡Œç‰¹æ•ˆå­å¼¹æ’­æ”¾
 							StoneDefenceUtils::CallUpdateAllClient(GetWorld(), [&](ATowersDefencePlayerController *MyPlayerController)
 							{
 								MyPlayerController->SpawnBullet_Client(Tmp.Key, SkillTmp.Value.ID);
@@ -466,10 +467,10 @@ void AStoneDefenceGameMode::UpdateSkill(float DeltaSeconds)
 					}
 				}
 
-				//ÇåÀí
+				//æ¸…ç†
 				for (FGuid &RemoveID : RemoveSkill)
 				{
-					//Í¨Öª¿Í»§¶ËÕâ±ßÒÆ³ıÎÒÃÇµÄ¼¼ÄÜ
+					//é€šçŸ¥å®¢æˆ·ç«¯è¿™è¾¹ç§»é™¤æˆ‘ä»¬çš„æŠ€èƒ½
 					StoneDefenceUtils::CallUpdateAllClient(GetWorld(),[&](ATowersDefencePlayerController *MyPlayerController)
 					{
 						MyPlayerController->RemoveSkillSlot_Server(Tmp.Key,RemoveID);
@@ -480,11 +481,11 @@ void AStoneDefenceGameMode::UpdateSkill(float DeltaSeconds)
 
 				TArray<FSkillData> RemoveSkills;
 
-				//Ö÷¼¼ÄÜµÄÊÍ·Å
+				//ä¸»æŠ€èƒ½çš„é‡Šæ”¾
 				for (auto &InSkill : Tmp.Value.CharacterSkill)
 				{
 					InSkill.CDTime += DeltaSeconds;
-					//´¥·¢
+					//è§¦å‘
 					if (InSkill.CDTime >= InSkill.CD)
 					{
 						InSkill.CDTime = 0.0f;
@@ -541,7 +542,7 @@ void AStoneDefenceGameMode::UpdateSkill(float DeltaSeconds)
 
 					if (InSkill.SubmissionSkillRequestType == ESubmissionSkillRequestType::AUTO)
 					{
-						//Call¿Í»§¶Ë ½øĞĞÌØĞ§×Óµ¯²¥·Å
+						//Callå®¢æˆ·ç«¯ è¿›è¡Œç‰¹æ•ˆå­å¼¹æ’­æ”¾
 						StoneDefenceUtils::CallUpdateAllClient(GetWorld(), [&](ATowersDefencePlayerController *MyPlayerController)
 						{
 							MyPlayerController->SpawnBullet_Client(Tmp.Key, InSkill.ID);
@@ -581,7 +582,7 @@ int32 GetMonsterLevel(UWorld *InWorld)
 		{
 			if (Tmp->IsActive())
 			{
-				//ÄÃµ½µÈ¼¶
+				//æ‹¿åˆ°ç­‰çº§
 				DifficultyDetermination.Level += (float)Tmp->GetCharacterData()->Lv;
 				DifficultyDetermination.Attack += Tmp->GetCharacterData()->GetAttack();
 				DifficultyDetermination.Defense += Tmp->GetCharacterData()->GetArmor();
@@ -589,9 +590,9 @@ int32 GetMonsterLevel(UWorld *InWorld)
 			}
 		}
 
-		DifficultyDetermination.Level /= Index; //Æ½¾ùÖµ´ú±í×Å ¹ÖÎïµÄÆğÊ¼µÈ¼¶
-		DifficultyDetermination.Attack /= Index; //¹¥»÷Á¦Æ½¾ùÖµ
-		DifficultyDetermination.Defense /= Index; //·ÀÓùÁ¦Æ½¾ùÖµ
+		DifficultyDetermination.Level /= Index; //å¹³å‡å€¼ä»£è¡¨ç€ æ€ªç‰©çš„èµ·å§‹ç­‰çº§
+		DifficultyDetermination.Attack /= Index; //æ”»å‡»åŠ›å¹³å‡å€¼
+		DifficultyDetermination.Defense /= Index; //é˜²å¾¡åŠ›å¹³å‡å€¼
 
 		for (ARuleOfTheCharacter *Tmp : RuleOfTheCharacter)
 		{
@@ -633,9 +634,9 @@ void AStoneDefenceGameMode::UpdateMonstersRule(float DeltaSeconds)
 {
 	if (ATowersDefenceGameState *InGameState = GetGameState<ATowersDefenceGameState>())
 	{
-		if (!InGameState->GetGameData().bCurrentLevelMissionSuccess)//µ±Ç°¹Ø¿¨ÊÇ·ñÊ¤Àû
+		if (!InGameState->GetGameData().bCurrentLevelMissionSuccess)//å½“å‰å…³å¡æ˜¯å¦èƒœåˆ©
 		{
-			if (!InGameState->GetGameData().bGameOver)//Êäµô±ÈÈüÃ»
+			if (!InGameState->GetGameData().bGameOver)//è¾“æ‰æ¯”èµ›æ²¡
 			{
 				if (InGameState->GetGameData().PerNumberOfMonsters.Num())
 				{
@@ -681,7 +682,7 @@ void AStoneDefenceGameMode::UpdatePlayerData(float DeltaSeconds)
 			{
 				if (ATowersDefencePlayerState *InPlayerState = MyPlayerController->GetPlayerState<ATowersDefencePlayerState>())
 				{
-					//ÓÎÏ·½ğ±Ò¸üĞÂ
+					//æ¸¸æˆé‡‘å¸æ›´æ–°
 					InPlayerState->GetPlayerData().GameGoldTime += DeltaSeconds;
 					if (InPlayerState->GetPlayerData().IsAllowIncrease())
 					{
@@ -748,18 +749,18 @@ void AStoneDefenceGameMode::InitDataFormArchives()
 {
 	if (ATowersDefenceGameState *InGameState = GetGameState<ATowersDefenceGameState>())
 	{
-		//³õÊ¼»¯ÓÎÏ·Êı¾İ
+		//åˆå§‹åŒ–æ¸¸æˆæ•°æ®
 		InGameState->GetSaveData();
 
-		//³õÊ¼»¯´æ´¢µÄÁĞ±í
+		//åˆå§‹åŒ–å­˜å‚¨çš„åˆ—è¡¨
 		InGameState->GetGameSaveSlotList();
 
-		//³õÊ¼»¯Íæ¼ÒÊı¾İ±í
+		//åˆå§‹åŒ–ç©å®¶æ•°æ®è¡¨
 		StoneDefenceUtils::CallUpdateAllClient(GetWorld(), [&](ATowersDefencePlayerController *MyPlayerController)
 		{
 			if (ATowersDefencePlayerState *InPlayerState = MyPlayerController->GetPlayerState<ATowersDefencePlayerState>())
 			{
-				InPlayerState->GetSaveData();//³õÊ¼»¯Íæ¼ÒÊı¾İ±í
+				InPlayerState->GetSaveData();//åˆå§‹åŒ–ç©å®¶æ•°æ®è¡¨
 			}
 		});
 	}
@@ -770,7 +771,7 @@ void AStoneDefenceGameMode::InitData()
 	if (ATowersDefenceGameState *InGameState = GetGameState<ATowersDefenceGameState>())
 	{
 		InGameState->GetGameData().AssignedMonsterAmount();
-		//Éú³ÉÖ÷Ëş
+		//ç”Ÿæˆä¸»å¡”
 		SpawnMainTowersRule();
 	}
 }

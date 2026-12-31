@@ -3,7 +3,7 @@
 
 #include "UI_TutoriaSystem.h"
 #include "Tutoria/UI_TutoriaSlot.h"
-#include "MediaAssets/Public/MediaPlayer.h"
+#include "MediaPlayer.h"
 #include "Components/Image.h"
 #include "Components/CheckBox.h"
 #include "Components/Slider.h"

@@ -43,7 +43,7 @@ public:
 	virtual void NativeConstruct()override;
 	virtual void NativeDestruct() override;
 
-	//ºô½Ğ´°¿Ú
+	//å‘¼å«çª—å£
 	void BindWindows(TFunction<void(FSimpleDelegate)>);
 
 	bool GetArchivesBarArray(TArray<UUI_ArchivesBar*> &InArchivesBars);
@@ -53,7 +53,7 @@ protected:
 
 	void CallAllCkeckBox(UUI_ArchivesBar* OwnerArchivesBar);
 
-	void ResetArchivesBar(UUI_ArchivesBar* InArchivesBar, const FSaveSlot *InData);
+	void ResetArchivesBar(UUI_ArchivesBar* InArchivesBar, const struct FSaveSlot *InData);
 
 private:
 	void CallAllArchivesBar(TFunction<void(UUI_ArchivesBar* InArchivesBar)>);

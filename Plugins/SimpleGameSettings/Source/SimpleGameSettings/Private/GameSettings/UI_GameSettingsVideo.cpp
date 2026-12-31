@@ -1,5 +1,5 @@
 // Fill out your copyright notice in the Description page of Project Settings.
-#include "UI_GameSettingsVideo.h"
+#include "GameSettings/UI_GameSettingsVideo.h"
 #include "Core/SimpleGameUserSettings.h"
 #include "Components/ComboBoxString.h"
 #include "Components/CheckBox.h"
@@ -29,7 +29,7 @@ void UUI_GameSettingsVideo::NativeConstruct()
 	BindSelectionChanged(ResolutionBoxString);
 	BindSelectionChanged(LanguageString);
 
-	//ÓïÑÔÉèÖÃ
+	//è¯­è¨€è®¾ç½®
 	LanguageString->SetSelectedOption(USimpleGameUserSettings::GetSimpleGameUserSettings()->GetCurrentLanguageType());
 }
 
@@ -215,25 +215,25 @@ void UUI_GameSettingsVideo::SetFrameRateLimit(float NewValue)
 
 void UUI_GameSettingsVideo::ChangedValue(float InValue)
 {
-	UpdateAttibeLevel(AntiAliasingSlider, AntiAliasingText);	//¾â³Ý
-	UpdateAttibeLevel(ShadowQualitySlider, ShadowQualityText);//ÒõÓ°
-	UpdateAttibeLevel(TextureQualitySlider, TextureQualityText);//ÌùÍ¼
-	UpdateAttibeLevel(PostProcessingSlider, PostProcessingText);//ºóÆÚ
-	UpdateAttibeLevel(EffectsSlider, EffectsText);//ÌØÐ§
-	UpdateAttibeLevel(FoliageSlider, FoliageText);//Ö²±»
-	UpdateAttibeLevel(ViewDistanceSlider, ViewDistanceText);//ÊÓ¾à
+	UpdateAttibeLevel(AntiAliasingSlider, AntiAliasingText);	//é”¯é½¿
+	UpdateAttibeLevel(ShadowQualitySlider, ShadowQualityText);//é˜´å½±
+	UpdateAttibeLevel(TextureQualitySlider, TextureQualityText);//è´´å›¾
+	UpdateAttibeLevel(PostProcessingSlider, PostProcessingText);//åŽæœŸ
+	UpdateAttibeLevel(EffectsSlider, EffectsText);//ç‰¹æ•ˆ
+	UpdateAttibeLevel(FoliageSlider, FoliageText);//æ¤è¢«
+	UpdateAttibeLevel(ViewDistanceSlider, ViewDistanceText);//è§†è·
 	UpdateAttibeLevel(ShadingSlider, ShadingText);//Shading
 }
 
 void UUI_GameSettingsVideo::SelectionChanged(FString SelectedItem, ESelectInfo::Type SelectionType)
 {
-	//¸üÐÂÓïÑÔ
+	//æ›´æ–°è¯­è¨€
 	{
 		FString LanguageTmp = LanguageString->GetSelectedOption();
 		USimpleGameUserSettings::GetSimpleGameUserSettings()->SetCurrentLanguage(LanguageTmp);
 	}
 
-	//¸üÐÂ·Ö±æÂÊ
+	//æ›´æ–°åˆ†è¾¨çŽ‡
 	{
 		FIntPoint ResolutionPoint;
 		FString ResolutionTmp = ResolutionBoxString->GetSelectedOption();

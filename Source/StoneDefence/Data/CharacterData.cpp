@@ -4,7 +4,7 @@
 FCharacterData::FCharacterData()
 	:Super()
 {
-
+    Init();
 }
 
 void FCharacterData::Init()
@@ -54,7 +54,7 @@ void FCharacterData::UpdateHealth()
 bool FCharacterData::UpdateEP(float InExp)
 {
 	EmpircalValue += InExp;
-	if (EmpircalValue >= MaxEmpircalValue) //ÎÒÃÇÉı¼¶
+	if (EmpircalValue >= MaxEmpircalValue) //æˆ‘ä»¬å‡çº§
 	{
 		EmpircalValue -= MaxEmpircalValue;
 		UpdateLevel();
@@ -67,7 +67,7 @@ bool FCharacterData::UpdateEP(float InExp)
 
 void FCharacterData::UpdateLevel()
 {
-	//±»¶¯¼¼ÄÜ¼Ó³É
+	//è¢«åŠ¨æŠ€èƒ½åŠ æˆ
 	float Coefficient = .1f;
 
 	Lv++;

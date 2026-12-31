@@ -9,22 +9,23 @@
 
 class ARuleOfTheCharacter;
 class USplineComponent;
+class UParticleSystem;
 struct FSkillData;
-//¼¼ÄÜÊµÀı
+//æŠ€èƒ½å®ä¾‹
 UCLASS()
 class STONEDEFENCE_API ARuleOfTheBullet : public AActor
 {
 	GENERATED_BODY()
 
-	//Åö×²ºĞ×Ó
+	//ç¢°æ’ç›’å­
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "BaseAttrubute", meta = (AllowPrivateAccess = "true"))
 	class USphereComponent* BoxDamage;
 
-	//×÷Îª¸ù×é¼ş
+	//ä½œä¸ºæ ¹ç»„ä»¶
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "BaseAttrubute", meta = (AllowPrivateAccess = "true"))
 	class USceneComponent* RootBullet;
 
-	//¾ßÓĞÒÆ¶¯ÊôĞÔµÄ×é¼ş
+	//å…·æœ‰ç§»åŠ¨å±æ€§çš„ç»„ä»¶
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "BaseAttrubute", meta = (AllowPrivateAccess = "true"))
 	class UProjectileMovementComponent* ProjectileMovement;
 
@@ -33,16 +34,16 @@ public:
 	int32 SkillID;
 
 	UPROPERTY(EditDefaultsOnly, Category = "Bullet")
-	TEnumAsByte<EBulletType> BulletType;
+	EBulletType BulletType;
 
 	UPROPERTY()
 	ESubmissionSkillRequestType SubmissionSkillRequestType;
 
-	//×Óµ¯µÄÉËº¦ÌØĞ§(Åö×²ºó²úÉúµÄÌØĞ§)
+	//å­å¼¹çš„ä¼¤å®³ç‰¹æ•ˆ(ç¢°æ’åäº§ç”Ÿçš„ç‰¹æ•ˆ)
 	UPROPERTY(EditDefaultsOnly, Category = "Bullet")
 	UParticleSystem* DamgageParticle;
 
-	//¿ª»ğÌØĞ§
+	//å¼€ç«ç‰¹æ•ˆ
 	UPROPERTY(EditDefaultsOnly, Category = "Bullet")
 	UParticleSystem* OpenFireParticle;
 

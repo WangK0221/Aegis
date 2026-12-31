@@ -9,7 +9,7 @@ void FSimpleSlateSoundDevice::PlaySound(const FSlateSound& Sound, int32 UserInde
 {
 	if (GEngine && Sound.GetResourceObject() != nullptr)
 	{
-		if (FAudioDevice* const AudioDevice = GEngine->GetActiveAudioDevice())
+		if (FAudioDeviceHandle AudioDevice = GEngine->GetActiveAudioDevice())
 		{
 			if (USoundBase* const SoundResource = Cast<USoundBase>(Sound.GetResourceObject()))
 			{

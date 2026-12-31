@@ -12,8 +12,8 @@ UAnimNotify_SpawnBullet::UAnimNotify_SpawnBullet()
 	:Super()
 {
 
+InSocketName = TEXT("OpenFire");
 #if WITH_EDITORONLY_DATA
-	InSocketName = TEXT("OpenFire");
 	NotifyColor = FColor(196, 142, 255, 255);
 #endif // WITH_EDITORONLY_DATA
 }
@@ -30,21 +30,20 @@ FString UAnimNotify_SpawnBullet::GetNotifyName_Implementation() const
 	}
 }
 
-void UAnimNotify_SpawnBullet::Notify(USkeletalMeshComponent* MeshComp, UAnimSequenceBase* Animation)
+void UAnimNotify_SpawnBullet::Notify(USkeletalMeshComponent* MeshComp, UAnimSequenceBase* Animation, const FAnimNotifyEventReference& EventReference)
 {
-#if WITH_EDITOR
-	FVector ComponentLocation = MeshComp->GetSocketLocation(InSocketName);
-	FRotator ComponentRotation = MeshComp->GetSocketRotation(InSocketName);	
-#else
-	FVector ComponentLocation = Character->GetFirePoint()->GetComponentLocation();
-	FRotator ComponentRotation = Character->GetFirePoint()->GetComponentRotation();
-#endif
- 	if (AActor *Character = Cast<AActor>(MeshComp->GetOuter()))
-	{
-		if (ARuleOfTheBullet *Bullet = StoneDefenceUtils::SpawnBullet(Character->GetWorld(), Cast<APawn>(Character), BulletClass, ComponentLocation, ComponentRotation))
-		{
-			Bullet->SubmissionSkillRequestType = ESubmissionSkillRequestType::MANUAL;
-			Bullet->InitSkill();
-		}
-	}
+    auto* Character = MeshComp ? Cast<ARuleOfTheCharacter>(MeshComp->GetOwner()) : nullptr;
+    if (!Character || !BulletClass || !Character->GetWorld()->IsGameWorld()) return;
+
+    FTransform Muzzle = MeshComp->GetSocketTransform(InSocketName);
+    if (!MeshComp->DoesSocketExist(InSocketName) && Character->GetFirePoint())
+    {
+        Muzzle = Character->GetFirePoint()->GetComponentTransform();
+    }
+    if (auto* Bullet = StoneDefenceUtils::SpawnBullet(Character->GetWorld(), Character, BulletClass,
+        Muzzle.GetLocation(), Muzzle.Rotator()))
+    {
+        Bullet->SubmissionSkillRequestType = ESubmissionSkillRequestType::MANUAL;
+        Bullet->InitSkill();
+    }
 }

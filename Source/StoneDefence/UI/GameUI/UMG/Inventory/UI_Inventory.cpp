@@ -2,6 +2,7 @@
 
 
 #include "UI_Inventory.h"
+#include "Character/CharacterCore/Towers.h"
 #include "Components/UniformGridSlot.h"
 #include "UI/GameUI/UMG/Inventory/UI_InventorySlot.h"
 #include "Components/UniformGridPanel.h"
@@ -85,12 +86,14 @@ void UUI_Inventory::SpawnTowersDollPressed()
 			int32 TowersID = GetBuildingTower().TowerID;
 			if (AStaticMeshActor * MeshActor = StoneDefenceUtils::SpawnTowersDoll(GetWorld(),TowersID))
 			{
-				for (int32 i =0; i < MeshActor->GetStaticMeshComponent()->GetNumMaterials();i++)
-				{
-					MeshActor->GetStaticMeshComponent()->SetMaterial(i, DollMaterial);
-				}
-				
-				TowerDoll = MeshActor;
+				for (auto* Mesh : TInlineComponentArray<UMeshComponent*>(MeshActor))
+                {
+                    for (int32 MaterialIndex = 0; MaterialIndex < Mesh->GetNumMaterials(); ++MaterialIndex)
+                    {
+                        Mesh->SetMaterial(MaterialIndex, DollMaterial);
+                    }
+                }
+                TowerDoll = MeshActor;
 			}		
 		}
 	}
@@ -106,10 +109,10 @@ void UUI_Inventory::SpawnTowersDollReleased()
 			{
 				if (AActor *CharacterActor = GetPlayerController()->SpawnTowers(GetBuildingTower().TowerID,1, TowerDoll->GetActorLocation(), TowerDoll->GetActorRotation()))
 				{
-					//Í¨Öª·þÎñÆ÷ ¸üÐÂ¹¹½¨ËþµÄÊýÁ¿
+					//é€šçŸ¥æœåŠ¡å™¨ æ›´æ–°æž„å»ºå¡”çš„æ•°é‡
 					GetPlayerState()->TowersConstructionNumber(TowerICOGUID);
 
-					//Í¨Öª¿Í»§¶Ë¸üÐÂ
+					//é€šçŸ¥å®¢æˆ·ç«¯æ›´æ–°
 					CallInventorySlotBreak([&](UUI_InventorySlot* InInventorySlot)
 					{
 						if (InInventorySlot->GUID == TowerICOGUID)

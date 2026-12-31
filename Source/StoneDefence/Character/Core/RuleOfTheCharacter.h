@@ -23,11 +23,11 @@ class STONEDEFENCE_API ARuleOfTheCharacter : public ACharacter,public IRuleChara
 {
 	GENERATED_BODY()
 
-	//ÉäÏß²¶×½¶ÔÏó
+	//å°„çº¿æ•æ‰å¯¹è±¡
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "BaseAttrubute", meta = (AllowPrivateAccess = "true"))
 	UBoxComponent *TraceShowCharacterInformation;
 
-	//¿ª»ğµã
+	//å¼€ç«ç‚¹
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "BaseAttrubute", meta = (AllowPrivateAccess = "true"))
 	UArrowComponent *OpenFriePoint;
 
@@ -49,7 +49,7 @@ public:
 	UPROPERTY(EditDefaultsOnly, Category = Type)
 	TEnumAsByte<EGameCharacterType::Type>  CharacterType;
 
-	//±»¶¯¼¼ÄÜ
+	//è¢«åŠ¨æŠ€èƒ½
 	UPROPERTY(EditDefaultsOnly, Category = "Skill")
 	TArray<int32> SkillIDs;
 public:
@@ -90,7 +90,7 @@ protected:
 public:
 	void UpdateUI();
 
-	//¸üĞÂ±»¶¯¼¼ÄÜ
+	//æ›´æ–°è¢«åŠ¨æŠ€èƒ½
 	void UpdateSkill(int32);
 
 	UFUNCTION(/*Client*/)
@@ -98,9 +98,9 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Add Skill request")
 	void SubmissionSkillRequest(int32 SkillID);
-	//½ÇÉ«ÊôĞÔ
+	//è§’è‰²å±æ€§
 public:
-	//ÓÉ·şÎñÆ÷µ÷ÓÃ
+	//ç”±æœåŠ¡å™¨è°ƒç”¨
 	virtual void RegisterTeam() {}
 
 	virtual EGameCharacterType::Type GetCharacterType();
@@ -111,7 +111,7 @@ public:
 	virtual FCharacterData *GetCharacterData();
 
 	UFUNCTION(Blueprintable, BlueprintPure, Category = "Towers|Test")
-	UStaticMesh *GetDollMesh(FTransform &Transform,int32 MeshID);
+	UStaticMesh *GetDollMesh(FTransform &Transform);
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;

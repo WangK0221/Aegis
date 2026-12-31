@@ -30,7 +30,7 @@ void UUI_SimplePopup::InitPopup()
 		EHorizontalAlignment HorizontalAlignment,
 		EVerticalAlignment VerticalAlignment,
 		FSlateChildSize SlateChildSize,
-		FMargin Padding = FMargin())
+		FMargin ButtonPadding = FMargin())
 	{
 		if (UButton *NewButton = NewObject<UButton>(this, UButton::StaticClass()))
 		{
@@ -39,7 +39,7 @@ void UUI_SimplePopup::InitPopup()
 			{
 				HorizontalBoxSlot->SetHorizontalAlignment(HorizontalAlignment);
 				HorizontalBoxSlot->SetVerticalAlignment(VerticalAlignment);
-				HorizontalBoxSlot->SetPadding(Padding);
+				HorizontalBoxSlot->SetPadding(ButtonPadding);
 				HorizontalBoxSlot->SetSize(SlateChildSize);
 			}
 

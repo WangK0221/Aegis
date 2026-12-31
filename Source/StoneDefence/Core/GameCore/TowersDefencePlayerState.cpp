@@ -2,6 +2,7 @@
 
 
 #include "TowersDefencePlayerState.h"
+#include "StoneDefenceMacro.h"
 #include "Kismet/GameplayStatics.h"
 #include "Data/PlayerData.h"
 #include "UObject/ConstructorHelpers.h"
@@ -95,7 +96,7 @@ void ATowersDefencePlayerState::UsePlayerSkill(const FGuid &SlotID)
 		{
 			InData->SkillNumber--;
 			InData->ResetCD();
-			//Í¨Öª¿Í»§¶Ë¸üĞÂÌí¼ÓµÄUI
+			//é€šçŸ¥å®¢æˆ·ç«¯æ›´æ–°æ·»åŠ çš„UI
 			StoneDefenceUtils::CallUpdateAllClient(GetWorld(), [&](ATowersDefencePlayerController *MyPlayerController)
 			{
 				MyPlayerController->SpawnPlayerSkill_Client(InData->ID);
@@ -146,13 +147,13 @@ void ATowersDefencePlayerState::RequestInventorySlotSwap(const FGuid &A, const F
 	FBuildingTower &ASlot = GetBuildingTower(A);
 	FBuildingTower &BSlot = GetBuildingTower(B);
 
-	if (ASlot.IsValid()) //½»»»
+	if (ASlot.IsValid()) //äº¤æ¢
 	{
 		FBuildingTower TmpSlot = ASlot;
 		ASlot = BSlot;
 		BSlot = TmpSlot;
 	}
-	else //ÒÆ¶¯
+	else //ç§»åŠ¨
 	{
 		ASlot = BSlot;
 		BSlot.Init();
@@ -206,7 +207,7 @@ const TArray<const FGuid*> ATowersDefencePlayerState::GetSkillDatasID()
 void ATowersDefencePlayerState::TowersPerpareBuildingNumber(const FGuid &InventoryGUID)
 {
 	FBuildingTower &BT = GetBuildingTower(InventoryGUID);
-	if (BT.IsValid()) //·şÎñÆ÷ÑéÖ¤ ·ÀÖ¹×÷±×
+	if (BT.IsValid()) //æœåŠ¡å™¨éªŒè¯ é˜²æ­¢ä½œå¼Š
 	{
 		if (BT.NeedGold <= GetPlayerData().GameGold)
 		{
@@ -230,7 +231,7 @@ void ATowersDefencePlayerState::SetTowersDragICOState(const FGuid &InventoryGUID
 void ATowersDefencePlayerState::TowersConstructionNumber(const FGuid &InventoryGUID, int32 InValue /*= INDEX_NONE*/)
 {
 	FBuildingTower &BT = GetBuildingTower(InventoryGUID);
-	if (BT.IsValid()) //·şÎñÆ÷ÑéÖ¤ ·ÀÖ¹×÷±×
+	if (BT.IsValid()) //æœåŠ¡å™¨éªŒè¯ é˜²æ­¢ä½œå¼Š
 	{
 		BT.TowersConstructionNumber += InValue;
 	}

@@ -204,3 +204,10 @@ cesium-request-cache.sqlite
 *.sqlite3-wal
 *.sqlite3-shm
 *.sqlite3-journal
+
+# UE5 generated IDE and editor files
+*.slnx
+/.vsconfig
+/Content/Collections/
+/Content/Developers/Star/Collections/
+

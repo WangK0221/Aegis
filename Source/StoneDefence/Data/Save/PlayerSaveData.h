@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Data/PlayerData.h"
 #include "Data/Core/SaveGameCore.h"
 #include "Data/BuildingTowerData.h"
 #include "Data/PlayerSkillData.h"
@@ -19,15 +20,15 @@ class STONEDEFENCE_API UPlayerSaveData : public USaveGameCore
 	GENERATED_BODY()
 
 public:
-	//Íæ¼ÒÊı¾İ
+	//ç©å®¶æ•°æ®
 	UPROPERTY(SaveGame)
 	FPlayerData PlayerData;
 
-	//±³°üÊı¾İ
+	//èƒŒåŒ…æ•°æ®
 	UPROPERTY(SaveGame)
 	TMap<FGuid, FBuildingTower> BuildingTowers;
 
-	//Íæ¼ÒÓÎÏ·ÖĞÊı¾İµÄ×´Ì¬
+	//ç©å®¶æ¸¸æˆä¸­æ•°æ®çš„çŠ¶æ€
 	UPROPERTY(SaveGame)
 	TMap<FGuid, FPlayerSkillData> PlayerSkillDatas;
 

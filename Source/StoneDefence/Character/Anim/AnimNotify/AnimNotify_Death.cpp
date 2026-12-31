@@ -18,7 +18,7 @@ UAnimNotify_Death::UAnimNotify_Death()
 #endif // WITH_EDITORONLY_DATA
 }
 
-void UAnimNotify_Death::Notify(USkeletalMeshComponent* MeshComp, UAnimSequenceBase* Animation)
+void UAnimNotify_Death::Notify(USkeletalMeshComponent* MeshComp, UAnimSequenceBase* Animation, const FAnimNotifyEventReference& EventReference)
 {
 #if WITH_EDITOR
 	AAnimationEditorPreviewActor *Character = Cast<AAnimationEditorPreviewActor>(MeshComp->GetOuter());

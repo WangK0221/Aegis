@@ -24,7 +24,7 @@
 
 ## 工程
 
-基于 Unreal Engine 4.24。打开 `StoneDefence.uproject` 即可。本仓库含源码和资源。
+基于 Unreal Engine 5.9.0。打开 `Aegis.uproject`。详见[迁移记录与验收清单](Docs/UE5/Migration.md)。
 
 ```
 Source/     游戏代码
@@ -36,8 +36,9 @@ Docs/       设定与美术
 
 ## 美术接入
 
-首批 14 张 PNG 由 C++ 在界面显示时读取。修改涉及主塔标志，首次运行前需要完整重编译 StoneDefenceEditor。进度、预览脚本与 PIE 验收步骤见[换皮清单](Docs/AegisArtChecklist.md)。
+首批 14 张 PNG 由 C++ 在界面显示时读取。修改涉及主塔标志，首次运行前需要完整重编译 AegisEditor。进度、预览脚本与 PIE 验收步骤见[换皮清单](Docs/AegisArtChecklist.md)。
 
 ## 说明
 
 独立开发中。关卡和角色网格仍有引擎教程底子，完成换皮前不作为发行素材。
+

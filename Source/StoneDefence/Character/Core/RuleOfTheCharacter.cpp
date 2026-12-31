@@ -1,9 +1,10 @@
 
 // Fill out your copyright notice in the Description page of Project Settings.
 #include "RuleOfTheCharacter.h"
+#include "Engine/DamageEvents.h"
 #include "Components/BoxComponent.h"
 #include "Components/ArrowComponent.h"
-#include "WidgetComponent.h"
+#include "Components/WidgetComponent.h"
 #include "Components/SceneComponent.h"
 #include "UI/Character/UI_Health.h"
 #include "StoneDefenceUtils.h"
@@ -14,7 +15,7 @@
 #include "StoneDefenceMacro.h"
 #include "Bullet/RuleOfTheBullet.h"
 #include "Character/Damage/RuleOfTheDamage.h"
-#include "Global/RuleOfTheGlobal.h"
+
 
 #if PLATFORM_WINDOWS
 #pragma optimize("",off) 
@@ -39,7 +40,7 @@ ARuleOfTheCharacter::ARuleOfTheCharacter()
 	OpenFriePoint->AttachToComponent(RootComponent, FAttachmentTransformRules::KeepRelativeTransform);
 	TraceShowCharacterInformation->AttachToComponent(RootComponent, FAttachmentTransformRules::KeepRelativeTransform);
 
-	//ÉèÖÃÔ¤ÉèScanning
+	//è®¾ç½®é¢„è®¾Scanning
 	TraceShowCharacterInformation->SetCollisionProfileName("Scanning");
 	TraceShowCharacterInformation->SetBoxExtent(FVector(38.f, 38.f, 100.f));
 }
@@ -51,7 +52,7 @@ void ARuleOfTheCharacter::BeginPlay()
 
 	TraceShowCharacterInformation->OnClicked.AddDynamic(this, &ARuleOfTheCharacter::OnClicked);
 
-	//Éú³É½ÇÉ«ĞèÒªÉú³ÉÒ»¸öÄ¬ÈÏµÄ¿ØÖÆ
+	//ç”Ÿæˆè§’è‰²éœ€è¦ç”Ÿæˆä¸€ä¸ªé»˜è®¤çš„æ§åˆ¶
 	if (!GetController())
 	{
 		SpawnDefaultController();
@@ -166,7 +167,7 @@ float ARuleOfTheCharacter::TakeDamage(float Damage, struct FDamageEvent const& D
 					{
 						if (ADrawText* MyValueText = GetWorld()->SpawnActor<ADrawText>(DrawTextClass, InOwner->GetActorLocation(), FRotator::ZeroRotator))
 						{
-							FString DamageText = FString::Printf(InText, InDamgageValue);
+							FString DamageText = FString(InText).Replace(TEXT("%0.f"), *FString::Printf(TEXT("%.0f"), InDamgageValue));
 							MyValueText->SetTextBlock(DamageText, InColor, InDamgageValue / InOwner->GetCharacterData()->GetMaxHealth());
 						}
 					}
@@ -178,26 +179,26 @@ float ARuleOfTheCharacter::TakeDamage(float Damage, struct FDamageEvent const& D
 					if (DamgageValue)
 					{
 						InCharacterData->Health -= DamgageValue;
-						//»æÖÆÊÜÉË×ÖÌå
+						//ç»˜åˆ¶å—ä¼¤å­—ä½“
 						DrawGameText(this, TEXT("-%0.f"), DamgageValue, FLinearColor::Red);
 					}
 
 					if (SkillData->AttackSpeed)
 					{
 						InCharacterData->AttackSpeed -= SkillData->AttackSpeed;
-						//»æÖÆÊÜÉË×ÖÌå
+						//ç»˜åˆ¶å—ä¼¤å­—ä½“
 						DrawGameText(this, TEXT("-%0.f"), SkillData->AttackSpeed, FLinearColor::Black);
 					}
 					if (SkillData->PhysicalAttack)
 					{
 						InCharacterData->PhysicalAttack -= SkillData->PhysicalAttack;
-						//»æÖÆÊÜÉË×ÖÌå
+						//ç»˜åˆ¶å—ä¼¤å­—ä½“
 						DrawGameText(this, TEXT("-%0.f"), SkillData->PhysicalAttack, FLinearColor::Black);
 					}
 					if (SkillData->Armor)
 					{
 						InCharacterData->Armor -= SkillData->Armor;
-						//»æÖÆÊÜÉË×ÖÌå
+						//ç»˜åˆ¶å—ä¼¤å­—ä½“
 						DrawGameText(this, TEXT("-%0.f"), SkillData->Armor, FLinearColor::Black);
 					}
 				}
@@ -206,21 +207,21 @@ float ARuleOfTheCharacter::TakeDamage(float Damage, struct FDamageEvent const& D
 					if (SkillData->PhysicalAttack)
 					{
 						InCharacterData->PhysicalAttack += SkillData->PhysicalAttack;
-						//»æÖÆÊÜÉË×ÖÌå
+						//ç»˜åˆ¶å—ä¼¤å­—ä½“
 						DrawGameText(this, TEXT("+%0.f"), SkillData->PhysicalAttack, FLinearColor::Blue);
 					}
 
 					if (SkillData->Armor)
 					{
 						InCharacterData->Armor += SkillData->Armor;
-						//»æÖÆÊÜÉË×ÖÌå
+						//ç»˜åˆ¶å—ä¼¤å­—ä½“
 						DrawGameText(this, TEXT("+%0.f"), SkillData->Armor, FLinearColor::White);
 					}
 
 					if (SkillData->AttackSpeed)
 					{
 						InCharacterData->AttackSpeed += SkillData->AttackSpeed;
-						//»æÖÆÊÜÉË×ÖÌå
+						//ç»˜åˆ¶å—ä¼¤å­—ä½“
 						DrawGameText(this, TEXT("+%0.f"), SkillData->AttackSpeed, FLinearColor::White);
 					}
 
@@ -232,18 +233,18 @@ float ARuleOfTheCharacter::TakeDamage(float Damage, struct FDamageEvent const& D
 							InCharacterData->Health = InCharacterData->MaxHealth;
 						}
 
-						//»æÖÆÊÜÉË×ÖÌå
+						//ç»˜åˆ¶å—ä¼¤å­—ä½“
 						DrawGameText(this, TEXT("+%0.f"), SkillData->Health, FLinearColor::Green);
 					}
 				}
 
-				//ËÀÍöÅĞ¶¨
+				//æ­»äº¡åˆ¤å®š
 				if (!IsActive())
 				{
-					//ËÀÍö Í¨ÖªÀ¶Í¼
+					//æ­»äº¡ é€šçŸ¥è“å›¾
 					CharacterDeath();
 
-					//½±ÉÍ»úÖÆ
+					//å¥–èµæœºåˆ¶
 					if (GetPlayerState()->GetPlayerData().Team != GetTeamType())
 					{
 						GetPlayerState()->GetPlayerData().GameGold += InCharacterData->Glod;
@@ -254,7 +255,7 @@ float ARuleOfTheCharacter::TakeDamage(float Damage, struct FDamageEvent const& D
 
 					Widget->SetVisibility(false);
 
-					//Ë­É±ËÀÎÒ Ë­¾ÍµÃµ½ÎÒÌá¹©µÄ×î¶à¾­Ñé
+					//è°æ€æ­»æˆ‘ è°å°±å¾—åˆ°æˆ‘æä¾›çš„æœ€å¤šç»éªŒ
 					if (ARuleOfTheCharacter *CauserCharacter = Cast<ARuleOfTheCharacter>(DamageCauser))
 					{
 						if (CauserCharacter->IsActive())
@@ -267,7 +268,7 @@ float ARuleOfTheCharacter::TakeDamage(float Damage, struct FDamageEvent const& D
 							DrawGameText(CauserCharacter, TEXT("+EP %0.f"), InCharacterData->AddEmpiricalValue, FLinearColor::Yellow);
 						}
 
-						//Ñ°ÕÒ·¶Î§ÄÚ×î½üµÄµĞÈË Éı¼¶
+						//å¯»æ‰¾èŒƒå›´å†…æœ€è¿‘çš„æ•Œäºº å‡çº§
 						TArray<ARuleOfTheCharacter*> EnemyCharacters;
 						StoneDefenceUtils::FindRangeTargetRecently(this, 1000.f, EnemyCharacters);
 						for (ARuleOfTheCharacter* InEnemy : EnemyCharacters)
@@ -344,7 +345,7 @@ FCharacterData *ARuleOfTheCharacter::GetCharacterData()
 	return nullptr;
 }
 
-UStaticMesh * ARuleOfTheCharacter::GetDollMesh(FTransform &Transform, int32 MeshID)
+UStaticMesh * ARuleOfTheCharacter::GetDollMesh(FTransform &Transform)
 {
 	TArray<USceneComponent*> SceneComponent;
 	RootComponent->GetChildrenComponents(true, SceneComponent);
@@ -365,26 +366,6 @@ UStaticMesh * ARuleOfTheCharacter::GetDollMesh(FTransform &Transform, int32 Mesh
 				Transform = NewParticleSystemComponent->GetComponentTransform();
 				return NewMesh;
 			}		
-		}
-		else if (USkeletalMeshComponent *NewSkeletalMeshComponent = Cast<USkeletalMeshComponent>(Tmp))
-		{
-			Transform = NewSkeletalMeshComponent->GetComponentTransform();
-			NewSkeletalMeshComponent->SetRelativeTransform(FTransform::Identity);
-			NewSkeletalMeshComponent->SetWorldTransform(FTransform::Identity);
-			NewSkeletalMeshComponent->SetRelativeRotation(Transform.GetRotation());
-
-			if (UStaticMesh *NewMesh = DOLL_MESH_POOL_MANAGE_MACRO()->GetStaticMesh(MeshID))
-			{
-				return NewMesh;
-			}
-			else
-			{
-				if (UStaticMesh *NewMesh = MeshUtils::SkeletalMeshComponentToStaticMesh(NewSkeletalMeshComponent))
-				{
-					DOLL_MESH_POOL_MANAGE_MACRO()->Add(MeshID, NewMesh);
-					return NewMesh;
-				}
-			}
 		}
 	}
 

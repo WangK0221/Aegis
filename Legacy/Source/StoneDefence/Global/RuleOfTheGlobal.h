@@ -2,11 +2,9 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "CachePoolManagement.h"
 #include "GlobalManagement.h"
 
-FManagementCore<FGlobalManagement> GManagement;
-FManagementCore<FDollMeshPoolManage> GDollMeshPoolManage; 
+inline FManagementCore<FGlobalManagement> GManagement;
 
 #define GET_PTR() Get(GetWorld())
 

@@ -17,43 +17,43 @@ public:
 
 	virtual void Init() override;
 
-	//×ÊÔ´
+	//èµ„æº
 	//////////////////////////////////////////////////////////////////////////
-	//½ÇÉ«À¶Í¼ÊµÀı
+	//è§’è‰²è“å›¾å®ä¾‹
 	UPROPERTY(EditDefaultsOnly, Category = "Table")
-		TAssetSubclassOf<class ARuleOfTheCharacter> CharacterBlueprintKey;
+		TSoftClassPtr<class ARuleOfTheCharacter> CharacterBlueprintKey;
 
-	//½ÇÉ«Í¼Æ¬
+	//è§’è‰²å›¾ç‰‡
 	UPROPERTY(EditDefaultsOnly, Category = "Table")
-		TAssetPtr<class UTexture2D> Icon;
+		TSoftObjectPtr<class UTexture2D> Icon;
 
-	//ÊôĞÔ
+	//å±æ€§
 	////////////////////////////////////////////////////////
-	//µÈ¼¶
+	//ç­‰çº§
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Character Attribute")
 	int32 Lv;
 
-	//×î´óÉúÃüÖµ
+	//æœ€å¤§ç”Ÿå‘½å€¼
 	UPROPERTY(EditDefaultsOnly, Category = "Character Attribute")
 	float MaxHealth;
 
-	//ÉúÃüÖµ
+	//ç”Ÿå‘½å€¼
 	UPROPERTY()
 	float Health;
 
-	//»ù´¡¹¥»÷
+	//åŸºç¡€æ”»å‡»
 	UPROPERTY(EditDefaultsOnly, Category = "Character Attribute")
 	float PhysicalAttack;
 
-	//»¤¼×
+	//æŠ¤ç”²
 	UPROPERTY(EditDefaultsOnly, Category = "Character Attribute")
 	float Armor;
 
-	//ÒÆ¶¯ËÙ¶È
+	//ç§»åŠ¨é€Ÿåº¦
 	UPROPERTY(EditDefaultsOnly, Category = "Character Attribute")
 	float WalkSpeed;
 
-	//×î´ó¾­ÑéÖµ
+	//æœ€å¤§ç»éªŒå€¼
 	UPROPERTY(EditDefaultsOnly, Category = "Character Attribute")
 	float MaxEmpircalValue;
 
@@ -64,46 +64,46 @@ public:
 	UPROPERTY(EditDefaultsOnly, Category = "Character Attribute")
 	float CD;
 
-	//¹¥»÷ËÙ¶È
+	//æ”»å‡»é€Ÿåº¦
 	UPROPERTY(EditDefaultsOnly, Category = "Character Attribute")
 	float AttackSpeed;
 
-	//Èç¹ûÊÇËş Ôò´ú±í»¨·Ñ¶àÉÙ½ğ±Ò¿ÉÒÔ½¨Ôì
-	//Èç¹ûÊÇ¹ÖÎï ´ú±íÏûÃğËü¿ÉÒÔ»ñÈ¡¶àÉÙ½ğ±Ò
+	//å¦‚æœæ˜¯å¡” åˆ™ä»£è¡¨èŠ±è´¹å¤šå°‘é‡‘å¸å¯ä»¥å»ºé€ 
+	//å¦‚æœæ˜¯æ€ªç‰© ä»£è¡¨æ¶ˆç­å®ƒå¯ä»¥è·å–å¤šå°‘é‡‘å¸
 	UPROPERTY(EditDefaultsOnly, Category = "Character Attribute")
 	float Glod;
 
-	//½ÇÉ«¼ò½é
+	//è§’è‰²ç®€ä»‹
 	UPROPERTY(EditDefaultsOnly, Category = "Character Attribute")
 	FText Introduction;
 
-	//ÔöÒæ
+	//å¢ç›Š
 	//////////////////////////////////////////////////////////////////////////
-	//Ìí¼Ó½ğ±Ò
+	//æ·»åŠ é‡‘å¸
 	UPROPERTY(EditDefaultsOnly, Category = "Character Profit")
 	float AddGlod;
 
-	//Ìí¼ÓÉúÃüÖµ
+	//æ·»åŠ ç”Ÿå‘½å€¼
 	UPROPERTY(EditDefaultsOnly, Category = "Character Profit")
 	float AddHealth;
 
-	//Ìí¼Ó¹¥»÷Á¦
+	//æ·»åŠ æ”»å‡»åŠ›
 	UPROPERTY(EditDefaultsOnly, Category = "Character Profit")
 	float AddPhysicalAttack;
 
-	//Ìí¼Ó»¤¼×
+	//æ·»åŠ æŠ¤ç”²
 	UPROPERTY(EditDefaultsOnly, Category = "Character Profit")
 	float AddArmor;
 
-	//Ìí¼Ó¾­ÑéÖµ
+	//æ·»åŠ ç»éªŒå€¼
 	UPROPERTY(EditDefaultsOnly, Category = "Character Profit")
 	float AddEmpiricalValue;
 
-	//Ìí¼Ó¹¥»÷ËÙ¶È
+	//æ·»åŠ æ”»å‡»é€Ÿåº¦
 	UPROPERTY(EditDefaultsOnly, Category = "Character Profit")
 	float AddAttackSpeed;
 
-	//×Ô¶¯»Ö¸´ÉúÃüÖµ
+	//è‡ªåŠ¨æ¢å¤ç”Ÿå‘½å€¼
 	UPROPERTY(EditDefaultsOnly, Category = "Character Profit")
 	float RestoreHealth;
 
@@ -120,13 +120,13 @@ public:
 	UPROPERTY()
 	FRotator Rotator;
 
-	//¼¼ÄÜ
+	//æŠ€èƒ½
 	//////////////////////////////////////////////////////////////////////////
-	//½ÇÉ«ÓµÓĞµÄÊµÌå¼¼ÄÜÊı¾İ
+	//è§’è‰²æ‹¥æœ‰çš„å®ä½“æŠ€èƒ½æ•°æ®
 	UPROPERTY()
 	TArray<FSkillData> CharacterSkill;
 
-	//¶¯Ì¬¼¼ÄÜ Õâ¸öÊÇ±ğÈËÌí¼Óµ½ÎÒÃÇÕâ±ß¼¼ÄÜ
+	//åŠ¨æ€æŠ€èƒ½ è¿™ä¸ªæ˜¯åˆ«äººæ·»åŠ åˆ°æˆ‘ä»¬è¿™è¾¹æŠ€èƒ½
 	UPROPERTY()
 	TMap<FGuid,FSkillData> AdditionalSkillData;
 public:

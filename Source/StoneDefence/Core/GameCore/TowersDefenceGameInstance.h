@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "StoneDefenceType.h"
 #include "Engine/GameInstance.h"
 #include "Interface/SimpleArchivesInterface.h"
 #include "TowersDefenceGameInstance.generated.h"
@@ -16,6 +17,12 @@ UCLASS()
 class STONEDEFENCE_API UTowersDefenceGameInstance : public UGameInstance,public ISimpleArchivesInterface
 {
 	GENERATED_BODY()
+
+    UPROPERTY()
+    TSubclassOf<class UGlobalConfiguration> ConfigurationClass;
+
+public:
+    static const UGlobalConfiguration& Configuration(const UWorld* World);
 
 
 public:
@@ -63,6 +70,6 @@ protected:
 	UPROPERTY()
 	int32 SaveSlotNumber;
 
-	//��Ϸ�洢״̬flag
+	//游戏存储状态flag
 	EGameSaveType GameSaveType;
 };

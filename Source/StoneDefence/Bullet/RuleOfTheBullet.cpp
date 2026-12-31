@@ -2,6 +2,7 @@
 
 
 #include "RuleOfTheBullet.h"
+#include "CascadeFunctionLibrary.h"
 #include "Particles/ParticleSystemComponent.h"
 #include "Components/SphereComponent.h"
 #include "GameFramework/ProjectileMovementComponent.h"
@@ -49,7 +50,7 @@ ARuleOfTheBullet::ARuleOfTheBullet()
 
 void ARuleOfTheBullet::InitSkill()
 {
-	if (ARuleOfTheCharacter * InstigatorCharacter = Cast<ARuleOfTheCharacter>(Instigator))
+	if (ARuleOfTheCharacter * InstigatorCharacter = Cast<ARuleOfTheCharacter>(GetInstigator()))
 	{
 		if (ARuleOfTheAIController *InstigatorController = Cast<ARuleOfTheAIController>(InstigatorCharacter->GetController()))
 		{
@@ -58,15 +59,15 @@ void ARuleOfTheBullet::InitSkill()
 				switch (BulletType)
 				{
 					case EBulletType::BULLET_DIRECT_LINE:
-						UGameplayStatics::SpawnEmitterAtLocation(GetWorld(), OpenFireParticle, GetActorLocation());
+						UCascadeFunctionLibrary::SpawnEmitterAtLocation(GetWorld(), OpenFireParticle, GetActorLocation());
 						break;
 					case EBulletType::BULLET_LINE:
-						UGameplayStatics::SpawnEmitterAtLocation(GetWorld(), OpenFireParticle, GetActorLocation());
+						UCascadeFunctionLibrary::SpawnEmitterAtLocation(GetWorld(), OpenFireParticle, GetActorLocation());
 						break;
 					case EBulletType::BULLET_TRACK_LINE_SP:
 					{
 						ProjectileMovement->StopMovementImmediately();
-						UGameplayStatics::SpawnEmitterAtLocation(GetWorld(), OpenFireParticle, GetActorLocation());
+						UCascadeFunctionLibrary::SpawnEmitterAtLocation(GetWorld(), OpenFireParticle, GetActorLocation());
 
 						Spline = NewObject<USplineComponent>(this, TEXT("SplineInstance"));
 						Spline->RegisterComponent();
@@ -83,7 +84,7 @@ void ARuleOfTheBullet::InitSkill()
 					}
 					case EBulletType::BULLET_TRACK_LINE:
 					{
-						UGameplayStatics::SpawnEmitterAtLocation(GetWorld(), OpenFireParticle, GetActorLocation());
+						UCascadeFunctionLibrary::SpawnEmitterAtLocation(GetWorld(), OpenFireParticle, GetActorLocation());
 						ProjectileMovement->bIsHomingProjectile = true;
 						ProjectileMovement->bRotationFollowsVelocity = true;
 						ProjectileMovement->HomingAccelerationMagnitude = 4000.f;
@@ -115,15 +116,15 @@ void ARuleOfTheBullet::InitSkill()
 					case EBulletType::BULLET_RANGE:
 						ProjectileMovement->StopMovementImmediately();
 						BoxDamage->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-						RadialDamage(GetActorLocation(), Cast<ARuleOfTheCharacter>(Instigator));
+						RadialDamage(GetActorLocation(), Cast<ARuleOfTheCharacter>(GetInstigator()));
 						break;
 					case EBulletType::BULLET_CHAIN:
 					{
 						ProjectileMovement->StopMovementImmediately();
 						BoxDamage->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 
-						UGameplayStatics::SpawnEmitterAttached(OpenFireParticle, InstigatorCharacter->GetHommingPoint());
-						UGameplayStatics::SpawnEmitterAttached(DamgageParticle, TargetCharacter->GetHommingPoint());
+						UCascadeFunctionLibrary::SpawnEmitterAttached(OpenFireParticle, InstigatorCharacter->GetHommingPoint());
+						UCascadeFunctionLibrary::SpawnEmitterAttached(DamgageParticle, TargetCharacter->GetHommingPoint());
 
 						GetWorld()->GetTimerManager().SetTimer(ChainAttackHandle, this, &ARuleOfTheBullet::ChainAttack,0.1f);
 						
@@ -132,7 +133,7 @@ void ARuleOfTheBullet::InitSkill()
 					}
 					case EBulletType::BULLET_NONE:
 					{
-						UGameplayStatics::SpawnEmitterAtLocation(GetWorld(), OpenFireParticle, GetActorLocation());
+						UCascadeFunctionLibrary::SpawnEmitterAtLocation(GetWorld(), OpenFireParticle, GetActorLocation());
 						ProjectileMovement->StopMovementImmediately();
 						BoxDamage->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 
@@ -163,7 +164,7 @@ void ARuleOfTheBullet::BeginOverlap(UPrimitiveComponent* OverlappedComponent, AA
 {
 	if (const FSkillData *InData = GetSkillData())
 	{
-		if (ARuleOfTheCharacter * InstigatorCharacter = Cast<ARuleOfTheCharacter>(Instigator))
+		if (ARuleOfTheCharacter * InstigatorCharacter = Cast<ARuleOfTheCharacter>(GetInstigator()))
 		{
 			if (ARuleOfTheCharacter * OtherCharacter = Cast<ARuleOfTheCharacter>(OtherActor))
 			{
@@ -186,8 +187,8 @@ void ARuleOfTheBullet::BeginOverlap(UPrimitiveComponent* OverlappedComponent, AA
 				{
 					if (OtherCharacter->IsActive())
 					{
-						//…˙≥……À∫¶Ãÿ–ß
-						UGameplayStatics::SpawnEmitterAtLocation(GetWorld(), DamgageParticle, SweepResult.Location);
+						//ÁîüÊàê‰º§ÂÆ≥ÁâπÊïà
+						UCascadeFunctionLibrary::SpawnEmitterAtLocation(GetWorld(), DamgageParticle, SweepResult.Location);
 								
 						switch (BulletType)
 						{
@@ -208,7 +209,7 @@ void ARuleOfTheBullet::BeginOverlap(UPrimitiveComponent* OverlappedComponent, AA
 										InstigatorCharacter,
 										RuleOfTheDamage);
 
-									//Ã·Ωª ˝æ›÷––ƒ
+									//Êèê‰∫§Êï∞ÊçÆ‰∏≠ÂøÉ
 									SubmissionSkillRequest();
 								}
 
@@ -238,10 +239,10 @@ void ARuleOfTheBullet::RadialDamage(const FVector& Origin,ARuleOfTheCharacter * 
 		{
 			auto SpawnEffect = [&](ARuleOfTheCharacter* NewCharacter)
 			{
-				//…˙≥……À∫¶Ãÿ–ß
-				UGameplayStatics::SpawnEmitterAtLocation(GetWorld(), DamgageParticle, NewCharacter->GetActorLocation());
+				//ÁîüÊàê‰º§ÂÆ≥ÁâπÊïà
+				UCascadeFunctionLibrary::SpawnEmitterAtLocation(GetWorld(), DamgageParticle, NewCharacter->GetActorLocation());
 
-				//Ã·Ωªººƒ‹«Î«Û
+				//Êèê‰∫§ÊäÄËÉΩËØ∑Ê±Ç
 				SubmissionSkillRequest();
 			};
 
@@ -292,8 +293,8 @@ void ARuleOfTheBullet::RadialDamage(const FVector& Origin,ARuleOfTheCharacter * 
 					400.f, 1000.f, .1f,
 					RuleOfTheDamage,
 					IgnoreActors,
-					Instigator,
-					Instigator->GetController(),
+					GetInstigator(),
+					GetInstigator()->GetController(),
 					ECollisionChannel::ECC_MAX);
 			}		
 		}
@@ -307,17 +308,17 @@ void ARuleOfTheBullet::ChainAttack()
 		GetWorld()->GetTimerManager().ClearTimer(ChainAttackHandle);
 	}
 
-	//÷˜“™…À∫¶«¯
+	//‰∏ªË¶Å‰º§ÂÆ≥Âå∫
 	if (const FSkillData *InData = GetSkillData())
 	{
-		if (ARuleOfTheCharacter * InstigatorCharacter = Cast<ARuleOfTheCharacter>(Instigator))
+		if (ARuleOfTheCharacter * InstigatorCharacter = Cast<ARuleOfTheCharacter>(GetInstigator()))
 		{
 			if (ARuleOfTheAIController *InstigatorController = Cast<ARuleOfTheAIController>(InstigatorCharacter->GetController()))
 			{
 				if (ARuleOfTheCharacter *TargetCharacter = InstigatorController->Target.Get())
 				{
-					UGameplayStatics::SpawnEmitterAttached(DamgageParticle, TargetCharacter->GetHommingPoint());
-					UGameplayStatics::SpawnEmitterAttached(OpenFireParticle, InstigatorCharacter->GetHommingPoint());
+					UCascadeFunctionLibrary::SpawnEmitterAttached(DamgageParticle, TargetCharacter->GetHommingPoint());
+					UCascadeFunctionLibrary::SpawnEmitterAttached(OpenFireParticle, InstigatorCharacter->GetHommingPoint());
 					
 					UClass * RuleOfTheDamage = URuleOfTheDamage::StaticClass();
 					if (URuleOfTheDamage *DamageClass = RuleOfTheDamage->GetDefaultObject<URuleOfTheDamage>())
@@ -357,7 +358,7 @@ void ARuleOfTheBullet::SubmissionSkillRequest()
 {
 	if (SkillID != INDEX_NONE)
 	{
-		if (ARuleOfTheCharacter * InstigatorCharacter = Cast<ARuleOfTheCharacter>(Instigator))
+		if (ARuleOfTheCharacter * InstigatorCharacter = Cast<ARuleOfTheCharacter>(GetInstigator()))
 		{
 			if (ATowersDefenceGameState *InGameState = GetWorld()->GetGameState<ATowersDefenceGameState>())
 			{
@@ -365,14 +366,14 @@ void ARuleOfTheBullet::SubmissionSkillRequest()
 				{
 					if (CharacterData->IsValid())
 					{
-						if (!InGameState->IsVerificationSkillTemplate(*CharacterData, SkillID)) //øÕªß∂º—È÷§
+						if (!InGameState->IsVerificationSkillTemplate(*CharacterData, SkillID)) //ÂÆ¢Êà∑ÈÉΩÈ™åËØÅ
 						{
-							//øÕªß∂ºΩ´«Î«ÛÃ·ΩªµΩ∑˛ŒÒ∆˜
+							//ÂÆ¢Êà∑ÈÉΩÂ∞ÜËØ∑Ê±ÇÊèê‰∫§Âà∞ÊúçÂä°Âô®
 							InGameState->AddSkillDataTemplateToCharacterData(InstigatorCharacter->GUID, SkillID);
 
 							if (SubmissionSkillRequestType == ESubmissionSkillRequestType::MANUAL)
 							{
-								//…Ë÷√¿‡–Õ ’‚ «∑¢…˙‘⁄∑˛ŒÒ∆˜…œ
+								//ËÆæÁΩÆÁ±ªÂûã ËøôÊòØÂèëÁîüÂú®ÊúçÂä°Âô®‰∏ä
 								InGameState->SetSubmissionDataType(InstigatorCharacter->GUID, SkillID, SubmissionSkillRequestType);
 							}
 						}
@@ -388,7 +389,7 @@ void ARuleOfTheBullet::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	if (ARuleOfTheCharacter * InstigatorCharacter = Cast<ARuleOfTheCharacter>(Instigator))
+	if (ARuleOfTheCharacter * InstigatorCharacter = Cast<ARuleOfTheCharacter>(GetInstigator()))
 	{
 		if (ARuleOfTheAIController *InstigatorController = Cast<ARuleOfTheAIController>(InstigatorCharacter->GetController()))
 		{

@@ -1,7 +1,7 @@
 // Copyright 1998-2019 Epic Games, Inc. All Rights Reserved.
 
 #include "SimpleGameSettings.h"
-#include "SlateApplication.h"
+#include "Framework/Application/SlateApplication.h"
 #include "SlateSound/SimpleSlateSound.h"
 
 #define LOCTEXT_NAMESPACE "FSimpleGameSettingsModule"
@@ -10,7 +10,8 @@ void FSimpleGameSettingsModule::StartupModule()
 {
 	// This code will execute after your module is loaded into memory; the exact timing is specified in the .uplugin file per-module
 	
-	//×¢²áÎÒÃÇµÄÉùÒô ->UIÉùÒô
+	//æ³¨å†Œæˆ‘ä»¬çš„å£°éŸ³ ->UIå£°éŸ³
+	if (!FSlateApplication::IsInitialized()) return;
 	FSlateApplication& CurrentSlateApp = FSlateApplication::Get();
 	CurrentSlateApp.InitializeSound(TSharedRef<FSimpleSlateSoundDevice>(new FSimpleSlateSoundDevice()));
 }

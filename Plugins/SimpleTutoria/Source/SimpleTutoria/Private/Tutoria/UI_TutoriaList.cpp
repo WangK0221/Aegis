@@ -1,6 +1,6 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-#include "UI_TutoriaList.h"
+#include "Tutoria/UI_TutoriaList.h"
 #include "Components/ScrollBox.h"
 
 void UUI_TutoriaList::Add(UWidget *InWidget)

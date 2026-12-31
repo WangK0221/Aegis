@@ -3,6 +3,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "UI_MiniMapSystem.h"
+#include "Global/Blueprint/GlobalConfiguration.h"
 #include "StoneDefenceUtils.h"
 #include "UI/AegisArt.h"
 #include "Components/Image.h"
@@ -10,7 +11,7 @@
 #include "Components/CanvasPanelSlot.h"
 #include "Engine/SceneCapture2D.h"
 #include "Components/SceneCaptureComponent2D.h"
-#include "Global/RuleOfTheGlobal.h"
+#include "Core/GameCore/TowersDefenceGameInstance.h"
 #include "Core/GameCore/TowerDefenceGameCamera.h"
 #include "Core/RuleOfTheGameUserSettings.h"
 
@@ -33,7 +34,7 @@ void UUI_MiniMapSystem::NativeConstruct()
 	{
 		if (UCanvasPanelSlot *ImagePanelSlot = Cast<UCanvasPanelSlot>(MiniMapImage->Slot))
 		{
-			ImagePanelSlot->SetSize(FVector2D(GLOBAL_MANAGEMENT_MACRO()->GetGlobalConfiguration()->MaxMiniMapSize));
+			ImagePanelSlot->SetSize(FVector2D(UTowersDefenceGameInstance::Configuration(GetWorld()).MaxMiniMapSize));
 		}
 	}
 }
@@ -47,12 +48,12 @@ void UUI_MiniMapSystem::NativeTick(const FGeometry& MyGeometry, float InDeltaTim
 	
 	if (UCanvasPanelSlot *ImagePanelSlot = Cast<UCanvasPanelSlot>(MiniMapImage->Slot))
 	{
-		const float MaxMiniMapSize		= GLOBAL_MANAGEMENT_MACRO()->GetGlobalConfiguration()->MaxMiniMapSize;
-		const float MaxTargetArmLength	= GLOBAL_MANAGEMENT_MACRO()->GetGlobalConfiguration()->MaxTargetArmLength;
+		const float MaxMiniMapSize		= UTowersDefenceGameInstance::Configuration(GetWorld()).MaxMiniMapSize;
+		const float MaxTargetArmLength	= UTowersDefenceGameInstance::Configuration(GetWorld()).MaxTargetArmLength;
 		
 		FVector2D LocalSize2D = MyGeometry.GetDrawSize();
 
-		//µÿÕºÀı∑≈
+		//Âú∞ÂõæÁº©Êîæ
 		FVector2D ZoomSize;
 		{
 			float TargetArmLength = Cast<ATowerDefenceGameCamera>(GetWorld()->GetFirstPlayerController()->GetPawn())->GetTargetArmLength();
@@ -61,7 +62,7 @@ void UUI_MiniMapSystem::NativeTick(const FGeometry& MyGeometry, float InDeltaTim
 			ImagePanelSlot->SetSize(ZoomSize);
 		}
 
-		//µÿÕºŒª÷√
+		//Âú∞Âõæ‰ΩçÁΩÆ
 		FVector2D MinImageMapOffset;
 		{
 			FVector Location = GetWorld()->GetFirstPlayerController()->GetPawn()->GetActorLocation();
@@ -129,35 +130,35 @@ void UUI_MiniMapSystem::ResetLocation(UCanvasPanelSlot* PanelSlot, const FVector
 	{
 
 	}
-	else if (MinMapPos.Y < -LocalSize2D.Y && IsRange(LocalSize2D.X, MinMapPos.X))//…œ
+	else if (MinMapPos.Y < -LocalSize2D.Y && IsRange(LocalSize2D.X, MinMapPos.X))//‰∏ä
 	{
 		NewPos = FVector2D(MinMapPos.X, -LocalSize2D.Y + IconSize.Y);
 	}
-	else if (MinMapPos.X < -LocalSize2D.X && IsRange(LocalSize2D.Y, MinMapPos.Y))//◊Û
+	else if (MinMapPos.X < -LocalSize2D.X && IsRange(LocalSize2D.Y, MinMapPos.Y))//Â∑¶
 	{
 		NewPos = FVector2D(-LocalSize2D.X + IconSize.Y, MinMapPos.Y);
 	}
-	else if (MinMapPos.Y > LocalSize2D.Y && IsRange(LocalSize2D.X, MinMapPos.X))//œ¬
+	else if (MinMapPos.Y > LocalSize2D.Y && IsRange(LocalSize2D.X, MinMapPos.X))//‰∏ã
 	{
 		NewPos = FVector2D(MinMapPos.X, LocalSize2D.Y - IconSize.Y);
 	}
-	else if (MinMapPos.X > LocalSize2D.X && IsRange(LocalSize2D.Y, MinMapPos.Y))//”“
+	else if (MinMapPos.X > LocalSize2D.X && IsRange(LocalSize2D.Y, MinMapPos.Y))//Âè≥
 	{
 		NewPos = FVector2D(LocalSize2D.X - IconSize.X, MinMapPos.Y);
 	}
-	else if (MinMapPos.X < -LocalSize2D.X && MinMapPos.Y < -LocalSize2D.Y)//◊Û…œ
+	else if (MinMapPos.X < -LocalSize2D.X && MinMapPos.Y < -LocalSize2D.Y)//Â∑¶‰∏ä
 	{
 		NewPos = -LocalSize2D + IconSize;
 	}
-	else if (MinMapPos.X < -LocalSize2D.X && MinMapPos.Y > LocalSize2D.Y)//◊Ûœ¬
+	else if (MinMapPos.X < -LocalSize2D.X && MinMapPos.Y > LocalSize2D.Y)//Â∑¶‰∏ã
 	{
 		NewPos = FVector2D(-LocalSize2D.X + IconSize.X, LocalSize2D.Y - IconSize.Y);
 	}
-	else if (MinMapPos.X > LocalSize2D.X && MinMapPos.Y > LocalSize2D.Y)//”“œ¬
+	else if (MinMapPos.X > LocalSize2D.X && MinMapPos.Y > LocalSize2D.Y)//Âè≥‰∏ã
 	{
 		NewPos = LocalSize2D - IconSize;
 	}
-	else if (MinMapPos.X > LocalSize2D.X && MinMapPos.Y < -LocalSize2D.Y)//”“…œ
+	else if (MinMapPos.X > LocalSize2D.X && MinMapPos.Y < -LocalSize2D.Y)//Âè≥‰∏ä
 	{
 		NewPos = FVector2D(LocalSize2D.X - IconSize.X, -LocalSize2D.Y + IconSize.Y);
 	}

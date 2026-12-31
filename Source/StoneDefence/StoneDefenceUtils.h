@@ -3,6 +3,9 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "UI_GameSettingsSystem.h"
+#include "EngineUtils.h"
+#include "Components/SizeBox.h"
 #include "Kismet/GameplayStatics.h"
 #include "StoneDefenceType.h"
 
@@ -20,7 +23,7 @@ class ASceneCapture2D;
 
 namespace StoneDefenceUtils
 {
-	//¶à²¥¹¦ÄÜ
+	//å¤šæ’­åŠŸèƒ½
 	void CallUpdateAllClient(UWorld *World, TFunction<void( ATowersDefencePlayerController *MyPlayerController)> InImplement);
 	void CallUpdateAllBaseClient(UWorld *World, TFunction<void( APlayerController *MyPlayerController)> InImplement);
 	APlayerSkillSlotActor *SpawnPlayerBullet(UWorld *World, int32 SkillID);
@@ -55,7 +58,7 @@ namespace StoneDefenceUtils
 		}
 	}
 
-	//»ñÈ¡±È½ÏÉÙµÄÊı×é
+	//è·å–æ¯”è¾ƒå°‘çš„æ•°ç»„
 	template<class Type>
 	TArray<Type*> GetAllActor(UWorld *World)
 	{
@@ -90,7 +93,7 @@ namespace StoneDefenceUtils
 			FString SlotString;
 			if (SaveIndex != INDEX_NONE)
 			{
-				SlotString = FString::Printf(SaveName, SaveIndex);
+				SlotString = FString(SaveName).Replace(TEXT("%i"), *FString::FromInt(SaveIndex));
 			}
 			else
 			{
@@ -120,23 +123,23 @@ namespace StoneDefenceUtils
 		return InSlot;
 	}
 
-	//Ãæ°åWidget ÇĞ»»
+	//é¢æ¿Widget åˆ‡æ¢
 	template<class T, class UserObject>
 	UserObject *CreateAssistWidget(T* ThisClass, UClass *AssistClass,USizeBox *WidgetArray)
 	{
 		UserObject *UserObjectElement = nullptr;
-		//²¥·Å¶¯»­µÄÅĞ¶Ï
+		//æ’­æ”¾åŠ¨ç”»çš„åˆ¤æ–­
 
 		if (0)
 		{
-			//²¥·Å µ­Èë
+			//æ’­æ”¾ æ·¡å…¥
 		}
 
 		if (WidgetArray->GetChildAt(0))
 		{
 			if (WidgetArray->GetChildAt(0)->IsA(AssistClass))
 			{
-				//¹Ø±ÕÎÒÃÇµÄboard µ­³ö
+				//å…³é—­æˆ‘ä»¬çš„board æ·¡å‡º
 
 				return UserObjectElement;
 			}
@@ -173,7 +176,6 @@ namespace Expression
 namespace MeshUtils
 {
 	UStaticMesh *ParticleSystemCompnentToStaticMesh(UParticleSystemComponent *NewParticleSystemComponent);
-	UStaticMesh *SkeletalMeshComponentToStaticMesh(USkeletalMeshComponent *SkeletalMeshComponent);
 }
 
 namespace RenderingUtils

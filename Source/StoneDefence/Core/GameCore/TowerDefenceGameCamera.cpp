@@ -4,7 +4,7 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "Camera/CameraComponent.h"
 #include "Components/BoxComponent.h"
-#include "Global/RuleOfTheGlobal.h"
+#include "Core/GameCore/TowersDefenceGameInstance.h"
 #include "Global/Blueprint/GlobalConfiguration.h"
 
 // Sets default values
@@ -17,11 +17,11 @@ ATowerDefenceGameCamera::ATowerDefenceGameCamera()
 	MainCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("Main_Camera"));
 	MarkBox = CreateDefaultSubobject<UBoxComponent>(TEXT("Sign"));
 
-	CameraBoom->AttachToComponent(RootComponent, FAttachmentTransformRules::KeepRelativeTransform);
-	MainCamera->AttachToComponent(CameraBoom, FAttachmentTransformRules::KeepRelativeTransform);
-	MarkBox->AttachToComponent(RootComponent, FAttachmentTransformRules::KeepRelativeTransform);
+	SetRootComponent(MarkBox);
+    CameraBoom->SetupAttachment(MarkBox);
+    MainCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
 
-	CameraBoom->TargetArmLength = 799.f;
+    CameraBoom->TargetArmLength = 799.f;
 	CameraBoom->SetRelativeRotation(FRotator(-60.f, 0.f, 0.f));
 
 	MarkBox->SetCollisionProfileName(TEXT("ControllerPawnProfile"));
@@ -43,8 +43,8 @@ void ATowerDefenceGameCamera::SetupPlayerInputComponent(UInputComponent* PlayerI
 
 void ATowerDefenceGameCamera::Zoom(bool bDirection, float ZoomSpeed)
 {
-	float MiniTargetArmLength = GLOBAL_MANAGEMENT_MACRO()->GetGlobalConfiguration()->MiniTargetArmLength;
-	float MaxTargetArmLength = GLOBAL_MANAGEMENT_MACRO()->GetGlobalConfiguration()->MaxTargetArmLength;
+	float MiniTargetArmLength = UTowersDefenceGameInstance::Configuration(GetWorld()).MiniTargetArmLength;
+	float MaxTargetArmLength = UTowersDefenceGameInstance::Configuration(GetWorld()).MaxTargetArmLength;
 	
 	if (bDirection)
 	{
