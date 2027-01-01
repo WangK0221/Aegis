@@ -1,5 +1,11 @@
 # Aegis 换皮清单
 
+## UE 5.9 实机进度
+
+[大厅](UE5/Hall59.png)、[选关](UE5/Select59.png)、[战斗](UE5/Battle59.png)和[结算](UE5/Victory59.png)已接入石堡主题。运行时打包清单包含 30 张 PNG。战场使用 `Content/Aegis/World` 中的石材贴图、城墙和地砖材质，塔和敌人的主体模型仍沿用原有资产。
+
+## 早期美术制作记录
+
 对照：[AegisArtStyle.md](AegisArtStyle.md)  
 风格样张：`Docs/AegisArtStyle/v2/first-watch.png`（构图参考，未进 `Content/`）。旧宣传图带英文，不要当成品。  
 规则：新图进 `Content/Aegis/`，接到现有 UMG / DataTable 上。**不要改 Widget 名、不要改 C++ 里写死的 `/Game/...` 路径。** 教程原素材先留着，试金石过关再考虑删。
