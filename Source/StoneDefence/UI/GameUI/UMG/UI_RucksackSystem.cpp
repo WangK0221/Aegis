@@ -7,6 +7,8 @@
 void UUI_RucksackSystem::NativeConstruct()
 {
 	Super::NativeConstruct();
+    if (auto* Header = GetWidgetFromName(TEXT("Image_113")))
+        Header->SetVisibility(ESlateVisibility::Collapsed);
 }
 
 void UUI_RucksackSystem::UpdateInventorySlot(const FGuid &InventorySlotGUID, bool bInCD)

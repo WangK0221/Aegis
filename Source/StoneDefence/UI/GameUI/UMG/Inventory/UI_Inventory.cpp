@@ -37,7 +37,9 @@ void UUI_Inventory::NativeConstruct()
 {
 	Super::NativeConstruct();
 
-	LayoutInventroySlot(3, 7);
+    SlotArrayInventory->ClearChildren();
+    InventorySlotArray.Reset();
+    LayoutInventroySlot(3, 1);
 
 	GetPlayerController()->EventMouseMiddlePressed.BindUObject(this, &UUI_Inventory::SpawnTowersDollPressed);
 	GetPlayerController()->EventFMouseMiddleReleased.BindUObject(this, &UUI_Inventory::SpawnTowersDollReleased);
@@ -52,12 +54,14 @@ void UUI_Inventory::LayoutInventroySlot(int32 ColumNumber, int32 RowNumber)
 {
 	if (InventorySlotClass &&  GetPlayerState())
 	{
-		const TArray<const FGuid*> ID = GetPlayerState()->GetBuildingTowersID();
+		TArray<const FGuid*> ID = GetPlayerState()->GetBuildingTowersID();
+        ID.RemoveAll([this](const FGuid* Key) { return !Key || !GetPlayerState()->GetBuildingTower(*Key).IsValid(); });
 		for (int32 MyRow = 0;MyRow < RowNumber;MyRow ++)
 		{
 			for (int32 MyColum = 0; MyColum < ColumNumber; MyColum++)
 			{
-				if (UUI_InventorySlot *SlotWidget = CreateWidget<UUI_InventorySlot>(GetWorld(), InventorySlotClass))
+				if (!ID.IsValidIndex(MyRow * ColumNumber + MyColum)) return;
+                if (UUI_InventorySlot *SlotWidget = CreateWidget<UUI_InventorySlot>(GetWorld(), InventorySlotClass))
 				{
 					if (UUniformGridSlot *GridSlot = SlotArrayInventory->AddChildToUniformGrid(SlotWidget))
 					{
@@ -78,9 +82,9 @@ void UUI_Inventory::LayoutInventroySlot(int32 ColumNumber, int32 RowNumber)
 
 void UUI_Inventory::SpawnTowersDollPressed()
 {
-	if (GetBuildingTower().IsValid())
-	{
-		bLockGUID = true;
+	if (TowerICOGUID.IsValid() && !TowerDoll && GetBuildingTower().IsValid())
+    {
+        bLockGUID = true;
 		if (GetBuildingTower().TowersConstructionNumber >= 1)
 		{
 			int32 TowersID = GetBuildingTower().TowerID;
@@ -93,6 +97,7 @@ void UUI_Inventory::SpawnTowersDollPressed()
                         Mesh->SetMaterial(MaterialIndex, DollMaterial);
                     }
                 }
+                MeshActor->SetActorHiddenInGame(true);
                 TowerDoll = MeshActor;
 			}		
 		}
@@ -101,11 +106,11 @@ void UUI_Inventory::SpawnTowersDollPressed()
 
 void UUI_Inventory::SpawnTowersDollReleased()
 {
-	if (GetBuildingTower().IsValid())
+	if (TowerICOGUID.IsValid() && GetBuildingTower().IsValid())
 	{
 		if (TowerDoll)
 		{
-			if (GetBuildingTower().TowersConstructionNumber >= 1)
+			if (!TowerDoll->IsHidden() && GetBuildingTower().TowersConstructionNumber >= 1)
 			{
 				if (AActor *CharacterActor = GetPlayerController()->SpawnTowers(GetBuildingTower().TowerID,1, TowerDoll->GetActorLocation(), TowerDoll->GetActorRotation()))
 				{

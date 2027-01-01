@@ -8,7 +8,7 @@
 namespace AegisArt
 {
     // UMG brushes own the active textures. Unused screens can be collected by GC.
-    static UTexture2D* Load(const TCHAR* RelativePath)
+    UTexture2D* Load(const TCHAR* RelativePath)
     {
         static TMap<FString, TWeakObjectPtr<UTexture2D>> Cache;
         check(IsInGameThread());
@@ -22,11 +22,6 @@ namespace AegisArt
         UTexture2D* Texture = FImageUtils::ImportFileAsTexture2D(Filename);
         Cache.Add(Key, Texture);
         return Texture;
-    }
-
-    UTexture2D* HallBackground()
-    {
-        return Load(TEXT("UI/Hall/T_HallBg.png"));
     }
 
     void StyleButton(UButton* Button)

@@ -14,7 +14,7 @@ void UPlayerSaveData::InitSaveGame(UWorld *InWorld)
 	{
 		const TArray<FCharacterData*> &Datas = InGameState->GetTowerDataFormTable();
 
-		//ÎïÆ·À¸µÄËşslot 
+		// å¯å»ºé€ çš„é˜²å¾¡å¡”
 		for (int32 i = 0; i < 21; i++)
 		{
 			FBuildingTower BuildingTower;
@@ -22,14 +22,17 @@ void UPlayerSaveData::InitSaveGame(UWorld *InWorld)
 			{
 				BuildingTower.TowerID = Datas[i]->ID;
 				BuildingTower.NeedGold = Datas[i]->Glod;
-				BuildingTower.MaxConstructionTowersCD = Datas[i]->CD;
+                // A new watch can immediately afford any one of the three towers.
+                PlayerData.GameGold = FMath::Max(PlayerData.GameGold,BuildingTower.NeedGold);
+				// Keep the first deployment within the opening wave (legacy rows use up to 100 s).
+                BuildingTower.MaxConstructionTowersCD = FMath::Clamp(Datas[i]->CD * .08f, 3.f, 8.f);
 				BuildingTower.ICO = Datas[i]->Icon.LoadSynchronous();
 			}
 
 			BuildingTowers.Add(FGuid::NewGuid(), BuildingTower);
 		}
 
-		//¼¼ÄÜ¸³Öµ ·¢ÉúÔÚ·şÎñÆ÷
+		//æŠ€èƒ½èµ‹å€¼ å‘ç”Ÿåœ¨æœåŠ¡å™¨
 		for (int32 i = 0; i < 10; i++)
 		{
 			FGuid ID = FGuid::NewGuid();
@@ -60,7 +63,7 @@ void UPlayerSaveData::AddPlayerSkill(UWorld *InWorld, const FGuid *Guid, int32 S
 				PlayerSkillDatas.Add(*Guid, *FSkill);
 			}
 
-			//Í¨Öª¿Í»§¶Ë¸üĞÂÌí¼ÓµÄUI
+			//é€šçŸ¥å®¢æˆ·ç«¯æ›´æ–°æ·»åŠ çš„UI
 			StoneDefenceUtils::CallUpdateAllClient(InWorld, [&](ATowersDefencePlayerController *MyPlayerController)
 			{
 				MyPlayerController->UpdatePlayerSkill_Client(*Guid, false);

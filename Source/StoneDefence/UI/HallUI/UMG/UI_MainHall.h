@@ -41,6 +41,9 @@ public:
 	UFUNCTION()
 		void GameStart();
 
+    UFUNCTION()
+    void ClosePanel();
+
 	UFUNCTION()
 		void SecretTerritory();
 

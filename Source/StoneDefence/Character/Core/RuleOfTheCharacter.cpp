@@ -49,6 +49,9 @@ ARuleOfTheCharacter::ARuleOfTheCharacter()
 void ARuleOfTheCharacter::BeginPlay()
 {
 	Super::BeginPlay();
+    OpenFriePoint->SetHiddenInGame(true);
+    for (auto* Box : TInlineComponentArray<UBoxComponent*>(this))
+        Box->SetHiddenInGame(true);
 
 	TraceShowCharacterInformation->OnClicked.AddDynamic(this, &ARuleOfTheCharacter::OnClicked);
 
@@ -152,6 +155,7 @@ EGameCharacterType::Type ARuleOfTheCharacter::GetCharacterType()
 
 float ARuleOfTheCharacter::TakeDamage(float Damage, struct FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser)
 {
+	if (!IsActive() || !DamageEvent.DamageTypeClass) return 0.f;
 	Super::TakeDamage(Damage, DamageEvent, EventInstigator, DamageCauser);
 
 	float DamgageValue = 0.f;
@@ -247,8 +251,13 @@ float ARuleOfTheCharacter::TakeDamage(float Damage, struct FDamageEvent const& D
 					//奖赏机制
 					if (GetPlayerState()->GetPlayerData().Team != GetTeamType())
 					{
-						GetPlayerState()->GetPlayerData().GameGold += InCharacterData->Glod;
-					}
+						++GetGameState()->GetGameData().KillMonstersNumber;
+                        GetPlayerState()->GetPlayerData().GameGold += InCharacterData->Glod;
+                    }
+                    else
+                    {
+                        ++GetGameState()->GetGameData().TowersDeathNumber;
+                    }
 
 					GetCharacterData()->Health = 0.0f;
 					SetLifeSpan(DelayDeath);

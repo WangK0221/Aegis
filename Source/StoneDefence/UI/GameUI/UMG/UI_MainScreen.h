@@ -74,6 +74,13 @@ public:
 	UFUNCTION()
 	void Settings();
 
+    UFUNCTION()
+    void CloseWindow();
+    UPROPERTY(Transient)
+    TObjectPtr<class UTextBlock> BuildHint;
+    int32 LastHint = 0;
+    bool bResultShown = false;
+
 	UFUNCTION()
 	void SaveGame();
 

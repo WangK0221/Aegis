@@ -10,7 +10,7 @@ struct FSkillData;
 // Presentation only. Never put a transient texture into a save slot or a data table.
 namespace AegisArt
 {
-    UTexture2D* HallBackground();
+    UTexture2D* Load(const TCHAR* RelativePath);
     void StyleButton(UButton* Button);
     UTexture2D* TowerIcon(const FCharacterData* Data, UTexture2D* Fallback);
     UTexture2D* SkillIcon(const FSkillData& Data);

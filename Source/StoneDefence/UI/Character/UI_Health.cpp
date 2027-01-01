@@ -2,6 +2,7 @@
 
 
 #include "UI_Health.h"
+#include "UI/WatchUI.h"
 #include "UI/AegisArt.h"
 #include "Components/TextBlock.h"
 #include "Components/ProgressBar.h"
@@ -11,11 +12,31 @@
 void UUI_Health::NativeConstruct()
 {
 	Super::NativeConstruct();
+    SetRenderScale({.72f,.82f});
+    SetRenderTranslation({0,51});
+    WatchUI::Style(Title,18,WatchUI::Gold);
+    FProgressBarStyle Bar = Health->GetWidgetStyle();
+    Bar.FillImage.SetResourceObject(AegisArt::Load(TEXT("UI/Game/T_HealthFill.png")));
+    Bar.FillImage.DrawAs = ESlateBrushDrawType::Image;
+    Health->SetWidgetStyle(Bar);
+    Health->SetFillColorAndOpacity(FLinearColor::White);
 }
 
 void UUI_Health::SetTitle(const FString &Msg)
 {
-	Title->SetText(FText::FromString(Msg));
+	FString Display = Msg;
+    Display.ReplaceInline(TEXT("Alice"),TEXT("守誓晶碑"));
+    Display.ReplaceInline(TEXT("Cannon"),TEXT("城防火炮"));
+    Display.ReplaceInline(TEXT("Canno"),TEXT("城防火炮"));
+    Display.ReplaceInline(TEXT("Ball"),TEXT("双生法球"));
+    if (Msg.Contains(TEXT("Monster")))
+    {
+        Display = TEXT("腐化幽影");
+        FProgressBarStyle Bar = Health->GetWidgetStyle();
+        Bar.FillImage.SetResourceObject(AegisArt::Load(TEXT("UI/Game/T_HealthFill_Enemy.png")));
+        Health->SetWidgetStyle(Bar);
+    }
+    Title->SetText(FText::FromString(Display));
 }
 
 void UUI_Health::SetHealth(float HealthValue)

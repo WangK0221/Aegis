@@ -70,12 +70,15 @@ void AStoneDefenceGameMode::BeginPlay()
 void AStoneDefenceGameMode::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+    auto* State = GetGameState<ATowersDefenceGameState>();
+    if (!State || State->GetGameData().bGameOver || State->GetGameData().bCurrentLevelMissionSuccess) return;
 
 	//更新玩家的数据
 	UpdatePlayerData(DeltaSeconds);
 
 	//更新游戏场景的规则
 	UpdateGameData(DeltaSeconds);
+    if (State->GetGameData().bGameOver || State->GetGameData().bCurrentLevelMissionSuccess) return;
 
 	//更新生成怪物
 	UpdateMonstersRule(DeltaSeconds);
@@ -590,20 +593,10 @@ int32 GetMonsterLevel(UWorld *InWorld)
 			}
 		}
 
-		DifficultyDetermination.Level /= Index; //平均值代表着 怪物的起始等级
-		DifficultyDetermination.Attack /= Index; //攻击力平均值
-		DifficultyDetermination.Defense /= Index; //防御力平均值
-
-		for (ARuleOfTheCharacter *Tmp : RuleOfTheCharacter)
-		{
-			if (Tmp->IsActive())
-			{
-				float InValue = (float)Tmp->GetCharacterData()->Lv - DifficultyDetermination.Level;
-				DifficultyDetermination.Variance += InValue * InValue;
-			}
-		}
-
-		DifficultyDetermination.Variance /= Index;
+        if (Index == 0) return DifficultyDetermination;
+        DifficultyDetermination.Level /= Index;
+        DifficultyDetermination.Attack /= Index;
+        DifficultyDetermination.Defense /= Index;
 
 		return DifficultyDetermination;
 	};
@@ -658,7 +651,14 @@ void AStoneDefenceGameMode::UpdateMonstersRule(float DeltaSeconds)
 								}
 							}
 
-							ASpawnPoint *TargetPoint = MosnterSpawnPoints[FMath::RandRange(0, MosnterSpawnPoints.Num() - 1)];
+							if (MosnterSpawnPoints.IsEmpty())
+                            {
+                                MyMonster->Destroy();
+                                UE_LOG(LogTemp,Error,TEXT("No enemy spawn point in %s"), *GetWorld()->GetMapName());
+                                InGameState->GetGameData().bGameOver = true;
+                                return;
+                            }
+                            ASpawnPoint *TargetPoint = MosnterSpawnPoints[FMath::RandRange(0, MosnterSpawnPoints.Num() - 1)];
 							MyMonster->SetActorLocationAndRotation(TargetPoint->GetActorLocation(), TargetPoint->GetActorRotation());
 
 							InGameState->GetGameData().StageDecision();
@@ -710,21 +710,17 @@ void AStoneDefenceGameMode::UpdateGameData(float DeltaSeconds)
 			InGameState->GetGameData().GameCount -= DeltaSeconds;
 		}
 
-		int32 TowersNum = 0;
-		TArray<ARuleOfTheCharacter*> InTowers;
-		StoneDefenceUtils::GetAllActor<ATowers>(GetWorld(), InTowers);
-		for (ARuleOfTheCharacter *Tower : InTowers)
-		{
-			if (Tower->IsActive())
-			{
-				TowersNum++;
-			}
-		}
-
-		if (TowersNum == 0)
-		{
-			InGameState->GetGameData().bGameOver = true;
-		}
+        auto& Match = InGameState->GetGameData();
+        bool bTowerAlive = false;
+        bool bEnemyAlive = false;
+        for (const auto& Entry : InGameState->GetCharacterDatas())
+        {
+            if (Entry.Value.Health <= 0.f) continue;
+            bTowerAlive |= Entry.Value.Team == ETeam::RED;
+            bEnemyAlive |= Entry.Value.Team == ETeam::BLUE;
+        }
+        Match.bGameOver |= !bTowerAlive;
+        Match.bCurrentLevelMissionSuccess = !Match.bGameOver && Match.PerNumberOfMonsters.IsEmpty() && !bEnemyAlive;
 	}
 }
 

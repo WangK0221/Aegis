@@ -3,6 +3,9 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "UI_MiniMapSystem.h"
+#include "Engine/TriggerBox.h"
+#include "EngineUtils.h"
+#include "UI/WatchUI.h"
 #include "Global/Blueprint/GlobalConfiguration.h"
 #include "StoneDefenceUtils.h"
 #include "UI/AegisArt.h"
@@ -18,6 +21,21 @@
 void UUI_MiniMapSystem::NativeConstruct()
 {
 	Super::NativeConstruct();
+    if (!URuleOfTheGameUserSettings::GetRuleOfTheGameUserSettings()->GetRealisticMap())
+    {
+        WatchUI::Image(MiniMap,nullptr,{0,0},{0,0},{0,0},-2,FLinearColor(.009f,.027f,.032f));
+        MiniMap->SetClipping(EWidgetClipping::ClipToBounds);
+        for (TActorIterator<ATriggerBox> Box(GetWorld()); Box; ++Box)
+        {
+            if (Box->GetRootComponent()->GetCollisionResponseToChannel(ECC_GameTraceChannel4) != ECR_Block) continue;
+            auto& Wall = Walls.AddDefaulted_GetRef();
+            Box->GetActorBounds(true,Wall.Center,Wall.Extent);
+            auto* Bar = WatchUI::Image(MiniMap,nullptr,{.5,.5},{0,0},{1,1},-1,FLinearColor(.08f,.145f,.147f));
+            Wall.Layout = Cast<UCanvasPanelSlot>(Bar->Slot);
+        }
+        MiniMapImage->SetVisibility(ESlateVisibility::Collapsed);
+        if (auto* Mask = GetWidgetFromName(TEXT("Image"))) Mask->SetVisibility(ESlateVisibility::Collapsed);
+    }
 
 	float Life = 0.0f;
 	if (!URuleOfTheGameUserSettings::GetRuleOfTheGameUserSettings()->GetRealisticMap())
@@ -48,15 +66,18 @@ void UUI_MiniMapSystem::NativeTick(const FGeometry& MyGeometry, float InDeltaTim
 	
 	if (UCanvasPanelSlot *ImagePanelSlot = Cast<UCanvasPanelSlot>(MiniMapImage->Slot))
 	{
-		const float MaxMiniMapSize		= UTowersDefenceGameInstance::Configuration(GetWorld()).MaxMiniMapSize;
+		if (MapSize.BigMapRealSize.X <= 0 || MapSize.BigMapRealSize.Y <= 0 || !GetOwningPlayerPawn()) return;
+        const float MaxMiniMapSize		= UTowersDefenceGameInstance::Configuration(GetWorld()).MaxMiniMapSize;
 		const float MaxTargetArmLength	= UTowersDefenceGameInstance::Configuration(GetWorld()).MaxTargetArmLength;
 		
-		FVector2D LocalSize2D = MyGeometry.GetDrawSize();
+		FVector2D LocalSize2D = MyGeometry.GetLocalSize() * .5;
 
 		//地图缩放
 		FVector2D ZoomSize;
 		{
-			float TargetArmLength = Cast<ATowerDefenceGameCamera>(GetWorld()->GetFirstPlayerController()->GetPawn())->GetTargetArmLength();
+			auto* Camera = Cast<ATowerDefenceGameCamera>(GetOwningPlayerPawn());
+            if (!Camera || MaxTargetArmLength <= 0) return;
+            float TargetArmLength = Camera->GetTargetArmLength();
 			ZoomSize = FVector2D((MaxMiniMapSize / MaxTargetArmLength) * TargetArmLength);
 		
 			ImagePanelSlot->SetSize(ZoomSize);
@@ -85,7 +106,17 @@ void UUI_MiniMapSystem::NativeTick(const FGeometry& MyGeometry, float InDeltaTim
 		}
 		if (!bUseMarkers) return;
 
-		for (const auto& Entry : CharacterDatas)
+        const FVector2D Scale(ZoomSize.Y / MapSize.BigMapRealSize.Y, ZoomSize.X / MapSize.BigMapRealSize.X);
+        const FVector Eye = GetOwningPlayerPawn()->GetActorLocation();
+        for (const auto& Wall : Walls)
+        {
+            if (auto* Layout = Wall.Layout.Get())
+            {
+                Layout->SetPosition(FVector2D(Wall.Center.Y-Eye.Y, Eye.X-Wall.Center.X) * Scale);
+                Layout->SetSize(FVector2D(Wall.Extent.Y,Wall.Extent.X) * Scale * 2.);
+            }
+        }
+        for (const auto& Entry : CharacterDatas)
 		{
 			const FCharacterData& Data = Entry.Value;
 			if (Data.Health <= 0.f) continue;
@@ -117,51 +148,7 @@ void UUI_MiniMapSystem::ResetLocation(UCanvasPanelSlot* PanelSlot, const FVector
 {
 	FVector2D IconSize = PanelSlot->GetSize() / 2;
 
-	auto IsRange = [&](const float &CompareValue, const float &Value)->bool
-	{
-		return Value > -CompareValue && Value < CompareValue;
-	};
-
-	FVector2D NewPos = MinMapPos;
-	if (MinMapPos.X <= LocalSize2D.X &&
-		MinMapPos.Y <= LocalSize2D.Y &&
-		MinMapPos.X >= -LocalSize2D.X &&
-		MinMapPos.Y >= -LocalSize2D.Y)
-	{
-
-	}
-	else if (MinMapPos.Y < -LocalSize2D.Y && IsRange(LocalSize2D.X, MinMapPos.X))//上
-	{
-		NewPos = FVector2D(MinMapPos.X, -LocalSize2D.Y + IconSize.Y);
-	}
-	else if (MinMapPos.X < -LocalSize2D.X && IsRange(LocalSize2D.Y, MinMapPos.Y))//左
-	{
-		NewPos = FVector2D(-LocalSize2D.X + IconSize.Y, MinMapPos.Y);
-	}
-	else if (MinMapPos.Y > LocalSize2D.Y && IsRange(LocalSize2D.X, MinMapPos.X))//下
-	{
-		NewPos = FVector2D(MinMapPos.X, LocalSize2D.Y - IconSize.Y);
-	}
-	else if (MinMapPos.X > LocalSize2D.X && IsRange(LocalSize2D.Y, MinMapPos.Y))//右
-	{
-		NewPos = FVector2D(LocalSize2D.X - IconSize.X, MinMapPos.Y);
-	}
-	else if (MinMapPos.X < -LocalSize2D.X && MinMapPos.Y < -LocalSize2D.Y)//左上
-	{
-		NewPos = -LocalSize2D + IconSize;
-	}
-	else if (MinMapPos.X < -LocalSize2D.X && MinMapPos.Y > LocalSize2D.Y)//左下
-	{
-		NewPos = FVector2D(-LocalSize2D.X + IconSize.X, LocalSize2D.Y - IconSize.Y);
-	}
-	else if (MinMapPos.X > LocalSize2D.X && MinMapPos.Y > LocalSize2D.Y)//右下
-	{
-		NewPos = LocalSize2D - IconSize;
-	}
-	else if (MinMapPos.X > LocalSize2D.X && MinMapPos.Y < -LocalSize2D.Y)//右上
-	{
-		NewPos = FVector2D(LocalSize2D.X - IconSize.X, -LocalSize2D.Y + IconSize.Y);
-	}
-
-	PanelSlot->SetPosition(NewPos);
+	const FVector2D Bounds = (LocalSize2D - IconSize - FVector2D(16.)).ComponentMax(FVector2D::ZeroVector);
+    PanelSlot->SetPosition(FVector2D(FMath::Clamp(MinMapPos.X,-Bounds.X,Bounds.X),
+                                    FMath::Clamp(MinMapPos.Y,-Bounds.Y,Bounds.Y)));
 }

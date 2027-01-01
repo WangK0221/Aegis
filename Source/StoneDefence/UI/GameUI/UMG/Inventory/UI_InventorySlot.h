@@ -45,6 +45,9 @@ public:
 
 	void ClearSlot();
 private:
+    UPROPERTY(Transient)
+    TObjectPtr<class UTextBlock> Price;
+
 
 	UTexture2D* GetTowerIcon();
 	void UpdateTowersBuildingInfo();

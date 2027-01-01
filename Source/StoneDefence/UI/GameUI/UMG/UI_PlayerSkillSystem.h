@@ -36,7 +36,8 @@ class STONEDEFENCE_API UUI_PlayerSkillSystem : public UUI_NativeOnDrop
 public:
 	virtual void NativeConstruct() override;
 
-	void LayoutPlayerSkillSlot();
+	int32 NumSkills = 0;
+    void LayoutPlayerSkillSlot();
 
 	void UpdatePlayerSkillSlot(const FGuid &PlayerSKillSlotGUID, bool bInCD);
 //private:

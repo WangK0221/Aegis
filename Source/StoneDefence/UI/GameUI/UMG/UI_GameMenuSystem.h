@@ -37,7 +37,7 @@ public:
 	void BindSaveSettings(FOnButtonClickedEvent ClickedEvent);
 	void BindReturnGame(FOnButtonClickedEvent ClickedEvent);
 	
-private:
+public:
 	UFUNCTION()
 	void GameQuit();
 };

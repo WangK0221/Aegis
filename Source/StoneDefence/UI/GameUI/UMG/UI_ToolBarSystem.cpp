@@ -2,6 +2,7 @@
 
 
 #include "UI_ToolBarSystem.h"
+#include "UI/WatchUI.h"
 #include "Components/ProgressBar.h"
 #include "Components/TextBlock.h"
 
@@ -10,24 +11,70 @@
 void UUI_ToolBarSystem::NativeConstruct()
 {
 	Super::NativeConstruct();
+    using namespace WatchUI;
+    auto* Canvas = CastChecked<UCanvasPanel>(GetRootWidget());
+    Image(Canvas,nullptr,{0,0},{0,0},{0,0},-4,Ink);
+
+    Image(Canvas,TEXT("UI/Game/T_Gold.png"),{0,0},{35,20},{58,58},1);
+    Image(Canvas,TEXT("UI/Game/T_Ico_Death.png"),{0,0},{248,24},{48,48},1);
+    Image(Canvas,TEXT("UI/Game/T_Ico_Kill.png"),{0,0},{456,24},{48,48},1);
+    Image(Canvas,TEXT("UI/Game/T_Ico_Time.png"),{.5,0},{-126,23},{54,54},1);
+    auto PlaceStat = [Canvas](UTextBlock* Stat, double X)
+    {
+        Stat->RemoveFromParent();
+        Canvas->AddChildToCanvas(Stat);
+        Stat->SetJustification(ETextJustify::Left);
+        WatchUI::Place(Stat,{0,0},{X,22},{144,54},2);
+    };
+    PlaceStat(GameGlob,105);
+    PlaceStat(TowersDeathNumber,306);
+    PlaceStat(KillSoldier,515);
+    Style(GameGlob,22,Gold);
+    Style(TowersDeathNumber,19,FLinearColor::White);
+    Style(KillSoldier,19,FLinearColor::White);
+    Style(GameCount,32,Gold,60);
+    GameCount->SetJustification(ETextJustify::Center);
+    Place(GameCount,{.5,0},{0,17},{200,68});
+    Style(GameLevelSurplusQuantity,18,Jade,40);
+    Place(GameLevelSurplusQuantity,{1,0},{-145,17},{326,38});
+    Place(GSQProgressBar,{1,0},{-145,64},{326,9});
+    GSQProgressBar->SetFillColorAndOpacity(Jade);
 }
 
 void UUI_ToolBarSystem::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 {
-	Super::NativeTick(MyGeometry, InDeltaTime);
-
-	//µ¹¼ÆÊ±
-	GameCount->SetText(FText::FromString(GetCurrentCount(GetGameState()->GetGameData().GameCount)));
-	//Íæ¼Ò½ð±Ò
-	GameGlob->SetText(FText::Format(LOCTEXT("GameGlob","Glob: {0}"),GetPlayerState()->GetPlayerData().GameGold));
-	//ËþµÄËÀÍöÊý
-	TowersDeathNumber->SetText(FText::Format(LOCTEXT("TowersDeathNumber", "TowersDeathNumber : {0}"), GetGameState()->GetGameData().TowersDeathNumber));
-	//É±ËÀµÐÈËÊýÁ¿
-	KillSoldier->SetText(FText::Format(LOCTEXT("KillSoldier", "KillSoldier : {0}"), GetGameState()->GetGameData().KillMonstersNumber));
-	//µ±Ç°»¹ÓÐ¶àÉÙ¹ÖÎï
-	GSQProgressBar->SetPercent(GetGameState()->GetGameData().GetPerOfRemMonsters());
-	//µ±Ç°½×¶Î 04/04
-	GameLevelSurplusQuantity->SetText(FText(FText::FromString(FString::Printf(TEXT("%2d / %2d"),GetGameState()->GetGameData().MaxStagesAreMonsters, GetGameState()->GetGameData().MaxStagesAreMonsters - GetGameState()->GetGameData().PerNumberOfMonsters.Num()))));
+    Super::NativeTick(MyGeometry, InDeltaTime);
+    if (!GetGameState() || !GetPlayerState()) return;
+    auto& Data = GetGameState()->GetGameData();
+    const int32 Gold = GetPlayerState()->GetPlayerData().GameGold;
+    const int32 Seconds = FMath::CeilToInt(Data.GameCount);
+    const int32 Remaining = Data.GetSurplusMonsters();
+    const int32 Wave = FMath::Clamp(Data.MaxStagesAreMonsters - Data.PerNumberOfMonsters.Num() + 1, 1, Data.MaxStagesAreMonsters);
+    if (Seconds != LastSecond)
+    {
+        LastSecond = Seconds;
+        GameCount->SetText(FText::FromString(GetCurrentCount(Seconds)));
+    }
+    if (Gold != LastGold)
+    {
+        LastGold = Gold;
+        GameGlob->SetText(FText::AsNumber(Gold));
+    }
+    if (LastLost != Data.TowersDeathNumber || LastKills != Data.KillMonstersNumber)
+    {
+        LastLost = Data.TowersDeathNumber;
+        LastKills = Data.KillMonstersNumber;
+        TowersDeathNumber->SetText(FText::FromString(FString::Printf(TEXT("æŸæ¯  %d"), LastLost)));
+        KillSoldier->SetText(FText::FromString(FString::Printf(TEXT("å‡»é€€  %d"), LastKills)));
+    }
+    if (Remaining != LastRemaining || LastWave != Wave)
+    {
+        LastRemaining = Remaining;
+        LastWave = Wave;
+        GSQProgressBar->SetPercent(1.f - Data.GetPerOfRemMonsters());
+        GameLevelSurplusQuantity->SetText(FText::FromString(FString::Printf(
+            TEXT("ç¬¬ %d / %d æ³¢     å¾…å‡ºå‡»  %d"), Wave, Data.MaxStagesAreMonsters, Remaining)));
+    }
 }
 
 FString UUI_ToolBarSystem::GetCurrentCount(float NewTimeCount)

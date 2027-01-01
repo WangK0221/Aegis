@@ -21,7 +21,11 @@ ATowerDefenceGameCamera::ATowerDefenceGameCamera()
     CameraBoom->SetupAttachment(MarkBox);
     MainCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
 
-    CameraBoom->TargetArmLength = 799.f;
+    CameraBoom->TargetArmLength = 1150.f;
+    MainCamera->PostProcessSettings.bOverride_AutoExposureBias = true;
+    MainCamera->PostProcessSettings.AutoExposureBias = -1.55f;
+    MainCamera->PostProcessSettings.bOverride_VignetteIntensity = true;
+    MainCamera->PostProcessSettings.VignetteIntensity = .52f;
 	CameraBoom->SetRelativeRotation(FRotator(-60.f, 0.f, 0.f));
 
 	MarkBox->SetCollisionProfileName(TEXT("ControllerPawnProfile"));
@@ -46,20 +50,8 @@ void ATowerDefenceGameCamera::Zoom(bool bDirection, float ZoomSpeed)
 	float MiniTargetArmLength = UTowersDefenceGameInstance::Configuration(GetWorld()).MiniTargetArmLength;
 	float MaxTargetArmLength = UTowersDefenceGameInstance::Configuration(GetWorld()).MaxTargetArmLength;
 	
-	if (bDirection)
-	{
-		if (CameraBoom->TargetArmLength > MiniTargetArmLength)
-		{
-			CameraBoom->TargetArmLength -= ZoomSpeed * 2;
-		}
-	}
-	else
-	{
-		if (CameraBoom->TargetArmLength < MaxTargetArmLength)
-		{
-			CameraBoom->TargetArmLength += ZoomSpeed * 2;
-		}
-	}
+    const float Delta = FMath::Abs(ZoomSpeed) * (bDirection ? -4.f : 4.f);
+    CameraBoom->TargetArmLength = FMath::Clamp(CameraBoom->TargetArmLength + Delta, MiniTargetArmLength, MaxTargetArmLength);
 }
 
 float ATowerDefenceGameCamera::GetTargetArmLength() const

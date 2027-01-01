@@ -41,5 +41,7 @@ public:
 	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
 
 private:
+    int32 LastSecond = INDEX_NONE, LastGold = INDEX_NONE, LastRemaining = INDEX_NONE;
+    int32 LastLost = INDEX_NONE, LastKills = INDEX_NONE, LastWave = INDEX_NONE;
 	FString GetCurrentCount(float NewTimeCount);
 };

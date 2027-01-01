@@ -44,5 +44,12 @@ public:
 protected:
 	TMap<FGuid, TWeakObjectPtr<UCanvasPanelSlot>> CharacterIcons;
 
-	FMapSize MapSize;
+	struct FWallMarker
+    {
+        FVector Center;
+        FVector Extent;
+        TWeakObjectPtr<UCanvasPanelSlot> Layout;
+    };
+    TArray<FWallMarker> Walls;
+    FMapSize MapSize;
 };

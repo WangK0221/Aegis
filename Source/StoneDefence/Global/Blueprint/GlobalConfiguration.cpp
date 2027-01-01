@@ -6,7 +6,7 @@
 UGlobalConfiguration::UGlobalConfiguration()
 	:MiniMiniMapSize(1024.f)
 	,MaxMiniMapSize(1280.f)
-	,MaxTargetArmLength(800.f)
+	,MaxTargetArmLength(1600.f)
 	,MiniTargetArmLength(400.f)
 {
 

@@ -2,6 +2,8 @@
 
 
 #include "UI_PlayerSkillSystem.h"
+#include "Global/UI_Datas.h"
+#include "Data/PlayerSkillData.h"
 #include "Components/HorizontalBox.h"
 #include "Skill/UI_SkillSlot.h"
 #include "Components/HorizontalBoxSlot.h"
@@ -24,7 +26,8 @@ void UUI_PlayerSkillSystem::NativeConstruct()
 		}
 	);*/
 
-	LayoutPlayerSkillSlot();
+	PlayerSkillNumber = 0;
+    LayoutPlayerSkillSlot();
 }
 
 void UUI_PlayerSkillSystem::LayoutPlayerSkillSlot()
@@ -34,18 +37,21 @@ void UUI_PlayerSkillSystem::LayoutPlayerSkillSlot()
 		const TArray<const FGuid *> PlayerSkillGUIDs = GetPlayerState()->GetSkillDatasID();
 		for (int32 i = 0; i < PlayerSkillGUIDs.Num(); i++)
 		{
-			if (UUI_SkillSlot *SkillSlot = CreateWidget<UUI_SkillSlot>(GetWorld(), SkillSlotClass))
+			const auto* Data = GetPlayerState()->GetPlayerSkillData(*PlayerSkillGUIDs[i]);
+            if (!Data || !Data->IsValid()) continue;
+            if (UUI_SkillSlot *SkillSlot = CreateWidget<UUI_SkillSlot>(GetWorld(), SkillSlotClass))
 			{
 				SkillSlot->GUID = *PlayerSkillGUIDs[i];
 				if (UHorizontalBoxSlot* PanelSlot = SkillList->AddChildToHorizontalBox(SkillSlot))
 				{
-					PanelSlot->SetPadding(20.0f);
+					PanelSlot->SetPadding(4.0f);
 					PanelSlot->SetSize(ESlateSizeRule::Fill);
 					PanelSlot->SetHorizontalAlignment(HAlign_Fill);
 					PanelSlot->SetVerticalAlignment(VAlign_Fill);
 				}
 
-				SkillSlot->UpdateUI();
+				++NumSkills;
+                SkillSlot->UpdateUI();
 			}
 		}
 	}

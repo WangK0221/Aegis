@@ -1,6 +1,9 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "UI_InventorySlot.h"
+#include "Components/Overlay.h"
+#include "Components/OverlaySlot.h"
+#include "UI/WatchUI.h"
 #include "UI/AegisArt.h"
 #include "Components/Button.h"
 #include "Components/Image.h"
@@ -10,13 +13,23 @@
 #include "UI/GameUI/UMG/Tip/UI_TowerTip.h"
 #include "Global/UI_Datas.h"
 
-#if PLATFORM_WINDOWS
-#pragma optimize("",off) 
-#endif
+
 
 void UUI_InventorySlot::NativeConstruct()
 {
 	Super::NativeConstruct();
+    if (!Price)
+    {
+        if (auto* Overlay = Cast<UOverlay>(TowersPBNumber->GetParent()))
+        {
+            Price = NewObject<UTextBlock>(this);
+            auto* Layout = Overlay->AddChildToOverlay(Price);
+            Layout->SetHorizontalAlignment(HAlign_Center);
+            Layout->SetVerticalAlignment(VAlign_Bottom);
+            Price->SetRenderTranslation({0,34});
+            WatchUI::Style(Price,16,WatchUI::Gold);
+        }
+    }
 
 }
 
@@ -28,9 +41,9 @@ void UUI_InventorySlot::NativeTick(const FGeometry& MyGeometry, float InDeltaTim
 
 void UUI_InventorySlot::OnClickedWidget()
 {
-	if (GetBuildingTower().IsValid()) //øÕªß∂À—È÷§ ΩµµÕÕ¯¬Á¥¯øÌ
+	if (GetBuildingTower().IsValid()) //ÂÆ¢Êà∑Á´ØÈ™åËØÅ Èôç‰ΩéÁΩëÁªúÂ∏¶ÂÆΩ
 	{
-		//Õ®÷™∑˛ŒÒ∆˜∂‘À˛µƒ ˝¡øΩ¯––‘ˆº”
+		//ÈÄöÁü•ÊúçÂä°Âô®ÂØπÂ°îÁöÑÊï∞ÈáèËøõË°åÂ¢ûÂä†
 		GetPlayerState()->TowersPerpareBuildingNumber(GUID);
 	}
 }
@@ -65,7 +78,8 @@ UTexture2D* UUI_InventorySlot::GetTowerIcon()
 
 void UUI_InventorySlot::UpdateUI()
 {
-	UpdateSlotUI(GetTowerIcon(), GetBuildingTower().TowersConstructionNumber);
+	if (Price) Price->SetText(FText::FromString(FString::Printf(TEXT("%d Èáë"), GetBuildingTower().NeedGold)));
+    UpdateSlotUI(GetTowerIcon(), GetBuildingTower().TowersConstructionNumber);
 
 	UpdateTowersBuildingInfo();
 }
@@ -119,10 +133,10 @@ void UUI_InventorySlot::NativeOnDragDetected(const FGeometry& InGeometry, const 
 				StoneDefenceDragDropOperation->Payload = this;
 				OutOperation = StoneDefenceDragDropOperation;
 
-				//Õ®÷™∑˛ŒÒ∆˜ øÕªß∂À“™Ω¯––Õœ◊ß
+				//ÈÄöÁü•ÊúçÂä°Âô® ÂÆ¢Êà∑Á´ØË¶ÅËøõË°åÊãñÊãΩ
 				GetPlayerState()->SetTowersDragICOState(GUID, true);
 
-				ClearSlot();//“˛≤ÿ◊‘º∫
+				ClearSlot();//ÈöêËóèËá™Â∑±
 			}
 		}		
 	}
@@ -140,7 +154,7 @@ bool UUI_InventorySlot::NativeOnDrop(const FGeometry& InGeometry, const FDragDro
 	{
 		if (UUI_InventorySlot* MyInventorySlot = Cast<UUI_InventorySlot>(StoneDefenceDragDropOperation->Payload))
 		{
-			//∑˛ŒÒ∆˜«Î«Û
+			//ÊúçÂä°Âô®ËØ∑Ê±Ç
 			GetPlayerState()->SetTowersDragICOState(MyInventorySlot->GUID, false);
 			GetPlayerState()->RequestInventorySlotSwap(GUID, MyInventorySlot->GUID);
 		
@@ -166,7 +180,3 @@ void UUI_InventorySlot::NativeOnMouseLeave(const FPointerEvent& InMouseEvent)
 {
 
 }
-
-#if PLATFORM_WINDOWS
-#pragma optimize("",on) 
-#endif

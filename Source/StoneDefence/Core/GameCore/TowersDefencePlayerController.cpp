@@ -2,6 +2,8 @@
 
 
 #include "TowersDefencePlayerController.h"
+#include "EngineUtils.h"
+#include "Character/CharacterCore/Towers.h"
 #include "TowerDefenceGameCamera.h"
 #include "Global/UI_Datas.h"
 #include "StoneDefenceMacro.h"
@@ -14,6 +16,34 @@ ATowersDefencePlayerController::ATowersDefencePlayerController()
 {
 	bShowMouseCursor = true;
 	bEnableClickEvents = true;
+}
+
+bool ATowersDefencePlayerController::UpdateBuildPreview(FVector2D ScreenPosition)
+{
+    if (!IsValid(TowerDoll)) return false;
+    TowerDoll->SetActorHiddenInGame(true);
+    FHitResult Hit;
+    if (!GetHitResultAtScreenPosition(ScreenPosition, ECC_GameTraceChannel4, true, Hit) || !Hit.GetActor())
+        return false;
+
+    // Each construction volume spans one wall. Snap to its walkable centre line.
+    FVector Center, Extent;
+    Hit.GetActor()->GetActorBounds(true, Center, Extent);
+    const int Axis = Extent.X > Extent.Y ? 0 : 1;
+    constexpr double Spacing = 250.;
+    const int Limit = FMath::Max(0, FMath::FloorToInt((Extent[Axis] - 90.) / Spacing));
+    const int Index = FMath::RoundToInt((Hit.Location[Axis] - Center[Axis]) / Spacing);
+    FVector Site = Center;
+    Site[Axis] += FMath::Clamp(Index, -Limit, Limit) * Spacing;
+    Site.Z += Extent.Z;
+    for (TActorIterator<ATowers> Tower(GetWorld()); Tower; ++Tower)
+    {
+        if (FVector::DistSquared2D(Site, Tower->GetActorLocation()) < FMath::Square(Spacing * .8))
+            return false;
+    }
+    TowerDoll->SetActorLocation(Site);
+    TowerDoll->SetActorHiddenInGame(false);
+    return true;
 }
 
 void ATowersDefencePlayerController::Tick(float DeltaSeconds)
@@ -30,9 +60,9 @@ void ATowersDefencePlayerController::Tick(float DeltaSeconds)
 			MouseTaceHit = FHitResult();
 		}
 
-		FHitResult TaceOutHit;
-		GetHitResultUnderCursor(ECollisionChannel::ECC_GameTraceChannel4, true, TaceOutHit);
-		TowerDoll->SetActorLocation(TaceOutHit.Location);
+        float X, Y;
+        if (GetMousePosition(X, Y)) UpdateBuildPreview({X,Y});
+        else TowerDoll->SetActorHiddenInGame(true);
 	}
 	else
 	{
@@ -54,13 +84,17 @@ void ATowersDefencePlayerController::BeginPlay()
 
 void ATowersDefencePlayerController::UpdateGlobalVar()
 {
-	//PlayerSkillNumber = 0;
+	TowerDoll = nullptr;
+    TowerICOGUID.Invalidate();
+    bLockGUID = false;
+    ClickedTargetMonster = nullptr;
+    ClickedTargetTower = nullptr;
 }
 
 void ATowersDefencePlayerController::SetInputModeGameAndUI()
 {
 	FInputModeGameAndUI InputMode;
-	InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::LockAlways);
+	InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::LockInFullscreen);
 	InputMode.SetHideCursorDuringCapture(false);
 
 	SetInputMode(InputMode);

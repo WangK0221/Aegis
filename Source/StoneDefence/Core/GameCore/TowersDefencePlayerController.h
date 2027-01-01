@@ -17,14 +17,15 @@ class STONEDEFENCE_API ATowersDefencePlayerController : public APlayerController
 {
 	GENERATED_BODY()
 public:
-	//°´ÏÂÊó±êµÄ´úÀí
+	//æŒ‰ä¸‹é¼ æ ‡çš„ä»£ç†
 	FSimpleDelegate EventMouseMiddlePressed;
-	//ËÉ¿ªÊó±êµÄ´úÀí
+	//æ¾å¼€é¼ æ ‡çš„ä»£ç†
 	FSimpleDelegate EventFMouseMiddleReleased;
-	//Éú³É×Óµ¯µÄ´úÀí
+	//ç”Ÿæˆå­å¼¹çš„ä»£ç†
 	FSpawnBulletDelegate SpawnBulletDelegate;
 public:
 	ATowersDefencePlayerController();
+    bool UpdateBuildPreview(FVector2D ScreenPosition);
 
 	virtual void Tick(float DeltaSeconds) override;
 
@@ -39,7 +40,7 @@ public:
 	void MouseWheelUP();
 	void MouseWheelDown();
 
-	//Êó±êÖĞ¼ü¿ØÖÆ
+	//é¼ æ ‡ä¸­é”®æ§åˆ¶
 	void MouseMiddleButtonPressed();
 	void MouseMiddleButtonReleased();
 

@@ -2,6 +2,8 @@
 
 
 #include "UI_Slot.h"
+#include "UI/WatchUI.h"
+#include "UI/GameUI/UMG/Inventory/UI_InventorySlot.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Components/Button.h"
 #include "Components/Image.h"
@@ -10,8 +12,12 @@
 void UUI_Slot::NativeConstruct()
 {
 	Super::NativeConstruct();
+    WatchUI::IconButton(ClickButton,IsA<UUI_InventorySlot>() ? TEXT("UI/Game/T_InventorySlot.png") : TEXT("UI/Game/T_SkillSlot.png"));
+    WatchUI::Style(SlotNumber,18,WatchUI::Jade);
+    WatchUI::Style(SlotCDValue,18,WatchUI::Gold);
+    ClearSlot();
 
-	ClickButton->OnClicked.AddDynamic(this, &UUI_Slot::OnClickedWidget);
+	ClickButton->OnClicked.AddUniqueDynamic(this, &UUI_Slot::OnClickedWidget);
 
 	CDMaterialDynamic = SlotCD->GetDynamicMaterial();
 }

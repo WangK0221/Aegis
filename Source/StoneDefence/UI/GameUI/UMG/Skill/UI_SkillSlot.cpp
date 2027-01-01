@@ -2,6 +2,8 @@
 
 
 #include "UI_SkillSlot.h"
+#include "UI/WatchUI.h"
+#include "Components/Border.h"
 #include "Components/Button.h"
 #include "Components/TextBlock.h"
 #include "Global/UI_Datas.h"
@@ -12,6 +14,8 @@
 void UUI_SkillSlot::NativeConstruct()
 {
 	Super::NativeConstruct();
+    WatchUI::Style(Number,14,WatchUI::Gold);
+    CastChecked<UBorder>(GetRootWidget())->SetBrushColor(FLinearColor::Transparent);
 
 	if (PlayerSkillNumber == 9)
 	{
@@ -44,5 +48,8 @@ FPlayerSkillData * UUI_SkillSlot::GetPlayerSkillData()
 
 void UUI_SkillSlot::UpdateUI()
 {
-	UpdateSlotUI(GetPlayerSkillData()->Icon.LoadSynchronous(), GetPlayerSkillData()->SkillNumber);
+	const auto* Skill = GetPlayerSkillData();
+    if (!Skill || !Skill->IsValid()) { ClearSlot(); return; }
+    UpdateSlotUI(Skill->ID == 0 ? AegisArt::Load(TEXT("Skills/Player/T_Skill_Aegis.png")) : Skill->Icon.LoadSynchronous(), Skill->SkillNumber);
+    UpdateSloInfo(Skill->SkillNumber,Skill->CDTime);
 }
