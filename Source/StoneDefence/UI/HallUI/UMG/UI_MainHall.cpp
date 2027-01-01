@@ -32,7 +32,7 @@ void UUI_MainHall::NativeConstruct()
         Image(Canvas,nullptr,Right,{-80,391},{510,2},-2,Gold);
         Image(Canvas,TEXT("UI/Hall/T_Mark.png"),Right,{-279,-284},{112,112},1);
         Label(Canvas,TEXT("AEGIS"),Right,{-80,-159},{510,108},62,Gold,240);
-        Label(Canvas,TEXT("石 堡 守 夜"),Right,{-80,-80},{510,48},22,Jade,180);
+        Label(Canvas,TEXT("长 夜 之 誓"),Right,{-80,-80},{510,48},22,Jade,180);
         Place(HallMenuSystem,Right,{-145,133},{380,340},3);
         Place(MainBord,{.5,.5},{-245,0},{1120,700},5);
         MainBord->SetBrushColor(Ink);
