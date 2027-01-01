@@ -1,8 +1,10 @@
 # Aegis · 石堡守夜
 
-**俯视角塔防原型**　·　Unreal Engine 5.9.0　·　C++ / 蓝图　·　Windows x64
+**个人作品 · 俯视角塔防**　·　Unreal Engine 5.9.0　·　C++ / 蓝图　·　Windows x64
 
-北境石堡入夜，四波腐化幽影正在逼近。开局只有 **340 金**。是把钱全部花在一座守誓晶碑上，还是买三门火炮和一组双生法球，分守几段城墙？
+北境石堡的钟声响了。你有一座主塔、三种工事，要在圣徽的力量耗尽前击退四波腐化幽影。
+
+**先备塔，再选址。** 开局的 340 金正好能买一座守誓晶碑，也够买三门火炮和一组双生法球。你可以提前备好工事，等看清敌人的来路，再决定把火力集中在主塔旁，还是分守几段城墙。
 
 ![北境石堡实机战斗，左侧墙顶的守誓晶碑与中央主塔共同迎击右侧的腐化幽影](Docs/UE5/Battle59.png)
 
@@ -10,9 +12,9 @@
 | :---: | :---: | :---: |
 | 大厅 | 选关 | 守夜成功 |
 
-## 第一夜怎么守
+## 北境石堡 · 第一夜
 
-**先备塔，再选址。** 你可以在敌人出现前就开始建造，等看清来路再把备好的塔放上城墙。金币会随时间增长，击退敌人也有奖励。
+从大厅点击 **开始守夜 → 进入战场**。金币随时间增长，击退敌人也能获得金币。
 
 | <img src="Content/Aegis/Towers/Alice/T_Icon.png" width="80" alt="守誓晶碑"> | <img src="Content/Aegis/Towers/Cannon/T_Icon.png" width="80" alt="城防火炮"> | <img src="Content/Aegis/Towers/Ball/T_Icon.png" width="80" alt="双生法球"> |
 | :---: | :---: | :---: |
@@ -20,38 +22,17 @@
 
 1. **备塔**　点击左下角的工事图标，等待 3–8 秒。同类工事按购买顺序排队。
 2. **选址**　工事就绪后，将鼠标悬停在图标上，按住 <kbd>Q</kbd> 移向城墙。预览会吸附到墙顶空位。小地图上的灰青色长条就是城墙。
-3. **落塔**　看到预览后松开 <kbd>Q</kbd>，防御塔开始自动索敌。想保留工事，就把鼠标移到空地，等预览消失再松手。
+3. **落塔**　看到预览后松开 <kbd>Q</kbd>，防御塔开始自动索敌。移到空地，等预览消失后再松手即可取消，工事保留在建造栏。
 
 滚轮缩放视角，右上角齿轮暂停游戏。四波共 **20 个敌人**。右上角的「待出击」归零后，还要消灭场上的残敌才能获胜。所有防御塔被摧毁或倒计时归零时，防线失守。
 
-## 从源码运行
+## 设计取舍
 
-安装 **Unreal Engine 5.9.0** 和 **Visual Studio**。在 Visual Studio Installer 中勾选「使用 C++ 的游戏开发」，并确认已安装 MSVC x64 编译工具和 Windows SDK。
+**备塔时机。** 我把[开局预算](Source/StoneDefence/Data/Save/PlayerSaveData.cpp)设为最贵工事的价格，让玩家开局就能任选一种塔。同类工事依次建造，不同工事可以同时准备。选三门火炮就要等三次倒计时，先备一门火炮和一组法球则能同时推进两条队列。
 
-1. 右键 [`Aegis.uproject`](Aegis.uproject)，选择 **Generate Visual Studio project files**。
-2. 打开生成的 `Aegis.sln`，选择 **Development Editor / Win64**，生成 **Aegis** 项目。
-3. 打开 `Aegis.uproject`。编辑器默认载入 `TestMap`，点击 **Play** 直接进入战斗。
+**墙顶选址。** 从俯视角瞄准城垛时，射线有时会先命中侧墙。我把落点约束到墙顶中线，让预览沿墙逐格吸附。松开按键前，玩家就能看清塔最终会立在哪里。
 
-想体验完整流程，在内容浏览器中打开 [`Content/Map`](Content/Map) 下的 `HallMap`，点击 **Play → 开始守夜 → 进入战场**。Windows 打包版默认从大厅开始。
-
-## 一座塔怎样改变战局
-
-Aegis 是我从 UE 4.24 塔防学习工程发展起来的个人项目。迁移到 UE 5.9 后，我重新设计了建造节奏和墙顶选址逻辑，补齐了胜负结算。为了兼容已有蓝图，C++ 模块沿用 `StoneDefence` 这个名字。
-
-### 第一座塔要等多久
-
-旧配置下，守誓晶碑要等 100 秒才能备好。一次实测中，主塔只守了约 86 秒。我在[新局初始化代码](Source/StoneDefence/Data/Save/PlayerSaveData.cpp)里把起始金币设为最贵工事的价格，并将备塔时间限制在 3–8 秒。
-
-下面两局都在 Windows Development 打包版中运行，开局都买了一座晶碑。测试脚本触发界面操作，战斗由游戏 AI 执行。
-
-| 晶碑就绪后的操作 | 击退 | 损毁 | 结算 |
-| --- | ---: | ---: | --- |
-| 留在建造栏 | 17 / 20 | 1 座 | 防线失守 |
-| 放上左侧城墙 | 20 / 20 | 0 座 | [守夜成功](Docs/UE5/Victory59.png) |
-
-这两局用于检查建造与结算流程。每波数量会随机分配，单次结果不能代表某种布局的胜率。
-
-### 从哪里读代码
+## 技术实现
 
 | 机制 | 实现入口 |
 | --- | --- |
@@ -61,8 +42,16 @@ Aegis 是我从 UE 4.24 塔防学习工程发展起来的个人项目。迁移�
 | 波次与难度 | [GameData](Source/StoneDefence/Data/GameData.cpp) 分配四波敌人。[GameMode](Source/StoneDefence/StoneDefenceGameMode.cpp) 的 `GetMonsterLevel` 以存活防御塔的平均等级为基础，根据双方平均攻击和护甲调整新敌人的等级。 |
 | 界面美术 | [AegisArt](Source/StoneDefence/UI/AegisArt.cpp) 按需加载并缓存纹理，[构建清单](Source/StoneDefence/StoneDefence.Build.cs) 将 30 张 PNG 随游戏打包。城墙和地砖使用[石堡材质](Content/Aegis/World)。 |
 
-## 当前进度
+[战斗系统设计](Docs/Combat.md) · [游戏数据表](Content/GameData) · [世界设定](Docs/Setting.md) · [视觉设计](Docs/AegisArtStyle.md) · [美术资产清单](Docs/AegisArtChecklist.md)
 
-可玩关卡为「北境石堡」。编辑器与蓝图编译、资源烘焙和 Win64 Development 打包已通过。自动化实测覆盖大厅、选关、暂停与继续、建造、胜负结算和返回大厅。完整键鼠操作与存档回读仍待验证，防御塔和敌人暂用原工程模型。
+## 从源码运行
 
-[引擎迁移与构建记录](Docs/UE5/Migration.md) · [游戏数据表](Content/GameData) · [世界设定](Docs/Setting.md) · [美术规范](Docs/AegisArtStyle.md) · [美术进度](Docs/AegisArtChecklist.md)
+安装 **Unreal Engine 5.9.0** 和 **Visual Studio**。在 Visual Studio Installer 中勾选「使用 C++ 的游戏开发」，并确认已安装 MSVC x64 编译工具和 Windows SDK。
+
+1. 右键 [`Aegis.uproject`](Aegis.uproject)，选择 **Generate Visual Studio project files**。
+2. 打开生成的 `Aegis.sln`，选择 **Development Editor / Win64**，生成 **Aegis** 项目。
+3. 打开 `Aegis.uproject`。编辑器默认载入 `TestMap`，点击 **Play** 直接进入战斗。
+
+在编辑器中体验完整流程，可打开 [`Content/Map`](Content/Map) 下的 `HallMap` 后点击 **Play**。Windows 打包版默认进入大厅。
+
+**演示范围**　当前开放「北境石堡」一关，包含三种工事、四波共 20 个敌人和两种结算。Win64 Development 打包和两局自动化对战测试已通过。完整键鼠操作与存档回读仍待验证。详见[构建与实测记录](Docs/UE5/Build.md)。
